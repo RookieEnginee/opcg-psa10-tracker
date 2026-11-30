@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>OPCG 我的收藏</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e1828;--card:#17253b;--line:#27395a;--ink:#eef2f7;--mute:#9fb0c8;--red:#c8102e;--gold:#ffc94d;--up:#ff6b6b;--down:#4cd4a0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.top{background:var(--red);padding:18px max(5vw,16px)}
+.top-in{max-width:1240px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px 20px;flex-wrap:wrap}
+h1{margin:0;font-size:clamp(24px,3.5vw,36px);font-weight:900;line-height:1.1}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs a{padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.22);text-decoration:none;font-weight:700;font-size:14px}.tabs a.on{background:#fff;color:var(--red)}
+.right{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+main{max-width:1240px;margin:auto;padding:20px max(5vw,16px) 48px}
+.panel{background:var(--card);border-radius:14px;padding:18px}
+.grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:18px;align-items:start}
+.pf-head{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.pf-head img{width:64px;height:64px;border-radius:50%;object-fit:cover;background:#0b1422}
+.pf-head b{font-size:20px;display:block}.pf-head span{color:var(--mute);font-size:13px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute);margin-bottom:12px}
+input,select,textarea{font:16px "Noto Sans TC",system-ui,sans-serif;min-height:44px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#0b1422;color:var(--ink);width:100%}
+textarea{min-height:84px;resize:vertical}
+.btn{font:700 15px "Noto Sans TC",system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--red);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--mute)}
+.row-btns{display:flex;gap:8px;flex-wrap:wrap}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.stat{background:#0b1422;border-radius:12px;padding:12px}
+.stat span{display:block;color:var(--mute);font-size:13px}.stat b{font-size:clamp(20px,2.6vw,28px);font-weight:900;white-space:nowrap}
+.up{color:var(--up)}.down{color:var(--down)}
+.ltabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;align-items:center}
+.ltabs button{font:700 15px "Noto Sans TC",system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.ltabs button.on{background:var(--gold);color:#1a1a1a;border-color:var(--gold)}
+.ltabs select{width:auto;margin-left:auto}
+.item{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:6px 12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
+.item img{width:56px;height:78px;object-fit:contain;background:#0b1422;border-radius:6px;grid-row:1/3}
+.item .nm a{font-weight:700;text-decoration:none}.item .nm a:hover{text-decoration:underline}
+.sub{color:var(--mute);font-size:12px}
+.val{text-align:right;white-space:nowrap}.val b{color:var(--gold);font-size:18px;display:block}
+.edit{grid-column:2/4;display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.edit label{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--mute)}
+.edit select{width:110px}.edit input.n{width:80px}.edit input.p{width:110px}.edit input.t{width:200px}
+.rm{font:13px "Noto Sans TC",system-ui,sans-serif;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;margin-left:auto}
+.rm:hover{color:var(--up);border-color:var(--up)}
+.empty{padding:36px 10px;text-align:center;color:var(--mute)}
+.gate{max-width:520px;margin:40px auto;text-align:center}
+.gate h2{font-size:28px;margin:0 0 10px}
+.note{color:var(--mute);font-size:13px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.item{grid-template-columns:48px minmax(0,1fr)}.item img{width:48px;height:67px}.val{grid-column:2;text-align:left}.edit{grid-column:1/3}.edit input.t{width:100%}.ltabs select{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <h1>我的收藏</h1>
+  <div class="right">
+    <nav class="tabs"><a href="./">各彈排行</a><a href="cards.html">全卡價格</a><a class="on" href="account.html" aria-current="page">我的收藏</a></nav>
+    <div id="member"></div>
+  </div>
+</div></header>
+<main id="main"><p class="note">載入中…</p></main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="member.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https:\/\/(cdn\.)?snkrdunk\.com\//.test(u)?u:'#';
+const usd=n=>n==null?'—':(n<0?'-':'')+'$'+Math.abs(Math.round(n)).toLocaleString('en-US');
+const label=c=>String(c).replace(/^(OP|EB)(\d+)$/,'$1-$2');
+const GK={PSA10:'psa10',PSA9:'psa9',raw:'raw'},GN={PSA10:'PSA10',PSA9:'PSA9',raw:'未鑑定'};
+let cards=new Map(),tab='owned',sort='value';
+try{tab=localStorage.getItem('opcg-acc-tab')||'owned';sort=localStorage.getItem('opcg-acc-sort')||'value'}catch(e){}
+
+const priceOf=(c,g)=>c?c[GK[g]]??null:null;
+const rowsOf=st=>[...Member.items.entries()].filter(([,e])=>e[st]).map(([id,e])=>({id,r:e[st],c:cards.get(id)}));
+
+const stats=()=>{
+  const own=rowsOf('owned'),wish=rowsOf('wishlist');
+  let qty=0,val=0,cost=0,costKnown=0,miss=0,wcost=0,wmiss=0;
+  for(const {r,c} of own){qty+=r.qty;const p=priceOf(c,r.grade);if(p==null)miss++;else val+=p*r.qty;if(r.paid!=null){cost+=r.paid*r.qty;costKnown+=p==null?0:p*r.qty}}
+  for(const {r,c} of wish){const p=priceOf(c,r.grade);if(p==null)wmiss++;else wcost+=p*r.qty}
+  const pl=costKnown-cost;
+  return `<div class="stats">
+    <div class="stat"><span>已擁有</span><b>${own.length} 種／${qty} 張</b></div>
+    <div class="stat"><span>估計市值（目前在架最低價）</span><b>${usd(val)}</b>${miss?`<span>${miss} 種目前無在架價格未計入</span>`:''}</div>
+    <div class="stat"><span>買入成本（有填的）</span><b>${usd(cost)}</b></div>
+    <div class="stat"><span>帳面損益（有填成本的卡）</span><b class="${pl>0?'up':pl<0?'down':''}">${pl>0?'+':''}${usd(pl)}</b></div>
+    <div class="stat"><span>待買清單預估花費</span><b>${usd(wcost)}</b>${wmiss?`<span>${wmiss} 種目前無在架</span>`:`<span>${wish.length} 種</span>`}</div>
+  </div>`;
+};
+
+const itemHtml=(st,{id,r,c})=>{
+  const name=c?c.name:`商品 ${id}`;
+  const p=priceOf(c,r.grade);
+  const other=c?['PSA10','PSA9','raw'].map(g=>`${GN[g]} ${usd(priceOf(c,g))}${g==='raw'&&c.rawGrade?`(${esc(c.rawGrade)})`:''}`).join('・'):'這張卡已不在網站資料裡';
+  const valTxt=st==='owned'?`<b>${usd(p==null?null:p*r.qty)}</b><span class="sub">${GN[r.grade]} ${usd(p)} × ${r.qty}</span>`:`<b>${usd(p)}</b><span class="sub">${GN[r.grade]} 在架最低</span>`;
+  const gsel=`<label>${st==='owned'?'等級':'想買的等級'}<select data-f="grade">${Object.keys(GN).map(g=>`<option value="${g}"${g===r.grade?' selected':''}>${GN[g]}</option>`).join('')}</select></label>`;
+  const qty=`<label>數量<input class="n" type="number" min="1" max="999" inputmode="numeric" data-f="qty" value="${esc(r.qty)}"></label>`;
+  const paid=st==='owned'?`<label>買入單價 US$<input class="p" type="number" min="0" step="0.01" inputmode="decimal" data-f="paid" value="${r.paid==null?'':esc(r.paid)}" placeholder="選填"></label>`:'';
+  const note=`<label>備註<input class="t" type="text" maxlength="200" data-f="note" value="${esc(r.note||'')}" placeholder="選填"></label>`;
+  const move=st==='wishlist'?`<button type="button" class="rm" data-move="${esc(id)}">買到了 → 已擁有</button>`:'';
+  return `<div class="item" data-id="${esc(id)}" data-st="${st}">
+    <img src="${esc(safeUrl(c?.img))}" alt="" loading="lazy" referrerpolicy="no-referrer">
+    <div class="nm"><a href="${esc(safeUrl(c?.url||'https://snkrdunk.com/en/trading-cards/'+id))}" target="_blank" rel="noopener">${esc(name)}</a>
+      <div class="sub">${c?esc(label(c.set))+'・':''}${other}</div></div>
+    <div class="val">${valTxt}</div>
+    <div class="edit">${gsel}${qty}${paid}${note}${move}<button type="button" class="rm" data-rm="${esc(id)}">移除</button></div>
+  </div>`;
+};
+
+const listHtml=()=>{
+  let rows=rowsOf(tab);
+  const v=x=>{const p=priceOf(x.c,x.r.grade);return p==null?-1:p*(tab==='owned'?x.r.qty:1)};
+  if(sort==='value')rows.sort((a,b)=>v(b)-v(a));
+  else if(sort==='new')rows.sort((a,b)=>String(b.r.created_at).localeCompare(a.r.created_at));
+  else rows.sort((a,b)=>String(a.c?.set||'zz').localeCompare(b.c?.set||'zz')||String(a.c?.no||'').localeCompare(String(b.c?.no||''),'en',{numeric:true}));
+  const n1=rowsOf('owned').length,n2=rowsOf('wishlist').length;
+  return `<div class="ltabs">
+      <button type="button" data-tab="owned" class="${tab==='owned'?'on':''}">已擁有（${n1}）</button>
+      <button type="button" data-tab="wishlist" class="${tab==='wishlist'?'on':''}">待買清單（${n2}）</button>
+      <select id="sort" aria-label="排序"><option value="value"${sort==='value'?' selected':''}>依價值 高→低</option><option value="new"${sort==='new'?' selected':''}>依加入時間</option><option value="set"${sort==='set'?' selected':''}>依彈數／卡號</option></select>
+    </div>`+(rows.length?rows.map(x=>itemHtml(tab,x)).join(''):`<p class="empty">${tab==='owned'?'還沒有已擁有的卡。':'待買清單是空的。'}到「<a href="cards.html">全卡價格</a>」或「<a href="./">各彈排行</a>」按卡片上的按鈕加入。</p>`);
+};
+
+const profileHtml=()=>{
+  const p=Member.profile||{},u=Member.user;
+  const av=p.avatar_url&&/^https:\/\//.test(p.avatar_url)?`<img src="${esc(p.avatar_url)}" alt="" referrerpolicy="no-referrer">`:'<img alt="">';
+  const since=u.created_at?new Date(u.created_at).toLocaleDateString('zh-TW'):'';
+  return `<form class="panel" id="pf">
+    <div class="pf-head">${av}<div><b>${esc(p.display_name||'未命名會員')}</b><span>${esc(u.email||'')}${since?'・'+esc(since)+' 加入':''}</span></div></div>
+    <label class="f">暱稱<input name="display_name" maxlength="40" value="${esc(p.display_name||'')}"></label>
+    <label class="f">最愛角色<input name="favorite_character" maxlength="40" value="${esc(p.favorite_character||'')}" placeholder="例如 魯夫、娜美"></label>
+    <label class="f">自我介紹<textarea name="bio" maxlength="300" placeholder="想收的系列、交易方式…">${esc(p.bio||'')}</textarea></label>
+    <div class="row-btns"><button class="btn" type="submit">儲存個人資料</button><button class="btn ghost" type="button" id="out">登出</button></div>
+  </form>`;
+};
+
+const render=()=>{
+  if(!Member.enabled){$('main').innerHTML='<div class="gate"><h2>會員功能尚未開通</h2><p class="note">網站管理者還在設定中。</p></div>';return}
+  if(!Member.user){$('main').innerHTML='<div class="gate"><h2>登入後開始記錄收藏</h2><p class="note">用 Google 帳號登入，就能把卡片加入「已擁有」或「待買清單」，並看到收藏的估計市值。每個人的收藏只有自己看得到。</p><p><button class="btn" type="button" id="gl">Google 登入</button></p></div>';return}
+  if($('pf')&&$('lists')){$('lists').innerHTML=stats()+listHtml();return}   // 保留正在編輯的個人資料表單
+  $('main').innerHTML=`<div class="grid">${profileHtml()}<section class="panel" id="lists">${stats()+listHtml()}</section></div>`;
+};
+
+$('main').addEventListener('click',e=>{
+  if(e.target.closest('#gl'))return Member.signIn();
+  if(e.target.closest('#out'))return Member.signOut();
+  const t=e.target.closest('[data-tab]');if(t){tab=t.dataset.tab;try{localStorage.setItem('opcg-acc-tab',tab)}catch(_){}return render()}
+  const rm=e.target.closest('[data-rm]');if(rm){const it=rm.closest('.item');if(confirmRm(rm))Member.toggle(rm.dataset.rm,it.dataset.st);return}
+  const mv=e.target.closest('[data-move]');if(mv){const id=mv.dataset.move,r=Member.items.get(id).wishlist;
+    (async()=>{if(!Member.has(id,'owned'))await Member.toggle(id,'owned');await Member.update(id,'owned',{grade:r.grade,qty:r.qty,note:r.note});await Member.toggle(id,'wishlist')})();}
+});
+// 移除前先按一次變成「確定移除？」，避免誤刪（頁面框架不允許 confirm 對話框時也能用）
+const confirmRm=b=>{if(b.dataset.armed){return true}b.dataset.armed=1;b.textContent='確定移除？';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='移除'}},3000);return false};
+$('main').addEventListener('change',e=>{
+  if(e.target.id==='sort'){sort=e.target.value;try{localStorage.setItem('opcg-acc-sort',sort)}catch(_){}return render()}
+  const f=e.target.dataset.f;if(!f)return;
+  const it=e.target.closest('.item');let v=e.target.value;
+  if(f==='qty'){v=Math.max(1,Math.min(999,Math.round(+v)||1))}
+  else if(f==='paid'){v=v===''?null:Math.max(0,+v)}
+  else if(f==='note'){v=v.slice(0,200)||null}
+  Member.update(it.dataset.id,it.dataset.st,{[f]:v});
+});
+$('main').addEventListener('submit',e=>{
+  if(e.target.id!=='pf')return;e.preventDefault();
+  const fd=new FormData(e.target);
+  Member.saveProfile({display_name:fd.get('display_name').slice(0,40),favorite_character:fd.get('favorite_character').slice(0,40),bio:fd.get('bio').slice(0,300)}).then(ok=>{if(ok){$('main').innerHTML='';render()}});
+});
+
+Member.on(render);
+fetch('cards.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{
+  if(d&&d.cards)for(const c of d.cards)cards.set(String(c.id),c);
+  return Member.ready;
+}).then(render);
+}
+</script>
+</body>
+</html>

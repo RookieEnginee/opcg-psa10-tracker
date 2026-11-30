@@ -1,0 +1,133 @@
+// 會員功能：Google 登入、已擁有／待買清單。各頁面共用。
+{
+const cfg = window.OPCG_SUPABASE || {};
+const enabled = !!(cfg.url && cfg.anonKey && window.supabase);
+const listeners = new Set();
+const items = new Map();          // card_id -> { owned: row|null, wishlist: row|null }
+let sb = null, user = null, profile = null;
+
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const emit = () => { for (const f of listeners) { try { f() } catch (e) { console.error(e) } } renderBar() };
+const toast = msg => {
+  let t = document.getElementById('m-toast');
+  if (!t) { t = document.createElement('div'); t.id = 'm-toast'; t.setAttribute('role', 'status'); document.body.appendChild(t) }
+  t.textContent = msg; t.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), 2200);
+};
+
+async function loadAll() {
+  items.clear(); profile = null;
+  if (!user) return;
+  const [p, c] = await Promise.all([
+    sb.from('profiles').select('*').eq('id', user.id).maybeSingle(),
+    sb.from('collection').select('*').limit(5000),
+  ]);
+  profile = p.data || null;
+  for (const r of c.data || []) {
+    const e = items.get(r.card_id) || { owned: null, wishlist: null };
+    e[r.status] = r; items.set(r.card_id, e);
+  }
+}
+
+const M = window.Member = {
+  enabled,
+  get user() { return user },
+  get profile() { return profile },
+  items,
+  on(f) { listeners.add(f); return () => listeners.delete(f) },
+  has(id, status) { return !!items.get(String(id))?.[status] },
+  async signIn() {
+    if (!enabled) return toast('會員功能尚未設定完成');
+    await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
+  },
+  async signOut() { await sb.auth.signOut(); },
+  async toggle(id, status) {
+    id = String(id);
+    if (!user) { toast('請先登入會員'); return M.signIn() }
+    const e = items.get(id) || { owned: null, wishlist: null };
+    if (e[status]) {
+      const { error } = await sb.from('collection').delete().match({ user_id: user.id, card_id: id, status });
+      if (error) return toast('操作失敗：' + error.message);
+      e[status] = null;
+      toast(status === 'owned' ? '已從「已擁有」移除' : '已從待買清單移除');
+    } else {
+      const { data, error } = await sb.from('collection').insert({ card_id: id, status }).select().single();
+      if (error) return toast('操作失敗：' + error.message);
+      e[status] = data;
+      toast(status === 'owned' ? '已加入「已擁有」' : '已加入待買清單');
+    }
+    items.set(id, e); emit();
+  },
+  async update(id, status, patch) {
+    id = String(id);
+    const { data, error } = await sb.from('collection').update(patch).match({ user_id: user.id, card_id: id, status }).select().single();
+    if (error) { toast('儲存失敗：' + error.message); return false }
+    items.get(id)[status] = data; emit(); return true;
+  },
+  async saveProfile(patch) {
+    const { data, error } = await sb.from('profiles').upsert({ id: user.id, ...patch }).select().single();
+    if (error) { toast('儲存失敗：' + error.message); return false }
+    profile = data; emit(); toast('已儲存個人資料'); return true;
+  },
+  // 卡片上的兩顆按鈕
+  buttons(id) {
+    if (!enabled) return '';
+    const o = M.has(id, 'owned'), w = M.has(id, 'wishlist');
+    return `<span class="m-btns"><button type="button" class="m-b${o ? ' on' : ''}" data-mcard="${esc(id)}" data-mstatus="owned" aria-pressed="${o}">${o ? '✓ 已擁有' : '＋ 已擁有'}</button>` +
+      `<button type="button" class="m-b w${w ? ' on' : ''}" data-mcard="${esc(id)}" data-mstatus="wishlist" aria-pressed="${w}">${w ? '★ 待買' : '☆ 待買'}</button></span>`;
+  },
+  badges(id) {
+    const o = M.has(id, 'owned'), w = M.has(id, 'wishlist');
+    return (o ? '<span class="m-badge">已擁有</span>' : '') + (w ? '<span class="m-badge w">待買</span>' : '');
+  },
+  toast,
+};
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-mcard]');
+  if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  b.disabled = true;
+  M.toggle(b.dataset.mcard, b.dataset.mstatus).finally(() => { b.disabled = false });
+});
+
+function renderBar() {
+  const el = document.getElementById('member');
+  if (!el) return;
+  if (!enabled) { el.innerHTML = ''; return }
+  if (!user) { el.innerHTML = '<button type="button" class="m-login" id="m-login">Google 登入</button>'; return }
+  const name = profile?.display_name || user.email;
+  const av = profile?.avatar_url && /^https:\/\//.test(profile.avatar_url) ? `<img src="${esc(profile.avatar_url)}" alt="" referrerpolicy="no-referrer">` : '';
+  el.innerHTML = `<a class="m-me" href="account.html">${av}<span>${esc(name)}</span></a>`;
+}
+document.addEventListener('click', e => { if (e.target.closest('#m-login')) M.signIn() });
+
+const style = document.createElement('style');
+style.textContent = `
+#member{display:flex;align-items:center}
+.m-login,.m-me{font:700 14px "Noto Sans TC",system-ui,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:#fff;color:#c8102e;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.m-me img{width:26px;height:26px;border-radius:50%;object-fit:cover}
+.m-me span{max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m-btns{display:flex;gap:6px;flex-wrap:wrap}
+.m-b{font:700 13px "Noto Sans TC",system-ui,sans-serif;min-height:36px;padding:0 10px;border-radius:8px;border:1px solid #3a5078;background:transparent;color:#c9d4e4;cursor:pointer;white-space:nowrap}
+.m-b:hover{border-color:#ffc94d}.m-b.on{background:#4cd4a0;border-color:#4cd4a0;color:#0e1828}.m-b.w.on{background:#ffc94d;border-color:#ffc94d}
+.m-b:disabled{opacity:.6}
+.m-badge{display:inline-block;font:700 12px "Noto Sans TC",system-ui,sans-serif;padding:1px 7px;border-radius:999px;background:#4cd4a0;color:#0e1828;margin-left:4px;white-space:nowrap}.m-badge.w{background:#ffc94d}
+#m-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#fff;color:#0e1828;padding:10px 18px;border-radius:999px;font:700 14px "Noto Sans TC",system-ui,sans-serif;opacity:0;pointer-events:none;transition:.2s;z-index:50;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+#m-toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){#m-toast{transition:none}}`;
+document.head.appendChild(style);
+
+M.ready = (async () => {
+  if (!enabled) { renderBar(); return }
+  sb = window.supabase.createClient(cfg.url, cfg.anonKey, { auth: { persistSession: true, detectSessionInUrl: true, flowType: 'pkce' } });
+  M.client = sb;
+  const { data } = await sb.auth.getSession();
+  user = data.session?.user || null;
+  await loadAll(); emit();
+  sb.auth.onAuthStateChange(async (ev, session) => {
+    const nu = session?.user || null;
+    if ((nu?.id || null) === (user?.id || null)) return;
+    user = nu; await loadAll(); emit();
+  });
+})().catch(e => { console.error(e); renderBar() });
+}

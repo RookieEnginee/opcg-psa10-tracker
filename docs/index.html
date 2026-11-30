@@ -17,7 +17,7 @@ a{color:inherit}
 h1{margin:0 0 8px;font-size:clamp(26px,4vw,42px);line-height:1.1;font-weight:900;text-wrap:balance}
 .total{font-size:clamp(40px,7vw,72px);font-weight:900;line-height:1;white-space:nowrap}
 .delta{font-weight:700;margin-left:8px;font-size:18px;white-space:nowrap}
-.tabs{display:flex;gap:6px;margin-bottom:14px}.tabs a{padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.22);text-decoration:none;font-weight:700;font-size:14px}.tabs a.on{background:#fff;color:var(--red)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs a{padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.22);text-decoration:none;font-weight:700;font-size:14px}.tabs a.on{background:#fff;color:var(--red)}
 .pick{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 14px;font-size:14px}
 .pick .seg{display:flex;border-radius:10px;overflow:hidden;background:rgba(0,0,0,.25)}
 .pick button{font:700 15px "Noto Sans TC",system-ui,sans-serif;min-width:44px;min-height:40px;border:0;background:transparent;color:#fff;cursor:pointer}
@@ -41,8 +41,11 @@ section{padding:22px 0;border-bottom:1px solid var(--line);scroll-margin-top:60p
 h2{margin:0;font-size:24px}h2 small{font-weight:400;color:var(--mute);font-size:15px;margin-left:6px}
 .sub{color:var(--gold);font-weight:700;white-space:nowrap}
 .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,210px));gap:14px;margin-top:12px}
-.card{position:relative;background:var(--card);border-radius:12px;padding:10px;text-decoration:none;display:flex;flex-direction:column;gap:6px;transition:transform .15s}
-.card:hover,.card:focus-visible{transform:translateY(-3px);outline:2px solid var(--gold)}
+.card{position:relative;background:var(--card);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px;transition:transform .15s}
+.card>a{text-decoration:none;display:flex;flex-direction:column;gap:6px}
+.card .m-btns{margin-top:auto}.card .m-b{flex:1;padding:0 6px}
+.card .m-badge{position:absolute;top:16px;right:16px;margin:0}.card .m-badge+.m-badge{top:40px}
+.card:hover,.card:focus-within{transform:translateY(-3px);outline:2px solid var(--gold)}
 .card img{width:100%;aspect-ratio:5/7;object-fit:contain;background:#0a1220;border-radius:8px}
 .rk{position:absolute;top:16px;left:16px;background:var(--red);border-radius:6px;padding:0 8px;font-weight:900}
 .price{font-size:22px;font-weight:900;color:var(--gold);white-space:nowrap}
@@ -64,7 +67,7 @@ footer{color:var(--mute);font-size:13px;max-width:1240px;margin:auto;padding:0 m
 <body>
 <header class="hero"><div class="hero-in">
   <div>
-    <div class="tabs"><a class="on" href="./" aria-current="page">各彈排行</a><a href="cards.html">全卡價格</a></div>
+    <div class="topbar"><div class="tabs"><a class="on" href="./" aria-current="page">各彈排行</a><a href="cards.html">全卡價格</a><a href="account.html">我的收藏</a></div><div id="member"></div></div>
     <h1>ONE PIECE 卡牌｜各彈 PSA10 前<span id="nT">三</span>貴</h1>
     <div class="pick" role="group" aria-label="每彈顯示幾名"><span>每彈顯示前</span><span class="seg" id="seg"><button type="button" data-n="3">3</button><button type="button" data-n="5">5</button><button type="button" data-n="10">10</button><button type="button" data-n="20">20</button></span><input type="number" id="nIn" min="1" max="50" inputmode="numeric" aria-label="自訂名次"><span>名</span></div>
     <div class="series" id="series"></div>
@@ -79,6 +82,9 @@ footer{color:var(--mute);font-size:13px;max-width:1240px;margin:auto;padding:0 m
   資料來源：<a href="https://snkrdunk.com/en/" rel="noopener">SNKRDUNK</a>（英文站），每天台灣時間清晨自動更新。價格為各卡目前 PSA 10 在架最低售價（US$，不含運費與手續費），不是成交價；當下沒有 PSA10 在架的卡不列入排名。
   分兩類：OP 一般補充包（Booster Pack）與 EB 額外補充包（Extra Booster）；以 SNKRDUNK 標示的封入商品歸類，含封入該彈的 SP／週年紀念卡，不含 EN／CN 版與 Premium Booster。
 </footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="member.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -131,7 +137,7 @@ const render=()=>{
   $('series').innerHTML=G.map(g=>`<a href="#g-${esc(g.code)}">${esc(g.name)}<b>${esc(usd(g.total))} ${chg(g.total,pg(g))}</b></a>`).join('');
   $('nav').innerHTML=G.map(g=>`<span class="sep">${esc(g.code)}</span>`+g.sets.map(s=>`<a href="#${esc(s.code)}">${esc(label(s.code))}</a>`).join('')).join('')+'<a href="#summary">總表</a>';
   const sec=s=>{
-    const cards=s.cards.map((c,i)=>`<a class="card" href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener"><span class="rk">#${i+1}</span><img src="${esc(safeUrl(c.img))}" alt="${esc(c.name)}" loading="lazy" referrerpolicy="no-referrer"><span class="price">${esc(usd(c.price))}</span><span class="nm">${esc(c.name)}</span></a>`).join('');
+    const cards=s.cards.map((c,i)=>`<div class="card"><span class="rk">#${i+1}</span>${window.Member?Member.badges(c.id):''}<a href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener"><img src="${esc(safeUrl(c.img))}" alt="${esc(c.name)}" loading="lazy" referrerpolicy="no-referrer"><span class="price">${esc(usd(c.price))}</span><span class="nm">${esc(c.name)}</span></a>${window.Member?Member.buttons(c.id):''}</div>`).join('');
     const note=s.cards.length<n?`<p class="note">本彈目前只有 ${s.cards.length} 張卡有 PSA10 在架。</p>`:'';
     return `<section id="${esc(s.code)}"><div class="sh"><h2>${esc(label(s.code))}<small>${esc(s.name)}</small></h2><span class="sub">小計 ${esc(usd(s.subtotal))} ${chg(s.subtotal,histSet(prev,s.code))}</span></div>${note}<div class="row">${cards}</div></section>`};
   const secs=G.map(g=>`<div class="group" id="g-${esc(g.code)}"><h2>${esc(g.name)} <small>${esc(usd(g.total))}・${esc(g.count)} 張</small></h2>${g.sets.map(sec).join('')}</div>`).join('');
@@ -157,6 +163,7 @@ Promise.all([j('data.json'),j('history.json').catch(()=>[]),j('cards.json').catc
     for(const s of d.sets)ranked[s.code]=s.cards;
   }
   render();
+  Member.on(render);Member.ready.then(render);
 }).catch(()=>{$('main').innerHTML='<p class="err">資料載入失敗，請稍後再試。</p>'});
 }
 </script>
