@@ -36,3 +36,9 @@ jobs:
           git diff --cached --quiet || git commit -m "Update PSA10 prices $(TZ=Asia/Taipei date +%F)"
           git pull --rebase origin main
           git push
+      - name: Record member collection values
+        continue-on-error: true
+        env:
+          SUPABASE_URL: https://dqeilipenvhnkkbynzfk.supabase.co
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: python scripts/snapshot_values.py

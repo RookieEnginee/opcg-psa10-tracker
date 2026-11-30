@@ -52,6 +52,16 @@ textarea{min-height:84px;resize:vertical}
 .gate{max-width:520px;margin:40px auto;text-align:center}
 .gate h2{font-size:28px;margin:0 0 10px}
 .note{color:var(--mute);font-size:13px}
+.left{display:flex;flex-direction:column;gap:18px}
+.trend h2{margin:0;font-size:18px}
+.th{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.rng{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.rng button{font:700 13px "Noto Sans TC",system-ui,sans-serif;min-height:36px;padding:0 10px;border:0;background:transparent;color:var(--mute);cursor:pointer}
+.rng button.on{background:var(--gold);color:#1a1a1a}
+.tv{margin:10px 0 4px}.tv b{font-size:26px;font-weight:900;color:var(--gold)}.tv span{margin-left:8px;font-weight:700;white-space:nowrap}
+.fig{position:relative;height:200px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.tip{position:absolute;top:0;pointer-events:none;background:#fff;color:#0e1828;border-radius:8px;padding:4px 8px;font-size:12px;white-space:nowrap;transform:translateX(-50%)}
+.legend{display:inline-flex;align-items:center;gap:4px;margin-right:10px}.legend i{display:inline-block;width:14px;height:3px;background:var(--gold)}.legend i.c{background:none;border-top:2px dashed #9fb0c8}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.item{grid-template-columns:48px minmax(0,1fr)}.item img{width:48px;height:67px}.val{grid-column:2;text-align:left}.edit{grid-column:1/3}.edit input.t{width:100%}.ltabs select{margin-left:0;width:100%}}
 </style>
@@ -84,17 +94,21 @@ try{tab=localStorage.getItem('opcg-acc-tab')||'owned';sort=localStorage.getItem(
 const priceOf=(c,g)=>c?c[GK[g]]??null:null;
 const rowsOf=st=>[...Member.items.entries()].filter(([,e])=>e[st]).map(([id,e])=>({id,r:e[st],c:cards.get(id)}));
 
-const stats=()=>{
+const calc=()=>{
   const own=rowsOf('owned'),wish=rowsOf('wishlist');
   let qty=0,val=0,cost=0,costKnown=0,miss=0,wcost=0,wmiss=0;
   for(const {r,c} of own){qty+=r.qty;const p=priceOf(c,r.grade);if(p==null)miss++;else val+=p*r.qty;if(r.paid!=null){cost+=r.paid*r.qty;costKnown+=p==null?0:p*r.qty}}
   for(const {r,c} of wish){const p=priceOf(c,r.grade);if(p==null)wmiss++;else wcost+=p*r.qty}
+  return {own,wish,qty,val,cost,costKnown,miss,wcost,wmiss};
+};
+const stats=()=>{
+  const {own,wish,qty,val,cost,costKnown,miss,wcost,wmiss}=calc();
   const pl=costKnown-cost;
   return `<div class="stats">
     <div class="stat"><span>已擁有</span><b>${own.length} 種／${qty} 張</b></div>
-    <div class="stat"><span>估計市值（目前在架最低價）</span><b>${usd(val)}</b>${miss?`<span>${miss} 種目前無在架價格未計入</span>`:''}</div>
-    <div class="stat"><span>買入成本（有填的）</span><b>${usd(cost)}</b></div>
-    <div class="stat"><span>帳面損益（有填成本的卡）</span><b class="${pl>0?'up':pl<0?'down':''}">${pl>0?'+':''}${usd(pl)}</b></div>
+    <div class="stat"><span>估計市值</span><b>${usd(val)}</b>${miss?`<span>${miss} 種目前無在架價格未計入</span>`:''}</div>
+    <div class="stat"><span>買入成本</span><b>${usd(cost)}</b></div>
+    <div class="stat"><span>帳面損益</span><b class="${pl>0?'up':pl<0?'down':''}">${pl>0?'+':''}${usd(pl)}</b></div>
     <div class="stat"><span>待買清單預估花費</span><b>${usd(wcost)}</b>${wmiss?`<span>${wmiss} 種目前無在架</span>`:`<span>${wish.length} 種</span>`}</div>
   </div>`;
 };
@@ -148,8 +162,9 @@ const profileHtml=()=>{
 const render=()=>{
   if(!Member.enabled){$('main').innerHTML='<div class="gate"><h2>會員功能尚未開通</h2><p class="note">網站管理者還在設定中。</p></div>';return}
   if(!Member.user){$('main').innerHTML='<div class="gate"><h2>登入後開始記錄收藏</h2><p class="note">用 Google 帳號登入，就能把卡片加入「已擁有」或「待買清單」，並看到收藏的估計市值。每個人的收藏只有自己看得到。</p><p><button class="btn" type="button" id="gl">Google 登入</button></p></div>';return}
-  if($('pf')&&$('lists')){$('lists').innerHTML=stats()+listHtml();return}   // 保留正在編輯的個人資料表單
-  $('main').innerHTML=`<div class="grid">${profileHtml()}<section class="panel" id="lists">${stats()+listHtml()}</section></div>`;
+  if($('pf')&&$('lists')){$('lists').innerHTML=stats()+listHtml();drawTrend();return}   // 保留正在編輯的個人資料表單
+  $('main').innerHTML=`<div class="grid"><div class="left">${profileHtml()}<section class="panel trend"><div class="th"><h2>收藏市值走勢</h2><div class="rng" id="rng">${[30,90,365,0].map(d=>`<button type="button" data-d="${d}"${d===range?' class="on"':''}>${d?d+' 天':'全部'}</button>`).join('')}</div></div><p class="tv" id="tv"></p><div class="fig" id="fig"><svg id="svg" role="img" aria-label="收藏市值走勢圖"></svg><div class="tip" id="tip" hidden></div></div><p class="note" id="tnote"></p></section></div><section class="panel" id="lists">${stats()+listHtml()}</section></div>`;
+  ro.observe($('fig'));loadHist();
 };
 
 $('main').addEventListener('click',e=>{
@@ -176,6 +191,51 @@ $('main').addEventListener('submit',e=>{
   const fd=new FormData(e.target);
   Member.saveProfile({display_name:fd.get('display_name').slice(0,40),favorite_character:fd.get('favorite_character').slice(0,40),bio:fd.get('bio').slice(0,300)}).then(ok=>{if(ok){$('main').innerHTML='';render()}});
 });
+
+// ---- 收藏市值走勢 ----
+let range=90,hist=[];try{range=+(localStorage.getItem('opcg-acc-range')??90)}catch(e){}
+const todayStr=()=>new Date(Date.now()+8*3600e3).toISOString().slice(0,10);
+async function loadHist(){
+  if(!Member.user||!Member.client)return;
+  const {data}=await Member.client.from('value_history').select('date,value,cost,cost_value,cards,missing').order('date').limit(2000);
+  hist=(data||[]).map(r=>({date:r.date,value:+r.value,cost:+r.cost,cv:+r.cost_value}));drawTrend();
+}
+const series=()=>{
+  const {val,cost,costKnown}=calc(),t=todayStr();
+  const s=hist.filter(h=>h.date!==t).concat([{date:t,value:val,cost,cv:costKnown,live:true}]);
+  if(!range)return s;
+  const from=new Date(Date.now()+8*3600e3-range*864e5).toISOString().slice(0,10);
+  return s.filter(h=>h.date>=from);
+};
+function drawTrend(){
+  const svg=$('svg');if(!svg)return;
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+  const pts=series(),last=pts[pts.length-1],first=pts[0];
+  const d=last.value-first.value;
+  $('tv').innerHTML=`<b>${esc(usd(last.value))}</b>`+(pts.length>1?`<span class="${d>0?'up':d<0?'down':''}">${d>0?'▲':d<0?'▼':'±'} ${esc(usd(Math.abs(d)))}（${range?range+' 天':'全部期間'}）</span>`:'');
+  const hasCost=pts.some(p=>p.cost>0);
+  $('tnote').innerHTML=(hasCost?'<span class="legend"><i></i>估計市值</span><span class="legend"><i class="c"></i>買入成本</span><br>':'')+(pts.length<2?'每天台灣時間清晨更新價格後會自動記錄一筆，累積兩天以上就會畫出走勢。':'每天清晨依當天價格自動記錄；最右邊一點是目前即時估值。');
+  if(pts.length<2){svg.innerHTML=`<line x1="0" x2="${W}" y1="${H/2}" y2="${H/2}" stroke="#27395a" stroke-dasharray="4 4"/><circle cx="${W-8}" cy="${H/2}" r="5" fill="#ffc94d"/>`;return}
+  const vals=pts.flatMap(p=>hasCost?[p.value,p.cost]:[p.value]);
+  let mn=Math.min(...vals),mx=Math.max(...vals);if(mx===mn){mx+=1;mn=Math.max(0,mn-1)}
+  const pl=8,pr=8,pt=12,pb=W<420?10:22;
+  const x=i=>pl+i*(W-pl-pr)/(pts.length-1),y=v=>pt+(mx-v)*(H-pt-pb)/(mx-mn);
+  const path=k=>pts.map((p,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${y(p[k]).toFixed(1)}`).join('');
+  svg.innerHTML=`<path d="${path('value')} L${x(pts.length-1)},${H-pb} L${x(0)},${H-pb}Z" fill="rgba(255,201,77,.12)"/>`+
+    (hasCost?`<path d="${path('cost')}" fill="none" stroke="#9fb0c8" stroke-width="1.5" stroke-dasharray="5 4"/>`:'')+
+    `<path d="${path('value')}" fill="none" stroke="#ffc94d" stroke-width="2.5" stroke-linejoin="round"/>`+
+    `<circle cx="${x(pts.length-1)}" cy="${y(last.value)}" r="4.5" fill="#ffc94d"/>`+
+    (W<420?'':`<text x="${pl}" y="${H-6}" fill="#9fb0c8" font-size="11">${esc(first.date)}</text><text x="${W-pr}" y="${H-6}" fill="#9fb0c8" font-size="11" text-anchor="end">${last.live?'現在':esc(last.date)}</text>`)+
+    `<line id="hl" y1="${pt}" y2="${H-pb}" stroke="#eef2f7" stroke-opacity=".35" visibility="hidden"/>`;
+  svg.onpointermove=e=>{const r=svg.getBoundingClientRect(),i=Math.max(0,Math.min(pts.length-1,Math.round((e.clientX-r.left-pl)/((W-pl-pr)/(pts.length-1))))),p=pts[i];
+    const hl=svg.querySelector('#hl');hl.setAttribute('x1',x(i));hl.setAttribute('x2',x(i));hl.setAttribute('visibility','visible');
+    const tip=$('tip');tip.hidden=false;tip.style.left=Math.max(60,Math.min(W-60,x(i)))+'px';
+    tip.textContent=`${p.live?'現在':p.date}　${usd(p.value)}`+(hasCost&&p.cost?`（成本 ${usd(p.cost)}）`:'')};
+  svg.onpointerleave=()=>{$('tip').hidden=true;const hl=svg.querySelector('#hl');if(hl)hl.setAttribute('visibility','hidden')};
+}
+const ro=new ResizeObserver(()=>drawTrend());
+$('main').addEventListener('click',e=>{const b=e.target.closest('#rng button');if(!b)return;range=+b.dataset.d;try{localStorage.setItem('opcg-acc-range',range)}catch(_){}
+  for(const x of $('rng').querySelectorAll('button'))x.classList.toggle('on',x===b);drawTrend()});
 
 Member.on(render);
 // 優先用全卡資料；還沒建立時退回各彈排行資料（只有 PSA10 價格）

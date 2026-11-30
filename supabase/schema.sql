@@ -90,3 +90,22 @@ grant select, insert, update, delete on public.collection to authenticated;
 -- 2026-11-30：加入時一併存卡名與圖片，卡片不在網站資料裡時仍能顯示
 alter table public.collection add column if not exists card_name text check (char_length(card_name) <= 200);
 alter table public.collection add column if not exists card_img  text check (char_length(card_img) <= 500 and card_img ~ '^https://cdn\.snkrdunk\.com/');
+
+-- 2026-11-30：每日收藏市值紀錄（由 GitHub Actions 每天更新價格後用 secret key 寫入）
+create table if not exists public.value_history (
+  user_id     uuid not null references auth.users on delete cascade,
+  date        date not null,
+  value       numeric(14, 2) not null default 0,   -- 估計市值（有在架價格的卡）
+  cost        numeric(14, 2) not null default 0,   -- 有填買入價的卡的成本
+  cost_value  numeric(14, 2) not null default 0,   -- 有填買入價的卡的市值（算損益用）
+  cards       int not null default 0,              -- 已擁有張數
+  missing     int not null default 0,              -- 沒有在架價格、未計入市值的種數
+  primary key (user_id, date)
+);
+alter table public.value_history enable row level security;
+drop policy if exists "value_history: read own" on public.value_history;
+create policy "value_history: read own" on public.value_history for select using (auth.uid() = user_id);
+revoke all on public.value_history from anon, authenticated;
+grant select on public.value_history to authenticated;
+grant all on public.value_history to service_role;
+grant select on public.collection to service_role;
