@@ -17,6 +17,7 @@ a{color:inherit}
 h1{margin:0 0 8px;font-size:clamp(26px,4vw,42px);line-height:1.1;font-weight:900;text-wrap:balance}
 .total{font-size:clamp(40px,7vw,72px);font-weight:900;line-height:1;white-space:nowrap}
 .delta{font-weight:700;margin-left:8px;font-size:18px;white-space:nowrap}
+.tabs{display:flex;gap:6px;margin-bottom:14px}.tabs a{padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.22);text-decoration:none;font-weight:700;font-size:14px}.tabs a.on{background:#fff;color:var(--red)}
 .meta{opacity:.9;margin:10px 0 0;font-size:14px}
 .series{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.series a{background:rgba(0,0,0,.22);border-radius:10px;padding:6px 12px;text-decoration:none;font-size:14px}.series b{display:block;font-size:20px;white-space:nowrap}
 .group{margin-top:28px;padding:14px 0 0;border-top:3px solid var(--red);scroll-margin-top:60px}.group>h2{font-size:28px}.group>h2 small{color:var(--gold);font-weight:700}
@@ -57,6 +58,7 @@ footer{color:var(--mute);font-size:13px;max-width:1240px;margin:auto;padding:0 m
 <body>
 <header class="hero"><div class="hero-in">
   <div>
+    <nav class="tabs"><a class="on" href="./" aria-current="page">各彈前三貴</a><a href="cards.html">全卡價格</a></nav>
     <h1>ONE PIECE 卡牌｜各彈 PSA10 前三貴</h1>
     <div class="series" id="series"></div>
     <div><span class="total" id="total">—</span><span class="delta" id="delta"></span></div>

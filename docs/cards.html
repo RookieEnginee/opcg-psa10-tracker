@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>OPCG 全卡價格表</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e1828;--card:#17253b;--line:#27395a;--ink:#eef2f7;--mute:#9fb0c8;--red:#c8102e;--gold:#ffc94d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.top{background:var(--red);padding:18px max(5vw,16px)}
+.top-in{max-width:1240px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:8px 20px;flex-wrap:wrap}
+h1{margin:0;font-size:clamp(24px,3.5vw,36px);font-weight:900;line-height:1.1}
+.tabs{display:flex;gap:6px}.tabs a{padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.22);text-decoration:none;font-weight:700;font-size:14px}.tabs a.on{background:#fff;color:var(--red)}
+main{max-width:1240px;margin:auto;padding:16px max(5vw,16px) 48px}
+.filters{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;background:var(--card);padding:14px;border-radius:12px}
+.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
+select,input[type=text],input[type=number]{font:16px "Noto Sans TC",system-ui,sans-serif;min-height:44px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:#0b1422;color:var(--ink);width:100%}
+.price-box{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:end;border-top:1px solid var(--line);padding-top:12px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{font:700 15px "Noto Sans TC",system-ui,sans-serif;min-height:44px;padding:0 16px;background:#0b1422;color:var(--ink);border:0;cursor:pointer}
+.seg button.on{background:var(--gold);color:#1a1a1a}
+.range{display:flex;gap:6px;align-items:center}.range input{width:110px}
+.chk{display:flex;gap:8px;align-items:center;min-height:44px;font-size:14px;color:var(--ink);cursor:pointer}.chk input{width:20px;height:20px;accent-color:var(--gold)}
+button.reset{font:14px "Noto Sans TC",system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;margin-left:auto}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.summary{margin:14px 0 6px;color:var(--mute);font-size:14px}.summary b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{color:var(--mute);font-weight:400;font-size:13px;position:sticky;top:0;background:var(--bg);z-index:2}
+th button{all:unset;cursor:pointer;color:inherit}th button:hover,th button:focus-visible{color:var(--ink)}
+th.sorted{color:var(--gold)}
+.num{text-align:right;white-space:nowrap}
+td img{width:44px;height:62px;object-fit:contain;background:#0b1422;border-radius:4px;display:block}
+.nm a{text-decoration:none;font-weight:700}.nm a:hover{text-decoration:underline}
+.sub{color:var(--mute);font-size:12px}
+.hl{color:var(--gold);font-weight:900}
+.none{color:#5c6d88}
+.tag{display:inline-block;font-size:12px;padding:0 6px;border-radius:4px;background:var(--line);margin-left:4px}
+.more{display:block;margin:18px auto;font:700 15px "Noto Sans TC",system-ui,sans-serif;min-height:44px;padding:0 24px;border-radius:999px;border:0;background:var(--red);color:#fff;cursor:pointer}
+.empty{padding:40px;text-align:center;color:var(--mute)}
+footer{color:var(--mute);font-size:13px;max-width:1240px;margin:auto;padding:0 max(5vw,16px) 40px}
+@media(max-width:700px){
+ thead{display:none}
+ table,tbody{display:block}
+ tr{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+ td{border:0;padding:0}
+ td.im{grid-row:1/4}
+ td.nm{grid-column:2/4}
+ td.pr{grid-column:2/4;display:flex;gap:14px;flex-wrap:wrap;text-align:left}
+ td.pr span::before{content:attr(data-l)" ";color:var(--mute);font-size:12px}
+ td.dt{grid-column:2/4}
+ .range input{width:90px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <h1>OPCG 全卡價格表</h1>
+  <nav class="tabs"><a href="./">各彈前三貴</a><a class="on" href="cards.html" aria-current="page">全卡價格</a></nav>
+</div></header>
+<main>
+  <form class="filters" id="filters" onsubmit="return false">
+    <label class="f">搜尋卡名／卡號<input type="text" id="q" placeholder="例如 Luffy、OP05-119" autocomplete="off"></label>
+    <label class="f">系列<select id="series"><option value="">全部</option><option value="OP">OP 補充包</option><option value="EB">EB 額外補充包</option></select></label>
+    <label class="f">彈數<select id="set"><option value="">全部</option></select></label>
+    <label class="f">稀有度<select id="rarity"><option value="">全部</option><option>L</option><option>SEC</option><option>SR</option><option>R</option><option>UC</option><option>C</option><option>P</option><option>TR</option></select></label>
+    <label class="f">版本<select id="variant"><option value="">全部</option><option value="1">只看異圖／SP／漫畫</option><option value="0">只看一般版</option></select></label>
+    <div class="price-box">
+      <div class="f">依哪個價格篩選與排序
+        <div class="seg" id="ptype" role="group" aria-label="價格種類">
+          <button type="button" data-k="psa10" class="on">PSA10</button><button type="button" data-k="psa9">PSA9</button><button type="button" data-k="raw">未鑑定</button>
+        </div>
+      </div>
+      <div class="f">價格區間（US$）
+        <div class="range"><input type="number" id="min" min="0" placeholder="最低" inputmode="numeric"><span>～</span><input type="number" id="max" min="0" placeholder="最高" inputmode="numeric"></div>
+      </div>
+      <label class="f">排序<select id="sort"><option value="desc">價格 高→低</option><option value="asc">價格 低→高</option><option value="no">卡號</option></select></label>
+      <label class="chk"><input type="checkbox" id="instock" checked>只顯示此價格有在架</label>
+      <button type="button" class="reset" id="reset">清除篩選</button>
+    </div>
+  </form>
+  <p class="summary" id="summary">載入中…</p><p class="sub" id="upd"></p>
+  <table>
+    <thead><tr><th></th><th>卡片</th><th class="num" data-k="psa10"><button type="button">PSA10</button></th><th class="num" data-k="psa9"><button type="button">PSA9</button></th><th class="num" data-k="raw"><button type="button">未鑑定</button></th><th class="num">檢查日</th></tr></thead>
+    <tbody id="tb"></tbody>
+  </table>
+  <button class="more" id="more" type="button" hidden>顯示更多</button>
+</main>
+<footer>
+  資料來源：<a href="https://snkrdunk.com/en/" rel="noopener">SNKRDUNK</a>（英文站）。價格為當下在架最低售價（US$，不含運費與手續費），不是成交價；「未鑑定」取 S／A／B／C／D 卡況中最便宜的一筆，括號內為卡況（S、A 較好，C、D 有明顯刮痕）。
+  稀有卡（L 異圖、SR、SEC、SP、漫畫等）每天更新，普通卡（C／UC／R）每週日更新，「檢查日」為該卡最後一次查價的日期。
+</footer>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https:\/\/(cdn\.)?snkrdunk\.com\//.test(u)?u:'#';
+const usd=n=>'$'+Number(n).toLocaleString('en-US');
+const label=c=>String(c).replace(/^(OP|EB)(\d+)$/,'$1-$2');
+const PAGE=100;
+let cards=[],sets=[],shown=PAGE;
+const st={q:'',series:'',set:'',rarity:'',variant:'',ptype:'psa10',min:'',max:'',sort:'desc',instock:true};
+const LS='opcg-cards-filter';
+try{Object.assign(st,JSON.parse(localStorage.getItem(LS)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}};
+
+const sync=()=>{
+  $('q').value=st.q;$('series').value=st.series;$('rarity').value=st.rarity;$('variant').value=st.variant;
+  $('min').value=st.min;$('max').value=st.max;$('sort').value=st.sort;$('instock').checked=st.instock;
+  fillSets();$('set').value=st.set;
+  for(const b of $('ptype').querySelectorAll('button'))b.classList.toggle('on',b.dataset.k===st.ptype);
+  for(const th of document.querySelectorAll('th[data-k]'))th.classList.toggle('sorted',th.dataset.k===st.ptype&&st.sort!=='no');
+};
+const fillSets=()=>{
+  const list=sets.filter(s=>!st.series||s.series===st.series);
+  if(st.set&&!list.some(s=>s.code===st.set))st.set='';
+  $('set').innerHTML='<option value="">全部</option>'+list.map(s=>`<option value="${esc(s.code)}">${esc(label(s.code))} ${esc(s.name)}</option>`).join('');
+};
+const cmpNo=(a,b)=>a.set===b.set?String(a.no).localeCompare(String(b.no),'en',{numeric:true})||a.name.localeCompare(b.name):a.set.localeCompare(b.set);
+const filtered=()=>{
+  const q=st.q.trim().toLowerCase(),k=st.ptype,mn=st.min===''?null:+st.min,mx=st.max===''?null:+st.max;
+  let r=cards.filter(c=>{
+    if(st.series&&c.series!==st.series)return false;
+    if(st.set&&c.set!==st.set)return false;
+    if(st.rarity&&c.rarity!==st.rarity)return false;
+    if(st.variant!==''&&String(+c.variant)!==st.variant)return false;
+    if(q&&!(c.name.toLowerCase().includes(q)||String(c.no).toLowerCase().includes(q)))return false;
+    const v=c[k];
+    if((st.instock||mn!==null||mx!==null)&&v==null)return false;
+    if(mn!==null&&v<mn)return false;
+    if(mx!==null&&v>mx)return false;
+    return true;
+  });
+  if(st.sort==='no')r.sort(cmpNo);
+  else r.sort((a,b)=>{const x=a[k],y=b[k];if(x==null&&y==null)return cmpNo(a,b);if(x==null)return 1;if(y==null)return -1;return st.sort==='desc'?y-x:x-y});
+  return r;
+};
+const cell=(c,k,l)=>{const v=c[k];const cls=k===st.ptype?'hl':'';
+  if(v==null)return `<span data-l="${l}" class="none">—</span>`;
+  return `<span data-l="${l}" class="${cls}">${esc(usd(v))}${k==='raw'&&c.rawGrade?`<span class="sub"> (${esc(c.rawGrade)})</span>`:''}</span>`};
+const render=()=>{
+  const r=filtered();
+  const name={psa10:'PSA10',psa9:'PSA9',raw:'未鑑定'}[st.ptype];
+  const withP=r.filter(c=>c[st.ptype]!=null);
+  const sum=withP.reduce((a,c)=>a+c[st.ptype],0);
+  $('summary').innerHTML=`符合 <b>${r.length.toLocaleString()}</b> 張（共 ${cards.length.toLocaleString()} 張）・其中 ${name} 有在架 <b>${withP.length.toLocaleString()}</b> 張，合計 <b>${esc(usd(sum))}</b>`;
+  const rows=r.slice(0,shown).map(c=>`<tr>
+    <td class="im"><img src="${esc(safeUrl(c.img))}" alt="" loading="lazy" referrerpolicy="no-referrer"></td>
+    <td class="nm"><a href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener">${esc(c.name)}</a><div class="sub">${esc(label(c.set))}<span class="tag">${esc(c.rarity)}</span>${c.variant?'<span class="tag">異圖</span>':''}</div></td>
+    <td class="num pr">${cell(c,'psa10','PSA10')}</td>
+    <td class="num pr">${cell(c,'psa9','PSA9')}</td>
+    <td class="num pr">${cell(c,'raw','未鑑定')}</td>
+    <td class="num dt sub">${esc(c.checked||'')}</td></tr>`).join('');
+  $('tb').innerHTML=rows||`<tr><td colspan="6" class="empty">沒有符合條件的卡片，試著放寬篩選。</td></tr>`;
+  $('more').hidden=r.length<=shown;
+  $('more').textContent=`顯示更多（還有 ${(r.length-shown).toLocaleString()} 張）`;
+};
+const update=()=>{shown=PAGE;save();sync();render()};
+
+$('q').addEventListener('input',e=>{st.q=e.target.value;shown=PAGE;save();render()});
+for(const id of ['series','set','rarity','variant','sort'])$(id).addEventListener('change',e=>{st[id]=e.target.value;update()});
+for(const id of ['min','max'])$(id).addEventListener('input',e=>{st[id]=e.target.value;shown=PAGE;save();render()});
+$('instock').addEventListener('change',e=>{st.instock=e.target.checked;update()});
+$('ptype').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.ptype=b.dataset.k;if(st.sort==='no')st.sort='desc';update()});
+for(const th of document.querySelectorAll('th[data-k]'))th.querySelector('button').addEventListener('click',()=>{
+  const k=th.dataset.k;if(st.ptype===k&&st.sort!=='no')st.sort=st.sort==='desc'?'asc':'desc';else{st.ptype=k;st.sort='desc'}update()});
+$('reset').addEventListener('click',()=>{Object.assign(st,{q:'',series:'',set:'',rarity:'',variant:'',ptype:'psa10',min:'',max:'',sort:'desc',instock:true});update()});
+$('more').addEventListener('click',()=>{shown+=PAGE;render()});
+
+fetch('cards.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  cards=d.cards||[];sets=d.sets||[];sync();render();
+  const t=new Date(d.updated);
+  $('upd').textContent=`最後更新 ${t.toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false})}（台灣時間）`;
+}).catch(()=>{$('summary').textContent='全卡資料還在第一次建立中（約需 1.5 小時），請稍後再來。'});
+}
+</script>
+</body>
+</html>

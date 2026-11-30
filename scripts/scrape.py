@@ -2,8 +2,14 @@
 """每天從 SNKRDUNK 抓 OPCG 各彈補充包卡片的 PSA10 在架最低價，輸出各彈前三貴。
 
 輸出：
-  docs/data.json     最新一次的結果（網站讀這個）
+  docs/cards.json    全部卡片的 PSA10／PSA9／未鑑定在架最低價（全卡表格用）
+  docs/data.json     各彈 PSA10 前三貴（首頁用）
   docs/history.json  每天各彈小計與總金額
+
+分層更新：
+  稀有卡（SP／SEC／SR／L／TR／異圖／漫畫…）每天查；
+  普通卡（C／UC／R 及一般 L）每週日查，或手動執行時加 --full；
+  從沒查過的卡（例如新彈）不論層級都會查。
 """
 import datetime as dt
 import json
@@ -19,6 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SETS_FILE = ROOT / "scripts" / "sets.json"
 DATA_FILE = ROOT / "docs" / "data.json"
 HISTORY_FILE = ROOT / "docs" / "history.json"
+CARDS_FILE = ROOT / "docs" / "cards.json"
 
 BASE = "https://snkrdunk.com"
 TOP_N = 3
@@ -150,93 +157,144 @@ def products_of(s):
     return list(prods.values())
 
 
-def psa10_price(pid):
+UNGRADED = ["S", "A", "B", "C", "D"]   # SNKRDUNK 未鑑定卡況，S 最好
+
+
+def page_prices(pid):
+    """回傳 {psa10, psa9, raw, rawGrade}；沒有在架的等級為 None。"""
     html = get(f"{BASE}/en/trading-cards/{pid}")
+    out = {"psa10": None, "psa9": None, "raw": None, "rawGrade": None}
     if html is None:
-        return None
+        return out
     soup = BeautifulSoup(html, "html.parser")
     cells = soup.select(".purchase-card__size-cell")
     if not cells:
         raise RuntimeError(f"商品頁 {pid} 找不到價格區塊（網站版面可能改了）")
     for c in cells:
         t = c.get_text(" ", strip=True)
-        if re.match(r"^PSA 10(?!\d)", t):
-            m = re.search(r"US \$\s*([\d,]+)", t)
-            return int(m.group(1).replace(",", "")) if m else None
-    return None
+        m = re.match(r"^(.*?)\s*US \$\s*([\d,]+)", t)
+        if not m:
+            continue                      # Out of Stock
+        label, price = m.group(1).strip(), int(m.group(2).replace(",", ""))
+        if re.fullmatch(r"PSA 10", label):
+            out["psa10"] = price
+        elif re.fullmatch(r"PSA 9", label):
+            out["psa9"] = price
+        elif label in UNGRADED and (out["raw"] is None or price < out["raw"]):
+            out["raw"], out["rawGrade"] = price, label
+    return out
 
 
 def short_name(name):
     return re.sub(r"\s*\([^()]*Booster[^()]*\)\s*$", "", name).strip()
 
 
+def card_part(name):
+    return re.sub(r"\([^()]*\)\s*$", "", name)
+
+
+def rarity_of(name):
+    m = re.search(r"\s(SEC|SR|UC|TR|L|R|C|P)(?:-[A-Z]+)?\b", card_part(name))
+    return m.group(1) if m else "?"
+
+
+def is_variant(name):
+    return bool(re.search(r"-(P|SP|SPC|RSP|GSP|TR)\b|Parallel|Comic|Manga|Anniversary", card_part(name)))
+
+
+def number_of(name):
+    m = re.search(r"\[([A-Z]+\d*-\d+)\]", name)
+    return m.group(1) if m else ""
+
+
 SERIES_NAMES = {"OP": "OP 補充包 Booster Pack", "EB": "EB 額外補充包 Extra Booster"}
 
 
 def main():
+    now = dt.datetime.now(TZ)
+    today = now.date().isoformat()
+    full = "--full" in sys.argv or now.weekday() == 6
+    log(f"模式：{'全部卡片' if full else '稀有卡（普通卡沿用前次）'}")
+
     cfg = json.loads(SETS_FILE.read_text(encoding="utf-8"))["sets"]
     for series in ("OP", "EB"):
         cfg += discover_new_sets(cfg, series)
     cfg.sort(key=lambda s: (s["series"] != "OP", s["code"]))
 
-    old = {}
-    if DATA_FILE.exists():
-        old = {s["code"]: s for s in json.loads(DATA_FILE.read_text(encoding="utf-8"))["sets"]}
+    old_cards = {}
+    if CARDS_FILE.exists():
+        old_cards = {c["id"]: c for c in json.loads(CARDS_FILE.read_text(encoding="utf-8"))["cards"]}
 
-    result, fetched = [], 0
+    cards, fetched = [], 0
     for s in cfg:
         prods = products_of(s)
-        cands = [p for p in prods if CANDIDATE_RE.search(re.sub(r"\([^()]*\)\s*$", "", p["name"]))]  # 只看卡名，避免 Conspiracy／Speed 誤中 SP
-        log(f"{s['code']}: {len(prods)} 張，查 {len(cands)} 張")
-        priced = []
-        for p in cands:
-            price = psa10_price(p["id"])
-            fetched += 1
-            time.sleep(DELAY)
-            if price:
-                priced.append({**p, "name": short_name(p["name"]), "price": price,
-                               "url": f"{BASE}/en/trading-cards/{p['id']}"})
-        priced.sort(key=lambda x: -x["price"])
-        if not prods and s["code"] in old:   # 搜尋異常時沿用前一天
-            log(f"  {s['code']} 沒抓到商品，沿用前次資料")
-            result.append(old[s["code"]])
+        if not prods:   # 搜尋異常時沿用前次
+            keep = [c for c in old_cards.values() if c["set"] == s["code"]]
+            log(f"{s['code']}: 沒抓到商品，沿用前次 {len(keep)} 張")
+            cards += keep
             continue
-        top = priced[:TOP_N]
-        result.append({
-            "code": s["code"], "series": s["series"], "name": s["name"], "cards": top,
-            "subtotal": sum(c["price"] for c in top), "inStock": len(priced),
-            "checked": len(cands),
-        })
-        log("  " + " / ".join(f"${c['price']:,} {c['name']}" for c in top))
+        todo = [p for p in prods
+                if full or CANDIDATE_RE.search(card_part(p["name"])) or p["id"] not in old_cards]
+        log(f"{s['code']}: {len(prods)} 張，查 {len(todo)} 張")
+        todo_ids = {p["id"] for p in todo}
+        for p in prods:
+            base = {
+                "id": p["id"], "set": s["code"], "series": s["series"],
+                "name": short_name(p["name"]), "no": number_of(p["name"]),
+                "rarity": rarity_of(p["name"]), "variant": is_variant(p["name"]),
+                "img": p["img"], "url": f"{BASE}/en/trading-cards/{p['id']}",
+            }
+            if p["id"] in todo_ids:
+                prices = page_prices(p["id"])
+                fetched += 1
+                time.sleep(DELAY)
+                cards.append({**base, **prices, "checked": today})
+            else:
+                o = old_cards[p["id"]]
+                cards.append({**base, **{k: o.get(k) for k in ("psa10", "psa9", "raw", "rawGrade", "checked")}})
 
     if fetched < 100:
         log("抓到的商品頁太少，判定為異常，不更新。")
         sys.exit(1)
 
-    now = dt.datetime.now(TZ)
+    CARDS_FILE.write_text(json.dumps({
+        "updated": now.isoformat(timespec="minutes"), "currency": "USD",
+        "sets": [{"code": s["code"], "series": s["series"], "name": s["name"]} for s in cfg],
+        "cards": cards,
+    }, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+    # 各彈 PSA10 前三貴
+    result = []
+    for s in cfg:
+        priced = sorted((c for c in cards if c["set"] == s["code"] and c["psa10"]),
+                        key=lambda c: -c["psa10"])
+        top = [{"id": c["id"], "name": c["name"], "img": c["img"], "url": c["url"], "price": c["psa10"]}
+               for c in priced[:TOP_N]]
+        result.append({
+            "code": s["code"], "series": s["series"], "name": s["name"], "cards": top,
+            "subtotal": sum(c["price"] for c in top), "inStock": len(priced),
+            "checked": sum(1 for c in cards if c["set"] == s["code"]),
+        })
+        log(f"{s['code']}: " + " / ".join(f"${c['price']:,} {c['name']}" for c in top))
+
     total = sum(s["subtotal"] for s in result)
     series = [{"code": k, "name": v,
-               "total": sum(s["subtotal"] for s in result if s.get("series", "OP") == k),
-               "count": sum(len(s["cards"]) for s in result if s.get("series", "OP") == k)}
+               "total": sum(s["subtotal"] for s in result if s["series"] == k),
+               "count": sum(len(s["cards"]) for s in result if s["series"] == k)}
               for k, v in SERIES_NAMES.items()]
-    data = {
-        "updated": now.isoformat(timespec="minutes"),
-        "currency": "USD",
-        "total": total,
-        "count": sum(len(s["cards"]) for s in result),
-        "series": series,
-        "sets": result,
-    }
-    DATA_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    DATA_FILE.write_text(json.dumps({
+        "updated": now.isoformat(timespec="minutes"), "currency": "USD",
+        "total": total, "count": sum(len(s["cards"]) for s in result),
+        "series": series, "sets": result,
+    }, ensure_ascii=False, indent=1), encoding="utf-8")
 
     hist = json.loads(HISTORY_FILE.read_text(encoding="utf-8")) if HISTORY_FILE.exists() else []
-    today = now.date().isoformat()
     hist = [h for h in hist if h["date"] != today]
     hist.append({"date": today, "total": total,
                  "bySeries": {x["code"]: x["total"] for x in series},
                  "bySet": {s["code"]: s["subtotal"] for s in result}})
     HISTORY_FILE.write_text(json.dumps(hist, ensure_ascii=False, indent=1), encoding="utf-8")
-    log(f"完成：總金額 US ${total:,}")
+    log(f"完成：查了 {fetched} 張，前三貴總金額 US ${total:,}，全卡 {len(cards)} 張")
 
 
 if __name__ == "__main__":
