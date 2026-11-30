@@ -38,12 +38,21 @@ textarea{min-height:84px;resize:vertical}
 .ltabs button{font:700 15px "Noto Sans TC",system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 .ltabs button.on{background:var(--gold);color:#1a1a1a;border-color:var(--gold)}
 .ltabs select{width:auto;margin-left:auto}
-.item{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:6px 12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
+.item{display:grid;grid-template-columns:28px 56px minmax(0,1fr) auto;gap:6px 12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
+.item.on{background:rgba(255,201,77,.07)}
+.item .sel{grid-row:1/3;width:22px;height:22px;margin:4px 0 0;accent-color:var(--gold);cursor:pointer}
 .item img{width:56px;height:78px;object-fit:contain;background:#0b1422;border-radius:6px;grid-row:1/3}
+.bulk{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;margin-bottom:4px;border-radius:10px;background:#0b1422;position:sticky;top:0;z-index:3}
+.bulk .chk{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-weight:700}.bulk .chk input{width:22px;height:22px;accent-color:var(--gold)}
+.bulk .cnt{color:var(--mute);font-size:14px;margin-right:auto}
+.bulk select{width:auto;min-height:40px}
+.bulk button{font:700 14px "Noto Sans TC",system-ui,sans-serif;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.bulk button.danger{border-color:#7a2a35;color:#ff8a8a}.bulk button.danger.armed{background:#c8102e;color:#fff;border-color:#c8102e}
+.bulk button:disabled,.bulk select:disabled{opacity:.4;cursor:default}
 .item .nm a{font-weight:700;text-decoration:none}.item .nm a:hover{text-decoration:underline}
 .sub{color:var(--mute);font-size:12px}
 .val{text-align:right;white-space:nowrap}.val b{color:var(--gold);font-size:18px;display:block}
-.edit{grid-column:2/4;display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.edit{grid-column:3/5;display:flex;flex-wrap:wrap;gap:8px;align-items:end}
 .edit label{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--mute)}
 .edit select{width:110px}.edit input.n{width:80px}.edit input.p{width:110px}.edit input.t{width:200px}
 .rm{font:13px "Noto Sans TC",system-ui,sans-serif;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;margin-left:auto}
@@ -63,7 +72,7 @@ textarea{min-height:84px;resize:vertical}
 .tip{position:absolute;top:0;pointer-events:none;background:#fff;color:#0e1828;border-radius:8px;padding:4px 8px;font-size:12px;white-space:nowrap;transform:translateX(-50%)}
 .legend{display:inline-flex;align-items:center;gap:4px;margin-right:10px}.legend i{display:inline-block;width:14px;height:3px;background:var(--gold)}.legend i.c{background:none;border-top:2px dashed #9fb0c8}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.item{grid-template-columns:48px minmax(0,1fr)}.item img{width:48px;height:67px}.val{grid-column:2;text-align:left}.edit{grid-column:1/3}.edit input.t{width:100%}.ltabs select{margin-left:0;width:100%}}
+@media(max-width:600px){.item{grid-template-columns:24px 48px minmax(0,1fr)}.item img{width:48px;height:67px}.val{grid-column:3;text-align:left}.edit{grid-column:1/4}.bulk .cnt{width:100%;order:-1}.edit input.t{width:100%}.ltabs select{margin-left:0;width:100%}}
 </style>
 </head>
 <body>
@@ -123,7 +132,8 @@ const itemHtml=(st,{id,r,c})=>{
   const paid=st==='owned'?`<label>買入單價 US$<input class="p" type="number" min="0" step="0.01" inputmode="decimal" data-f="paid" value="${r.paid==null?'':esc(r.paid)}" placeholder="選填"></label>`:'';
   const note=`<label>備註<input class="t" type="text" maxlength="200" data-f="note" value="${esc(r.note||'')}" placeholder="選填"></label>`;
   const move=st==='wishlist'?`<button type="button" class="rm" data-move="${esc(id)}">買到了 → 已擁有</button>`:'';
-  return `<div class="item" data-id="${esc(id)}" data-st="${st}">
+  return `<div class="item${sel.has(id)?' on':''}" data-id="${esc(id)}" data-st="${st}">
+    <input type="checkbox" class="sel" data-sel="${esc(id)}" aria-label="選取 ${esc(name)}"${sel.has(id)?' checked':''}>
     <img src="${esc(safeUrl(c?.img||r.card_img))}" alt="" loading="lazy" referrerpolicy="no-referrer">
     <div class="nm"><a href="${esc(safeUrl(c?.url||'https://snkrdunk.com/en/trading-cards/'+id))}" target="_blank" rel="noopener">${esc(name)}</a>
       <div class="sub">${c?esc(label(c.set))+'・':''}${other}</div></div>
@@ -132,8 +142,18 @@ const itemHtml=(st,{id,r,c})=>{
   </div>`;
 };
 
+let sel=new Set(),lastIdx=-1,shown=[];
+const bulkHtml=rows=>{
+  const n=sel.size,all=n>0&&n===rows.length,dis=n?'':' disabled';
+  return `<div class="bulk"><label class="chk"><input type="checkbox" id="selAll"${all?' checked':''} data-ind="${n>0&&!all?1:''}">全選</label>
+    <span class="cnt">${n?`已選 <b>${n}</b> 張`:'勾選卡片可以一次處理'}</span>
+    <select id="bulkGrade" aria-label="把所選的等級改為"${dis}><option value="">等級改為…</option>${Object.keys(GN).map(g=>`<option value="${g}">${GN[g]}</option>`).join('')}</select>
+    ${tab==='wishlist'?`<button type="button" id="bulkMove"${dis}>移到已擁有</button>`:''}
+    <button type="button" class="danger" id="bulkRm"${dis}>移除所選</button></div>`;
+};
 const listHtml=()=>{
   let rows=rowsOf(tab);
+  const ids=new Set(rows.map(x=>x.id));for(const id of [...sel])if(!ids.has(id))sel.delete(id);
   const v=x=>{const p=priceOf(x.c,x.r.grade);return p==null?-1:p*(tab==='owned'?x.r.qty:1)};
   if(sort==='value')rows.sort((a,b)=>v(b)-v(a));
   else if(sort==='new')rows.sort((a,b)=>String(b.r.created_at).localeCompare(a.r.created_at));
@@ -143,7 +163,7 @@ const listHtml=()=>{
       <button type="button" data-tab="owned" class="${tab==='owned'?'on':''}">已擁有（${n1}）</button>
       <button type="button" data-tab="wishlist" class="${tab==='wishlist'?'on':''}">待買清單（${n2}）</button>
       <select id="sort" aria-label="排序"><option value="value"${sort==='value'?' selected':''}>依價值 高→低</option><option value="new"${sort==='new'?' selected':''}>依加入時間</option><option value="set"${sort==='set'?' selected':''}>依彈數／卡號</option></select>
-    </div>`+(rows.length?rows.map(x=>itemHtml(tab,x)).join(''):`<p class="empty">${tab==='owned'?'還沒有已擁有的卡。':'待買清單是空的。'}到「<a href="cards.html">全卡價格</a>」或「<a href="./">各彈排行</a>」按卡片上的按鈕加入。</p>`);
+    </div>`+(shown=rows.map(x=>x.id),'')+(rows.length?bulkHtml(rows)+rows.map(x=>itemHtml(tab,x)).join(''):`<p class="empty">${tab==='owned'?'還沒有已擁有的卡。':'待買清單是空的。'}到「<a href="cards.html">全卡價格</a>」或「<a href="./">各彈排行</a>」按卡片上的按鈕加入。</p>`);
 };
 
 const profileHtml=()=>{
@@ -162,15 +182,25 @@ const profileHtml=()=>{
 const render=()=>{
   if(!Member.enabled){$('main').innerHTML='<div class="gate"><h2>會員功能尚未開通</h2><p class="note">網站管理者還在設定中。</p></div>';return}
   if(!Member.user){$('main').innerHTML='<div class="gate"><h2>登入後開始記錄收藏</h2><p class="note">用 Google 帳號登入，就能把卡片加入「已擁有」或「待買清單」，並看到收藏的估計市值。每個人的收藏只有自己看得到。</p><p><button class="btn" type="button" id="gl">Google 登入</button></p></div>';return}
-  if($('pf')&&$('lists')){$('lists').innerHTML=stats()+listHtml();drawTrend();return}   // 保留正在編輯的個人資料表單
+  if($('pf')&&$('lists')){$('lists').innerHTML=stats()+listHtml();afterList();drawTrend();return}   // 保留正在編輯的個人資料表單
   $('main').innerHTML=`<div class="grid"><div class="left">${profileHtml()}<section class="panel trend"><div class="th"><h2>收藏市值走勢</h2><div class="rng" id="rng">${[30,90,365,0].map(d=>`<button type="button" data-d="${d}"${d===range?' class="on"':''}>${d?d+' 天':'全部'}</button>`).join('')}</div></div><p class="tv" id="tv"></p><div class="fig" id="fig"><svg id="svg" role="img" aria-label="收藏市值走勢圖"></svg><div class="tip" id="tip" hidden></div></div><p class="note" id="tnote"></p></section></div><section class="panel" id="lists">${stats()+listHtml()}</section></div>`;
-  ro.observe($('fig'));loadHist();
+  ro.observe($('fig'));loadHist();afterList();
 };
+const afterList=()=>{const a=$('selAll');if(a)a.indeterminate=!!a.dataset.ind};
+const busy=async f=>{for(const b of document.querySelectorAll('.bulk button,.bulk select'))b.disabled=true;try{await f()}finally{sel.clear();lastIdx=-1;render()}};
 
 $('main').addEventListener('click',e=>{
   if(e.target.closest('#gl'))return Member.signIn();
   if(e.target.closest('#out'))return Member.signOut();
-  const t=e.target.closest('[data-tab]');if(t){tab=t.dataset.tab;try{localStorage.setItem('opcg-acc-tab',tab)}catch(_){}return render()}
+  const ck=e.target.closest('[data-sel]');if(ck){const id=ck.dataset.sel,i=shown.indexOf(id);
+    if(e.shiftKey&&lastIdx>=0){const [a,b]=[Math.min(i,lastIdx),Math.max(i,lastIdx)];for(const x of shown.slice(a,b+1))ck.checked?sel.add(x):sel.delete(x)}   // Shift 連續選取
+    else ck.checked?sel.add(id):sel.delete(id);
+    lastIdx=i;return render()}
+  if(e.target.id==='selAll'){if(e.target.checked)shown.forEach(x=>sel.add(x));else sel.clear();return render()}
+  if(e.target.id==='bulkMove'){const ids=[...sel];return busy(()=>Member.moveToOwned(ids))}
+  if(e.target.id==='bulkRm'){const b=e.target;if(!b.classList.contains('armed')){b.classList.add('armed');b.textContent=`確定移除 ${sel.size} 張？`;setTimeout(()=>{if(b.isConnected){b.classList.remove('armed');b.textContent='移除所選'}},3000);return}
+    const ids=[...sel];return busy(()=>Member.removeMany(ids,tab))}
+  const t=e.target.closest('[data-tab]');if(t){sel.clear();lastIdx=-1;tab=t.dataset.tab;try{localStorage.setItem('opcg-acc-tab',tab)}catch(_){}return render()}
   const rm=e.target.closest('[data-rm]');if(rm){const it=rm.closest('.item');if(confirmRm(rm))Member.toggle(rm.dataset.rm,it.dataset.st);return}
   const mv=e.target.closest('[data-move]');if(mv){const id=mv.dataset.move,r=Member.items.get(id).wishlist;
     (async()=>{if(!Member.has(id,'owned'))await Member.toggle(id,'owned');await Member.update(id,'owned',{grade:r.grade,qty:r.qty,note:r.note});await Member.toggle(id,'wishlist')})();}
@@ -178,6 +208,7 @@ $('main').addEventListener('click',e=>{
 // 移除前先按一次變成「確定移除？」，避免誤刪（頁面框架不允許 confirm 對話框時也能用）
 const confirmRm=b=>{if(b.dataset.armed){return true}b.dataset.armed=1;b.textContent='確定移除？';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='移除'}},3000);return false};
 $('main').addEventListener('change',e=>{
+  if(e.target.id==='bulkGrade'){const g=e.target.value;if(!g)return;const ids=[...sel];return busy(()=>Member.updateMany(ids,tab,{grade:g}))}
   if(e.target.id==='sort'){sort=e.target.value;try{localStorage.setItem('opcg-acc-sort',sort)}catch(_){}return render()}
   const f=e.target.dataset.f;if(!f)return;
   const it=e.target.closest('.item');let v=e.target.value;

@@ -62,6 +62,41 @@ const M = window.Member = {
     }
     items.set(id, e); emit();
   },
+  // 批次操作（一次一個請求，最後只重畫一次）
+  async removeMany(ids, status, quiet) {
+    ids = [...new Set(ids.map(String))];
+    for (let i = 0; i < ids.length; i += 200) {
+      const chunk = ids.slice(i, i + 200);
+      const { error } = await sb.from('collection').delete().eq('user_id', user.id).eq('status', status).in('card_id', chunk);
+      if (error) { toast('移除失敗：' + error.message); emit(); return false }
+      for (const id of chunk) { const e = items.get(id); if (e) e[status] = null }
+    }
+    emit(); if (!quiet) toast(`已移除 ${ids.length} 張`); return true;
+  },
+  async updateMany(ids, status, patch) {
+    ids = [...new Set(ids.map(String))];
+    for (let i = 0; i < ids.length; i += 200) {
+      const { data, error } = await sb.from('collection').update(patch).eq('user_id', user.id).eq('status', status).in('card_id', ids.slice(i, i + 200)).select();
+      if (error) { toast('儲存失敗：' + error.message); emit(); return false }
+      for (const r of data || []) { const e = items.get(r.card_id); if (e) e[status] = r }
+    }
+    emit(); toast(`已更新 ${ids.length} 張`); return true;
+  },
+  async moveToOwned(ids) {
+    ids = [...new Set(ids.map(String))].filter(id => items.get(id)?.wishlist);
+    const rows = ids.filter(id => !items.get(id).owned).map(id => {
+      const w = items.get(id).wishlist;
+      return { card_id: id, status: 'owned', grade: w.grade, qty: w.qty, note: w.note, card_name: w.card_name, card_img: w.card_img };
+    });
+    if (rows.length) {
+      const { data, error } = await sb.from('collection').insert(rows).select();
+      if (error) { toast('操作失敗：' + error.message); return false }
+      for (const r of data || []) items.get(r.card_id).owned = r;
+    }
+    const ok = await M.removeMany(ids, 'wishlist', true);
+    if (ok) toast(`已把 ${ids.length} 張移到「已擁有」`);
+    return ok;
+  },
   async update(id, status, patch) {
     id = String(id);
     const { data, error } = await sb.from('collection').update(patch).match({ user_id: user.id, card_id: id, status }).select().single();
