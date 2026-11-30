@@ -14,3 +14,5 @@
 本機執行：`pip install requests beautifulsoup4 && python scripts/scrape.py`
 
 改了 `docs/style.css`、`member.js`、`config.js` 時，請同步更新各 HTML 裡的 `?v=` 版本號，避免瀏覽器用到舊的快取檔案。
+
+**價格地區差異**：GitHub Actions 主機在美國，SNKRDUNK 對美國連線的每個價格都多 US$10（疑似進口相關費用）。`scripts/scrape.py` 的 `REGION_FEE_USD` 會統一扣回，讓價格跟台灣看到的一致。若發現網站價格又跟 SNKRDUNK 差了固定金額，調整這個值即可。

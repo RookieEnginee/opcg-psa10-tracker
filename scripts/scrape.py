@@ -13,6 +13,7 @@
 """
 import datetime as dt
 import json
+import os
 import re
 import sys
 import time
@@ -31,6 +32,9 @@ BASE = "https://snkrdunk.com"
 TOP_N = 3
 DELAY = 1.0          # 每個商品頁之間的間隔（秒）；太快會被 SNKRDUNK 暫時擋 403
 SEARCH_DELAY = 0.6
+# GitHub Actions 主機在美國，SNKRDUNK 對美國連線的每個價格都多加 US$10（疑似美國進口相關費用，
+# 跟價位高低無關）。為了跟台灣看到的價格一致，抓到後統一扣回。SNKRDUNK 若調整這筆費用，改這裡即可。
+REGION_FEE_USD = int(os.environ.get("REGION_FEE_USD", "10"))
 TZ = dt.timezone(dt.timedelta(hours=8))
 
 # 可能有高價 PSA10 的稀有度（平卡 C/UC/R/一般 L 跳過以節省請求數）
@@ -176,6 +180,7 @@ def page_prices(pid):
         if not m:
             continue                      # Out of Stock
         label, price = m.group(1).strip(), int(m.group(2).replace(",", ""))
+        price = max(1, price - REGION_FEE_USD)
         if re.fullmatch(r"PSA 10", label):
             out["psa10"] = price
         elif re.fullmatch(r"PSA 9", label):
