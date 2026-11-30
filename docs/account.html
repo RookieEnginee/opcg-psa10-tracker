@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@700;900&family=Rye&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202611301559">
+<link rel="stylesheet" href="style.css?v=202611301606">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%2306141e%27/%3E%3Cg stroke=%27%23e0ab3f%27 stroke-width=%272.4%27 stroke-linecap=%27round%27 fill=%27none%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%278%27/%3E%3Cpath d=%27M16 3v26M3 16h26M7 7l18 18M25 7L7 25%27/%3E%3C/g%3E%3C/svg%3E">
 <style>
 /* 我的收藏：寶藏帳本 */
@@ -100,10 +100,10 @@ textarea{min-height:84px;resize:vertical}
 
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="config.js?v=202611301559"></script>
-<script src="member.js?v=202611301559"></script>
-<script src="lightbox.js?v=202611301559"></script>
-<script src="export.js?v=202611301559"></script>
+<script src="config.js?v=202611301606"></script>
+<script src="member.js?v=202611301606"></script>
+<script src="lightbox.js?v=202611301606"></script>
+<script src="export.js?v=202611301606"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -145,7 +145,6 @@ const itemHtml=(st,{id,r,c})=>{
   const gsel=`<label>${st==='owned'?'等級':'想買的等級'}<select data-f="grade">${Object.keys(GN).map(g=>`<option value="${g}"${g===r.grade?' selected':''}>${GN[g]}</option>`).join('')}</select></label>`;
   const qty=`<label>數量<input class="n" type="number" min="1" max="999" inputmode="numeric" data-f="qty" value="${esc(r.qty)}"></label>`;
   const paid=st==='owned'?`<label>買入單價 US$<input class="p" type="number" min="0" step="0.01" inputmode="decimal" data-f="paid" value="${r.paid==null?'':esc(r.paid)}" placeholder="選填"></label>`:'';
-  const ask=`<label>${st==='owned'?'想賣價':'想收價'} ${esc(window.Exporter?Exporter.currency:'NT$')}<input class="p" type="number" min="0" step="any" inputmode="decimal" data-f="ask_price" value="${r.ask_price==null?'':esc(+r.ask_price)}" placeholder="選填"></label>`;
   const note=`<label>備註<input class="t" type="text" maxlength="200" data-f="note" value="${esc(r.note||'')}" placeholder="選填"></label>`;
   const move=st==='wishlist'?`<button type="button" class="rm" data-move="${esc(id)}">買到了 → 已擁有</button>`:'';
   return `<div class="item${sel.has(id)?' on':''}" data-id="${esc(id)}" data-st="${st}">
@@ -154,7 +153,7 @@ const itemHtml=(st,{id,r,c})=>{
     <div class="nm"><a href="${esc(safeUrl(c?.url||'https://snkrdunk.com/en/trading-cards/'+id))}" target="_blank" rel="noopener">${esc(name)}</a>
       <div class="sub">${c?esc(label(c.set))+'・':''}${other}</div></div>
     <div class="val">${valTxt}</div>
-    <div class="edit">${gsel}${qty}${paid}${ask}${note}${move}<button type="button" class="rm" data-rm="${esc(id)}">移除</button></div>
+    <div class="edit">${gsel}${qty}${paid}${note}${move}<button type="button" class="rm" data-rm="${esc(id)}">移除</button></div>
   </div>`;
 };
 
@@ -217,7 +216,7 @@ $('main').addEventListener('click',e=>{
   if(e.target.id==='exBtn'){
     if(!sel.size)return;
     const pick=shown.filter(id=>sel.has(id)).map(id=>{const r=Member.items.get(id)[tab],c=cards.get(id);
-      return {name:c?.name||r.card_name||id,no:c?.no||'',img:c?.img||r.card_img,grade:r.grade,qty:r.qty,ask:r.ask_price==null?null:+r.ask_price,ref:priceOf(c,r.grade),note:r.note||''}});
+      return {id,name:c?.name||r.card_name||id,no:c?.no||'',img:c?.img||r.card_img,grade:r.grade,qty:r.qty,ask:r.ask_price==null?null:+r.ask_price,ref:priceOf(c,r.grade),note:r.note||''}});
     return Exporter.open(tab,pick)}
   if(e.target.id==='bulkMove'){const ids=[...sel];return busy(()=>Member.moveToOwned(ids))}
   if(e.target.id==='bulkRm'){const b=e.target;if(!b.classList.contains('armed')){b.classList.add('armed');b.textContent=`確定移除 ${sel.size} 張？`;setTimeout(()=>{if(b.isConnected){b.classList.remove('armed');b.textContent='移除所選'}},3000);return}

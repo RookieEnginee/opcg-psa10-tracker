@@ -26,6 +26,18 @@ style.textContent = `
 #ex .pv{background:#0a2030;border-radius:3px;padding:10px;min-height:300px;display:grid;place-items:center;overflow:auto;max-height:calc(100vh - 80px)}
 #ex .pv canvas{width:100%;height:auto;display:block;box-shadow:0 6px 20px rgba(0,0,0,.5)}
 #ex .msg{font-size:13px;color:#8a7354;min-height:1.4em}
+#ex .asks{border:1.5px solid #8a7354;border-radius:2px;background:rgba(255,255,255,.2)}
+#ex .asks .hd{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border-bottom:1px solid #8a7354;font:700 13px "Noto Serif TC",serif;color:#5b4630}
+#ex .asks .hd button{font:700 12px "Noto Serif TC",serif;border:0;background:none;color:#b02a1c;cursor:pointer;min-height:30px}
+#ex .asks .ls{max-height:260px;overflow:auto}
+#ex .ask{flex-direction:row;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px dashed rgba(91,70,48,.3);font:400 13px "Noto Sans TC",sans-serif;color:#2b1d0f}
+#ex .ask:last-child{border-bottom:0}
+#ex .ask .tb{width:30px;height:42px;overflow:hidden;flex:none;border:1px solid #2b1d0f;background:#d9c697}
+#ex .ask .tb img{width:100%;height:100%;object-fit:cover;transform:scale(1.25);display:block}
+#ex .ask .nm{flex:1;min-width:0;line-height:1.3}
+#ex .ask .nm b{font-weight:400;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#ex .ask .nm small{display:block;color:#8a7354;font-size:11px}
+#ex .ask input{width:104px;flex:none;min-height:38px;padding:4px 8px}
 #ex .x{position:absolute;top:-14px;right:-14px;width:44px;height:44px;border-radius:50%;border:2px solid #2b1d0f;background:#eedfbd;color:#2b1d0f;font:700 22px/1 serif;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.4)}
 #ex .busy{color:#eedfbd;font:700 15px "Noto Serif TC",serif}
 @media(max-width:800px){#ex{padding:10px}#ex .exb{grid-template-columns:minmax(0,1fr);padding:16px}#ex .x{top:6px;right:6px}#ex .pv{max-height:none}}`;
@@ -41,7 +53,9 @@ function form() {
   const title = mode === 'owned' ? opt.titleOwned : opt.titleWish;
   ex.innerHTML = `<div class="exb"><button type="button" class="x" aria-label="關閉">×</button>
   <div class="set">
-    <div><h2>輸出圖片</h2><div class="msg">${mode === 'owned' ? '已擁有' : '待買清單'}・已選 ${items.length} 張${items.length >= MAX ? `（最多 ${MAX} 張）` : ''}<br>價格與備註請在清單每張卡的「${mode === 'owned' ? '想賣價' : '想收價'}」「備註」欄位填寫</div></div>
+    <div><h2>輸出圖片</h2><div class="msg">${mode === 'owned' ? '已擁有' : '待買清單'}・已選 ${items.length} 張${items.length >= MAX ? `（最多 ${MAX} 張）` : ''}<br>每張卡的備註請在清單的「備註」欄位填寫</div></div>
+    <div class="asks"><div class="hd"><span>${mode === 'owned' ? '想賣價' : '想收價'}（<span id="exCurL">${esc(opt.cur)}</span>，空白顯示「私訊」）</span><button type="button" id="exClr">全部清空</button></div>
+      <div class="ls">${items.map((it, k) => `<label class="ask"><span class="tb"><img src="${esc(/^https:\/\/cdn\.snkrdunk\.com\//.test(it.img || '') ? it.img : '')}" alt="" referrerpolicy="no-referrer"></span><span class="nm"><b>${esc(it.name)}</b><small>${esc(GN[it.grade] || it.grade)}${it.ref != null ? `・市價 US$${Number(it.ref).toLocaleString('en-US')}` : ''}</small></span><input type="number" min="0" step="any" inputmode="decimal" data-k="${k}" value="${it.ask == null ? '' : esc(it.ask)}" placeholder="私訊" aria-label="${esc(it.name)} 價格"></label>`).join('')}</div></div>
     <label>標題<input id="exTitle" maxlength="20" value="${esc(title)}"></label>
     <div class="row2">
       <label>幣別<select id="exCur">${['NT$', 'US$', '¥', 'HK$'].map(c => `<option${c === opt.cur ? ' selected' : ''}>${c}</option>`).join('')}</select></label>
@@ -211,6 +225,10 @@ const fname = () => `opcg-${mode === 'owned' ? 'sale' : 'wanted'}-${new Date().t
 ex.addEventListener('click', async e => {
   if (e.target === ex || e.target.closest('.x')) return close();
   const msg = $('exMsg');
+  if (e.target.id === 'exClr') {
+    items.forEach((it, k) => { if (it.ask != null) { it.ask = null; saveAsk(k, null) } });
+    ex.querySelectorAll('[data-k]').forEach(i => i.value = ''); refresh(); return;
+  }
   if (e.target.id === 'exDl') {
     if (!blob) return msg.textContent = '圖片還在製作中，請稍候。';
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fname();
@@ -229,10 +247,21 @@ ex.addEventListener('click', async e => {
     catch (err) { if (err.name !== 'AbortError') msg.textContent = '分享失敗，請改用下載。' }
   }
 });
+const saveAsk = (k, v) => {   // 價格存回資料庫，下次打開還在
+  const it = items[k]; if (!it || !it.id || !window.Member || !Member.user) return;
+  clearTimeout(saveAsk['t' + k]);
+  saveAsk['t' + k] = setTimeout(() => Member.update(it.id, mode, { ask_price: v }), 600);
+};
 const onInput = e => {
   const t = e.target;
+  if (t.dataset.k !== undefined) {
+    const k = +t.dataset.k, v = t.value === '' ? null : Math.max(0, +t.value);
+    if (items[k].ask === v) return;
+    items[k].ask = v; saveAsk(k, v);
+    clearTimeout(onInput.t); onInput.t = setTimeout(refresh, 500); return;
+  }
   if (t.id === 'exTitle') opt[mode === 'owned' ? 'titleOwned' : 'titleWish'] = t.value.slice(0, 20);
-  else if (t.id === 'exCur') opt.cur = t.value;
+  else if (t.id === 'exCur') { opt.cur = t.value; const l = $('exCurL'); if (l) l.textContent = opt.cur }
   else if (t.id === 'exCols') opt.cols = +t.value;
   else if (t.id === 'exWho') opt.who = t.value.slice(0, 40);
   else if (t.id === 'exNote') opt.note = t.value.slice(0, 200);
