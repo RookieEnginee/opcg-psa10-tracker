@@ -12,3 +12,5 @@
 價格是當下 PSA 10 在架最低售價（US$，不含運費手續費），不是成交價；沒有 PSA10 在架的卡不列入。
 
 本機執行：`pip install requests beautifulsoup4 && python scripts/scrape.py`
+
+改了 `docs/style.css`、`member.js`、`config.js` 時，請同步更新各 HTML 裡的 `?v=` 版本號，避免瀏覽器用到舊的快取檔案。
