@@ -1,0 +1,87 @@
+/* OPCG 卡價懸賞榜 — 共用樣式
+   VOICE   大航海時代的港口公告欄：懸賞單、航海日誌、海圖
+   IDEA    每張高價卡是一張釘在木板上的懸賞單，價格就是懸賞金
+   COLOUR  深海藍底，羊皮紙面，墨色字，赤紅印章，金色懸賞金
+   TYPE    Rye（木刻字）做大數字與標題英文，Noto Serif TC 做中文標題，Noto Sans TC 做內文
+*/
+:root{
+  color-scheme:dark;
+  --sea:#0e2a3c;--sea2:#0a2030;--deep:#06141e;--foam:#e9efe9;--mist:#9db4c0;
+  --paper:#eedfbd;--paper2:#e2cf9f;--paper3:#cdb47c;--ink:#2b1d0f;--ink2:#5b4630;--ink3:#8a7354;
+  --wood:#3a2716;--wood2:#2a1b0e;--rope:#c49a5a;--rope2:#8a6534;
+  --red:#b02a1c;--red2:#8c1d12;--gold:#e0ab3f;--gold2:#f3cf7a;--up:#c8321f;--down:#2f7d4f;
+  --serif:"Noto Serif TC","Songti TC",serif;
+  --wood-type:"Rye","Noto Serif TC",serif;
+  --head-h:62px;
+  --paper-tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .24 0 0 0 0 .1 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:130px}
+body{margin:0;color:var(--foam);font:16px/1.65 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip;
+  background:var(--sea2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40'%3E%3Cpath d='M0 20 Q15 10 30 20 T60 20 T90 20 T120 20' fill='none' stroke='%23ffffff' stroke-opacity='.035' stroke-width='2'/%3E%3C/svg%3E")}
+a{color:inherit}
+img{max-width:100%}
+:focus-visible{outline:2px dashed var(--gold);outline-offset:3px}
+.tnum,.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(4vw,16px)}
+
+/* 羊皮紙 */
+.paper,.panel,.filters,.ledger,.card,.chart,#summary>div{color-scheme:light}
+.paper{background:var(--paper) var(--paper-tex);color:var(--ink);box-shadow:inset 0 0 50px rgba(120,80,30,.28),0 8px 22px rgba(0,0,0,.45)}
+
+/* ---- 網站頁首：船艙木板＋繩索 ---- */
+.site{position:sticky;top:0;z-index:20;height:var(--head-h);background:var(--deep);border-bottom:0}
+.site::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:repeating-linear-gradient(115deg,var(--rope) 0 5px,var(--rope2) 5px 9px);box-shadow:0 3px 6px rgba(0,0,0,.4)}
+.site .wrap{height:100%;display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;white-space:nowrap;color:var(--paper)}
+.brand svg{width:34px;height:34px;flex:none}
+.brand span{font:900 19px/1.1 var(--serif);letter-spacing:.06em}
+.brand small{display:block;font:12px/1 var(--wood-type);letter-spacing:.14em;color:var(--gold);margin-top:3px}
+.nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none;align-self:stretch}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;display:flex;align-items:center;padding:0 14px;text-decoration:none;font:700 15px var(--serif);letter-spacing:.08em;color:var(--mist);border-bottom:3px solid transparent;margin-bottom:-1px}
+.nav a:hover{color:var(--paper)}
+.nav a.on{color:var(--paper);border-bottom-color:var(--gold)}
+.nav svg{display:none}
+#member{flex:none;display:flex;align-items:center}
+@media(max-width:720px){.brand span{display:none}.nav a{padding:0 9px;font-size:14px;letter-spacing:.02em}}
+
+/* ---- 頁面標題帶：深海＋海浪 ---- */
+.hero{position:relative;overflow:hidden;background:linear-gradient(var(--deep),var(--sea));padding:clamp(34px,5vw,60px) 0 clamp(64px,8vw,96px);color:var(--paper)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='46' viewBox='0 0 240 46'%3E%3Cpath d='M0 26 C30 8 60 8 90 26 S150 44 180 26 S220 10 240 22 V46 H0Z' fill='%230a2030'/%3E%3Cpath d='M0 26 C30 8 60 8 90 26 S150 44 180 26 S220 10 240 22' fill='none' stroke='%23e9efe9' stroke-opacity='.25' stroke-width='2'/%3E%3C/svg%3E") repeat-x bottom/240px 46px}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{margin:0;font:900 clamp(30px,4.6vw,52px)/1.1 var(--serif);letter-spacing:.06em;text-wrap:balance}
+.hero .lead{margin:10px 0 0;color:var(--mist);font-size:15px;max-width:60ch}
+.eyebrow{display:block;font:15px var(--wood-type);letter-spacing:.2em;color:var(--gold);margin-bottom:6px}
+.eyebrow i{display:none}
+
+/* ---- 共用元件 ---- */
+.panel{background:var(--paper) var(--paper-tex);color:var(--ink);border-radius:4px;padding:20px;box-shadow:inset 0 0 50px rgba(120,80,30,.28),0 8px 22px rgba(0,0,0,.45)}
+.panel h2{font-family:var(--serif)}
+.btn{font:700 15px var(--serif);letter-spacing:.06em;min-height:44px;padding:0 20px;border-radius:3px;border:2px solid var(--red2);background:var(--red);color:#fff4e0;cursor:pointer;box-shadow:0 3px 0 var(--red2)}
+.btn:hover{background:#c13322}.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--red2)}
+.btn.ghost{background:transparent;border-color:var(--ink3);color:var(--ink2);box-shadow:none}
+.btn.ghost:hover{border-color:var(--ink);color:var(--ink)}
+.seg{display:inline-flex;border:2px solid var(--rope2);border-radius:3px;overflow:hidden;background:rgba(0,0,0,.2)}
+.seg button{font:700 15px var(--serif);min-width:46px;min-height:40px;padding:0 12px;border:0;border-left:1px solid var(--rope2);background:transparent;color:inherit;cursor:pointer}
+.seg button:first-child{border-left:0}
+.seg button:hover{background:rgba(255,255,255,.08)}
+.seg button.on{background:var(--gold);color:var(--ink)}
+input,select,textarea{font:16px "Noto Sans TC",system-ui,sans-serif;min-height:44px;padding:8px 12px;border-radius:3px;border:1px solid var(--ink3);background:#f7eed6;color:var(--ink);width:100%}
+input::placeholder,textarea::placeholder{color:var(--ink3)}
+input:focus,select:focus,textarea:focus{border-color:var(--red);outline:none;box-shadow:0 0 0 2px rgba(176,42,28,.2)}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235b4630' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:34px}
+input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--red)}
+.up{color:var(--up)}.down{color:var(--down)}
+.skel{background:rgba(238,223,189,.08);border:1px dashed rgba(238,223,189,.18);border-radius:4px}
+.stamp{display:inline-block;font:700 13px var(--serif);letter-spacing:.1em;color:var(--red);border:2px solid var(--red);border-radius:3px;padding:0 6px;transform:rotate(-4deg)}
+
+/* ---- 頁尾 ---- */
+.foot{margin-top:50px;padding:28px 0 44px;color:var(--mist);font-size:13px;line-height:1.8;background:var(--deep);position:relative}
+.foot::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(115deg,var(--rope) 0 5px,var(--rope2) 5px 9px)}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 30px}
+.foot a{color:var(--paper)}
+.foot nav{display:flex;gap:16px;flex-wrap:wrap;align-items:start;font-family:var(--serif)}
+@media(max-width:700px){.foot .wrap{grid-template-columns:minmax(0,1fr)}}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

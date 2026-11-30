@@ -6,68 +6,90 @@
 <meta name="referrer" content="no-referrer">
 <title>OPCG 全卡價格表</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@700;900&family=Rye&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%2306141e%27/%3E%3Cg stroke=%27%23e0ab3f%27 stroke-width=%272.4%27 stroke-linecap=%27round%27 fill=%27none%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%278%27/%3E%3Cpath d=%27M16 3v26M3 16h26M7 7l18 18M25 7L7 25%27/%3E%3C/g%3E%3C/svg%3E">
 <style>
-:root{--bg:#0e1828;--card:#17253b;--line:#27395a;--ink:#eef2f7;--mute:#9fb0c8;--red:#c8102e;--gold:#ffc94d}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}
-.top{background:var(--red);padding:18px max(5vw,16px)}
-.top-in{max-width:1240px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:8px 20px;flex-wrap:wrap}
-h1{margin:0;font-size:clamp(24px,3.5vw,36px);font-weight:900;line-height:1.1}
-.right{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs a{padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.22);text-decoration:none;font-weight:700;font-size:14px}.tabs a.on{background:#fff;color:var(--red)}
-main{max-width:1240px;margin:auto;padding:16px max(5vw,16px) 48px}
-.filters{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;background:var(--card);padding:14px;border-radius:12px}
-.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
-select,input[type=text],input[type=number]{font:16px "Noto Sans TC",system-ui,sans-serif;min-height:44px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:#0b1422;color:var(--ink);width:100%}
-.price-box{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:end;border-top:1px solid var(--line);padding-top:12px}
-.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.seg button{font:700 15px "Noto Sans TC",system-ui,sans-serif;min-height:44px;padding:0 16px;background:#0b1422;color:var(--ink);border:0;cursor:pointer}
-.seg button.on{background:var(--gold);color:#1a1a1a}
-.range{display:flex;gap:6px;align-items:center}.range input{width:110px}
-.chk{display:flex;gap:8px;align-items:center;min-height:44px;font-size:14px;color:var(--ink);cursor:pointer}.chk input{width:20px;height:20px;accent-color:var(--gold)}
-button.reset{font:14px "Noto Sans TC",system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;margin-left:auto}
-:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.summary{margin:14px 0 6px;color:var(--mute);font-size:14px}.summary b{color:var(--ink)}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
-th{color:var(--mute);font-weight:400;font-size:13px;position:sticky;top:0;background:var(--bg);z-index:2}
-th button{all:unset;cursor:pointer;color:inherit}th button:hover,th button:focus-visible{color:var(--ink)}
-th.sorted{color:var(--gold)}
-.num{text-align:right;white-space:nowrap}
-td img{width:44px;height:62px;object-fit:contain;background:#0b1422;border-radius:4px;display:block}
-.nm a{text-decoration:none;font-weight:700}.nm a:hover{text-decoration:underline}
-.sub{color:var(--mute);font-size:12px}
-.hl{color:var(--gold);font-weight:900}
-.none{color:#5c6d88}
-.tag{display:inline-block;font-size:12px;padding:0 6px;border-radius:4px;background:var(--line);margin-left:4px}
-.more{display:block;margin:18px auto;font:700 15px "Noto Sans TC",system-ui,sans-serif;min-height:44px;padding:0 24px;border-radius:999px;border:0;background:var(--red);color:#fff;cursor:pointer}
+/* 全卡價格：航海帳簿 */
+.hero .wrap{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap}
+.hstats{display:flex;gap:12px;flex-wrap:wrap}
+.hstats div{padding:6px 14px;border-left:4px solid var(--gold);background:rgba(0,0,0,.25);font:700 13px var(--serif);color:var(--mist)}
+.hstats b{display:block;font:26px/1.2 var(--wood-type);color:var(--paper);font-variant-numeric:tabular-nums}
+main{padding-top:8px}
+.filters{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px 14px;padding:18px 20px;border-radius:3px;background:var(--paper) var(--paper-tex);color:var(--ink);box-shadow:inset 0 0 50px rgba(120,80,30,.28),0 8px 22px rgba(0,0,0,.45)}
+.filters .wide{grid-column:span 2}
+.f{display:flex;flex-direction:column;gap:5px;font:700 13px var(--serif);color:var(--ink2);letter-spacing:.04em}
+.price-box{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end;border-top:2px solid var(--ink);padding-top:14px;margin-top:2px}
+.price-box .seg{border-color:var(--ink);background:transparent;color:var(--ink)}
+.price-box .seg button{border-color:var(--ink)}
+.price-box .seg button.on{background:var(--ink);color:var(--paper)}
+.range{display:flex;gap:6px;align-items:center;color:var(--ink2)}.range input{width:110px}
+.chk{display:flex;gap:8px;align-items:center;min-height:44px;font:700 14px var(--serif);color:var(--ink);cursor:pointer}
+button.reset{font:700 14px var(--serif);min-height:44px;padding:0 16px;border-radius:3px;border:1px solid var(--ink3);background:transparent;color:var(--ink2);cursor:pointer;margin-left:auto}
+button.reset:hover{border-color:var(--red);color:var(--red)}
+.summary{margin:22px 0 2px;color:var(--mist);font-size:14px}.summary b{color:var(--paper);font:20px var(--wood-type)}
+#upd{margin:0 0 10px;color:var(--mist);font-size:12px}
+.ledger{border-radius:3px;background:var(--paper) var(--paper-tex);color:var(--ink);box-shadow:inset 0 0 50px rgba(120,80,30,.28),0 8px 22px rgba(0,0,0,.45);padding:4px 10px 10px}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:15px}
+th,td{padding:9px 10px;border-bottom:1px solid rgba(91,70,48,.22);text-align:left;vertical-align:middle}
+th{color:var(--ink2);font:700 13px var(--serif);letter-spacing:.06em;position:sticky;top:calc(var(--head-h) + 6px);background:var(--paper2);z-index:2;border-bottom:2px solid var(--ink)}
+th button{all:unset;cursor:pointer;color:inherit;display:inline-flex;align-items:center;gap:4px}
+th button::after{content:"↕";opacity:.45;font-size:11px}
+th.sorted{color:var(--red)}th.sorted button::after{content:"↓";opacity:1}
+th.sorted.asc button::after{content:"↑"}
+tbody tr:hover{background:rgba(91,70,48,.08)}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.pr span{font:18px var(--wood-type);color:var(--ink)}
+td img{width:46px;height:64px;object-fit:contain;border:1.5px solid var(--ink);background:#d9c697;display:block}
+.nm a{text-decoration:none;font:700 15px var(--serif)}.nm a:hover{color:var(--red);text-decoration:underline}
+.sub{color:var(--ink3);font-size:12px}
+.hl{color:var(--red)!important}
+.none{color:rgba(91,70,48,.4)!important;font-family:"Noto Sans TC",sans-serif!important}
+.tag{display:inline-block;font:700 11px/1.5 var(--serif);letter-spacing:.06em;padding:0 5px;border:1.5px solid var(--ink2);color:var(--ink2);border-radius:2px;margin-left:6px}
+.tag.SEC{border-color:#a77a22;color:#8a5f10;background:rgba(224,171,63,.25)}
+.tag.SR{border-color:#5a3a8a;color:#5a3a8a}.tag.L{border-color:var(--red);color:var(--red)}
+.tag.v{border-style:dashed;border-color:var(--red);color:var(--red)}
+.more{display:block;margin:24px auto;font:700 15px var(--serif);letter-spacing:.06em;min-height:46px;padding:0 28px;border-radius:3px;border:2px solid var(--red2);background:var(--red);color:#fff4e0;cursor:pointer;box-shadow:0 3px 0 var(--red2)}
+.more:hover{background:#c13322}
+.empty{padding:50px 10px;text-align:center;color:var(--ink2);font-family:var(--serif)}
 .mcol{white-space:nowrap}
-.empty{padding:40px;text-align:center;color:var(--mute)}
-footer{color:var(--mute);font-size:13px;max-width:1240px;margin:auto;padding:0 max(5vw,16px) 40px}
+.foot-note{color:var(--mist);font-size:12px;margin-top:14px}
 @media(max-width:700px){
+ .filters{grid-template-columns:repeat(2,minmax(0,1fr));padding:14px}
+ .filters .wide{grid-column:1/-1}
  thead{display:none}
  table,tbody{display:block}
- tr{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+ tr{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:4px 10px;padding:12px 2px;border-bottom:1px solid rgba(91,70,48,.25)}
  td{border:0;padding:0}
  td.im{grid-row:1/4}
  td.nm{grid-column:2/4}
  td.pr{grid-column:2/4;display:flex;gap:14px;flex-wrap:wrap;text-align:left}
- td.pr span::before{content:attr(data-l)" ";color:var(--mute);font-size:12px}
+ td.pr span::before{content:attr(data-l)" ";color:var(--ink3);font:700 11px var(--serif)}
  td.dt{grid-column:2/4}
  td.mcol{grid-column:2/4}
  .range input{width:90px}
+ button.reset{margin-left:0}
 }
 </style>
 </head>
 <body>
-<header class="top"><div class="top-in">
-  <h1>OPCG 全卡價格表</h1>
-  <div class="right"><nav class="tabs"><a href="./">各彈排行</a><a class="on" href="cards.html" aria-current="page">全卡價格</a><a href="account.html">我的收藏</a></nav><div id="member"></div></div>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./" aria-label="OPCG 卡價懸賞榜 首頁"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#e0ab3f" stroke-width="2.2" stroke-linecap="round" fill="none"><circle cx="16" cy="16" r="8.5"/><path d="M16 2v28M2 16h28M6.1 6.1l19.8 19.8M25.9 6.1L6.1 25.9"/></g><circle cx="16" cy="16" r="3" fill="#e0ab3f"/></svg><span>OPCG 卡價懸賞榜<small>BOUNTY BOARD</small></span></a>
+  <nav class="nav" aria-label="主要頁面">
+    <a href="./" data-p="index">各彈懸賞榜</a>
+    <a href="cards.html" data-p="cards" class="on" aria-current="page">全卡價格</a>
+    <a href="account.html" data-p="account">我的收藏</a>
+  </nav>
+  <div id="member"></div>
 </div></header>
-<main>
+<section class="hero"><div class="wrap">
+  <div><span class="eyebrow">LOGBOOK</span><h1>全卡價格帳簿</h1><p class="lead">OP 補充包與 EB 額外補充包的每一張卡，PSA10、PSA9、未鑑定的在架最低價都在這裡。</p></div>
+  <div class="hstats" id="hstats"></div>
+</div></section>
+<main class="wrap">
   <form class="filters" id="filters" onsubmit="return false">
-    <label class="f">搜尋卡名／卡號<input type="text" id="q" placeholder="例如 Luffy、OP05-119" autocomplete="off"></label>
+    <label class="f wide">搜尋卡名／卡號<input type="text" id="q" placeholder="例如 Luffy、OP05-119" autocomplete="off"></label>
     <label class="f">系列<select id="series"><option value="">全部</option><option value="OP">OP 補充包</option><option value="EB">EB 額外補充包</option></select></label>
     <label class="f">彈數<select id="set"><option value="">全部</option></select></label>
     <label class="f">稀有度<select id="rarity"><option value="">全部</option><option>L</option><option>SEC</option><option>SR</option><option>R</option><option>UC</option><option>C</option><option>P</option><option>TR</option></select></label>
@@ -88,17 +110,18 @@ footer{color:var(--mute);font-size:13px;max-width:1240px;margin:auto;padding:0 m
     </div>
   </form>
   <p class="summary" id="summary">載入中…</p><p class="sub" id="upd"></p>
-  <table>
+  <div class="ledger"><table>
     <thead><tr><th></th><th>卡片</th><th class="num" data-k="psa10"><button type="button">PSA10</button></th><th class="num" data-k="psa9"><button type="button">PSA9</button></th><th class="num" data-k="raw"><button type="button">未鑑定</button></th><th class="num">檢查日</th><th class="mcol">收藏</th></tr></thead>
     <tbody id="tb"></tbody>
-  </table>
+  </table></div>
   <button class="more" id="more" type="button" hidden>顯示更多</button>
+  <p class="foot-note">「未鑑定」取 S／A／B／C／D 卡況中最便宜的一筆，括號內為卡況（S、A 較好，C、D 有明顯刮痕）。「檢查日」為該卡最後一次查價的日期。</p>
 </main>
-<footer>
-  資料來源：<a href="https://snkrdunk.com/en/" rel="noopener">SNKRDUNK</a>（英文站）。價格為當下在架最低售價（US$，不含運費與手續費），不是成交價；「未鑑定」取 S／A／B／C／D 卡況中最便宜的一筆，括號內為卡況（S、A 較好，C、D 有明顯刮痕）。
-  登入會員後可以把卡片加入「已擁有」或「待買」，在「我的收藏」查看估計市值。稀有卡（L 異圖、SR、SEC、SP、漫畫等）每天更新，普通卡（C／UC／R）每週日更新，「檢查日」為該卡最後一次查價的日期。
-  <a href="privacy.html">隱私權政策</a>
-</footer>
+<footer class="foot"><div class="wrap">
+  <div>價格來源：<a href="https://snkrdunk.com/en/" rel="noopener">SNKRDUNK</a>（英文站），為當下在架最低售價（US$，不含運費與手續費），不是成交價；當下沒有在架的卡不列入。稀有卡每天台灣時間清晨更新，普通卡（C／UC／R）每週日更新。範圍為 OP 補充包與 EB 額外補充包的日版卡片，含封入該彈的 SP／週年紀念卡，不含 EN／CN 版與 Premium Booster。</div>
+  <nav aria-label="其他連結"><a href="privacy.html">隱私權政策</a><a href="https://github.com/RookieEnginee/opcg-psa10-tracker" rel="noopener">GitHub</a></nav>
+</div></footer>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script src="member.js"></script>
@@ -121,7 +144,7 @@ const sync=()=>{
   $('min').value=st.min;$('max').value=st.max;$('sort').value=st.sort;$('instock').checked=st.instock;
   fillSets();$('set').value=st.set;
   for(const b of $('ptype').querySelectorAll('button'))b.classList.toggle('on',b.dataset.k===st.ptype);
-  for(const th of document.querySelectorAll('th[data-k]'))th.classList.toggle('sorted',th.dataset.k===st.ptype&&st.sort!=='no');
+  for(const th of document.querySelectorAll('th[data-k]')){th.classList.toggle('sorted',th.dataset.k===st.ptype&&st.sort!=='no');th.classList.toggle('asc',st.sort==='asc')}
 };
 const fillSets=()=>{
   const list=sets.filter(s=>!st.series||s.series===st.series);
@@ -161,7 +184,7 @@ const render=()=>{
   $('summary').innerHTML=`符合 <b>${r.length.toLocaleString()}</b> 張（共 ${cards.length.toLocaleString()} 張）・其中 ${name} 有在架 <b>${withP.length.toLocaleString()}</b> 張，合計 <b>${esc(usd(sum))}</b>`;
   const rows=r.slice(0,shown).map(c=>`<tr>
     <td class="im"><img src="${esc(safeUrl(c.img))}" alt="" loading="lazy" referrerpolicy="no-referrer"></td>
-    <td class="nm"><a href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener">${esc(c.name)}</a><div class="sub">${esc(label(c.set))}<span class="tag">${esc(c.rarity)}</span>${c.variant?'<span class="tag">異圖</span>':''}${window.Member?Member.badges(c.id):''}</div></td>
+    <td class="nm"><a href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener">${esc(c.name)}</a><div class="sub">${esc(label(c.set))}${c.no?'・'+esc(c.no):''}<span class="tag ${esc(c.rarity)}">${esc(c.rarity)}</span>${c.variant?'<span class="tag v">異圖</span>':''}${window.Member?Member.badges(c.id):''}</div></td>
     <td class="num pr">${cell(c,'psa10','PSA10')}</td>
     <td class="num pr">${cell(c,'psa9','PSA9')}</td>
     <td class="num pr">${cell(c,'raw','未鑑定')}</td>
@@ -185,6 +208,8 @@ $('more').addEventListener('click',()=>{shown+=PAGE;render()});
 
 fetch('cards.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
   cards=d.cards||[];sets=d.sets||[];sync();render();
+  const n=k=>cards.filter(c=>c[k]!=null).length;
+  $('hstats').innerHTML=`<div>全部卡片<b>${cards.length.toLocaleString()}</b></div><div>PSA10 在架<b>${n('psa10').toLocaleString()}</b></div><div>彈數<b>${sets.length}</b></div>`;
   Member.register(cards);
   Member.ready.then(()=>{$('mineF').hidden=!Member.enabled;render()});
   Member.on(()=>{$('mineF').hidden=!Member.enabled;render()});

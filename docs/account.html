@@ -6,85 +6,96 @@
 <meta name="referrer" content="no-referrer">
 <title>OPCG 我的收藏</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@700;900&family=Rye&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%2306141e%27/%3E%3Cg stroke=%27%23e0ab3f%27 stroke-width=%272.4%27 stroke-linecap=%27round%27 fill=%27none%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%278%27/%3E%3Cpath d=%27M16 3v26M3 16h26M7 7l18 18M25 7L7 25%27/%3E%3C/g%3E%3C/svg%3E">
 <style>
-:root{--bg:#0e1828;--card:#17253b;--line:#27395a;--ink:#eef2f7;--mute:#9fb0c8;--red:#c8102e;--gold:#ffc94d;--up:#ff6b6b;--down:#4cd4a0}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}
-.top{background:var(--red);padding:18px max(5vw,16px)}
-.top-in{max-width:1240px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px 20px;flex-wrap:wrap}
-h1{margin:0;font-size:clamp(24px,3.5vw,36px);font-weight:900;line-height:1.1}
-.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs a{padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.22);text-decoration:none;font-weight:700;font-size:14px}.tabs a.on{background:#fff;color:var(--red)}
-.right{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-main{max-width:1240px;margin:auto;padding:20px max(5vw,16px) 48px}
-.panel{background:var(--card);border-radius:14px;padding:18px}
-.grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:18px;align-items:start}
-.pf-head{display:flex;gap:14px;align-items:center;margin-bottom:14px}
-.pf-head img{width:64px;height:64px;border-radius:50%;object-fit:cover;background:#0b1422}
-.pf-head b{font-size:20px;display:block}.pf-head span{color:var(--mute);font-size:13px}
-label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute);margin-bottom:12px}
-input,select,textarea{font:16px "Noto Sans TC",system-ui,sans-serif;min-height:44px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#0b1422;color:var(--ink);width:100%}
+/* 我的收藏：寶藏帳本 */
+main{padding-top:8px;min-height:50vh}
+.grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:22px;align-items:start}
+.left{display:flex;flex-direction:column;gap:22px;position:sticky;top:calc(var(--head-h) + 20px)}
+.panel h2{margin:0;font:900 18px var(--serif);letter-spacing:.06em}
+.pf-head{display:flex;gap:14px;align-items:center;margin-bottom:16px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.pf-head img{width:64px;height:64px;border-radius:50%;object-fit:cover;background:var(--paper2);border:3px double var(--ink)}
+.pf-head b{font:900 21px/1.3 var(--serif);display:block}.pf-head span{color:var(--ink3);font-size:12px}
+label.f{display:flex;flex-direction:column;gap:5px;font:700 13px var(--serif);color:var(--ink2);margin-bottom:12px}
 textarea{min-height:84px;resize:vertical}
-.btn{font:700 15px "Noto Sans TC",system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--red);color:#fff;cursor:pointer}
-.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--mute)}
-.row-btns{display:flex;gap:8px;flex-wrap:wrap}
-:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
-.stat{background:#0b1422;border-radius:12px;padding:12px}
-.stat span{display:block;color:var(--mute);font-size:13px}.stat b{font-size:clamp(20px,2.6vw,28px);font-weight:900;white-space:nowrap}
-.up{color:var(--up)}.down{color:var(--down)}
-.ltabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;align-items:center}
-.ltabs button{font:700 15px "Noto Sans TC",system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
-.ltabs button.on{background:var(--gold);color:#1a1a1a;border-color:var(--gold)}
-.ltabs select{width:auto;margin-left:auto}
-.item{display:grid;grid-template-columns:28px 56px minmax(0,1fr) auto;gap:6px 12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
-.item.on{background:rgba(255,201,77,.07)}
-.item .sel{grid-row:1/3;width:22px;height:22px;margin:4px 0 0;accent-color:var(--gold);cursor:pointer}
-.item img{width:56px;height:78px;object-fit:contain;background:#0b1422;border-radius:6px;grid-row:1/3}
-.bulk{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;margin-bottom:4px;border-radius:10px;background:#0b1422;position:sticky;top:0;z-index:3}
-.bulk .chk{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-weight:700}.bulk .chk input{width:22px;height:22px;accent-color:var(--gold)}
-.bulk .cnt{color:var(--mute);font-size:14px;margin-right:auto}
+.row-btns{display:flex;gap:10px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+.stat{border:1.5px solid var(--ink3);border-radius:2px;padding:10px 14px;background:rgba(255,255,255,.18)}
+.stat:nth-child(2){border:2px solid var(--red);background:rgba(176,42,28,.06)}
+.stat span{display:block;color:var(--ink2);font:700 12px var(--serif);letter-spacing:.08em}
+.stat b{display:block;font:clamp(22px,2.6vw,30px)/1.25 var(--wood-type);white-space:nowrap;font-variant-numeric:tabular-nums}
+.stat:nth-child(2) b{color:var(--red)}
+.stat .up{color:var(--up)}.stat .down{color:var(--down)}
+.ltabs{display:flex;gap:0;margin-bottom:12px;flex-wrap:wrap;align-items:end;border-bottom:2px solid var(--ink)}
+.ltabs button{font:700 15px var(--serif);letter-spacing:.06em;min-height:44px;padding:0 18px;border:1.5px solid var(--ink3);border-bottom:0;border-radius:3px 3px 0 0;background:rgba(91,70,48,.08);color:var(--ink2);cursor:pointer;margin-right:4px}
+.ltabs button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.ltabs select{width:auto;margin:0 0 6px auto;min-height:40px}
+.bulk{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;margin-bottom:6px;border-radius:2px;background:var(--paper2);border:1.5px solid var(--ink3);position:sticky;top:calc(var(--head-h) + 12px);z-index:3;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+.bulk .chk{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font:700 14px var(--serif)}.bulk .chk input{width:22px;height:22px}
+.bulk .cnt{color:var(--ink2);font-size:14px;margin-right:auto}.bulk .cnt b{color:var(--red)}
 .bulk select{width:auto;min-height:40px}
-.bulk button{font:700 14px "Noto Sans TC",system-ui,sans-serif;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
-.bulk button.danger{border-color:#7a2a35;color:#ff8a8a}.bulk button.danger.armed{background:#c8102e;color:#fff;border-color:#c8102e}
+.bulk button{font:700 14px var(--serif);min-height:40px;padding:0 14px;border-radius:2px;border:1.5px solid var(--ink3);background:transparent;color:var(--ink);cursor:pointer}
+.bulk button:hover:not(:disabled){border-color:var(--ink)}
+.bulk button.danger{border-color:var(--red);color:var(--red)}.bulk button.danger.armed{background:var(--red);color:#fff4e0}
 .bulk button:disabled,.bulk select:disabled{opacity:.4;cursor:default}
-.item .nm a{font-weight:700;text-decoration:none}.item .nm a:hover{text-decoration:underline}
-.sub{color:var(--mute);font-size:12px}
-.val{text-align:right;white-space:nowrap}.val b{color:var(--gold);font-size:18px;display:block}
+.item{display:grid;grid-template-columns:28px 60px minmax(0,1fr) auto;gap:6px 14px;padding:14px 8px;border-bottom:1px dashed rgba(91,70,48,.4);align-items:start}
+.item:hover{background:rgba(91,70,48,.05)}
+.item.on{background:rgba(224,171,63,.2)}
+.item .sel{grid-row:1/3;width:22px;height:22px;margin:4px 0 0;cursor:pointer}
+.item img{width:60px;height:84px;object-fit:contain;border:1.5px solid var(--ink);background:#d9c697;grid-row:1/3}
+.item .nm a{font:700 15px var(--serif);text-decoration:none}.item .nm a:hover{color:var(--red);text-decoration:underline}
+.sub{color:var(--ink3);font-size:12px}
+.val{text-align:right;white-space:nowrap}.val b{color:var(--ink);font:24px/1.15 var(--wood-type);display:block;font-variant-numeric:tabular-nums}
 .edit{grid-column:3/5;display:flex;flex-wrap:wrap;gap:8px;align-items:end}
-.edit label{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--mute)}
-.edit select{width:110px}.edit input.n{width:80px}.edit input.p{width:110px}.edit input.t{width:200px}
-.rm{font:13px "Noto Sans TC",system-ui,sans-serif;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;margin-left:auto}
-.rm:hover{color:var(--up);border-color:var(--up)}
-.empty{padding:36px 10px;text-align:center;color:var(--mute)}
-.gate{max-width:520px;margin:40px auto;text-align:center}
-.gate h2{font-size:28px;margin:0 0 10px}
-.note{color:var(--mute);font-size:13px}
-.left{display:flex;flex-direction:column;gap:18px}
-.trend h2{margin:0;font-size:18px}
+.edit label{display:flex;flex-direction:column;gap:3px;font:700 12px var(--serif);color:var(--ink2)}
+.edit select{width:120px;min-height:40px}.edit input{min-height:40px}.edit input.n{width:80px}.edit input.p{width:120px}.edit input.t{width:200px}
+.rm{font:700 13px var(--serif);min-height:40px;padding:0 12px;border-radius:2px;border:1.5px solid var(--ink3);background:transparent;color:var(--ink2);cursor:pointer;margin-left:auto}
+.rm+.rm{margin-left:0}
+.rm:hover{color:var(--red);border-color:var(--red)}
+.rm[data-move]:hover{color:var(--down);border-color:var(--down)}
+.empty{padding:44px 10px;text-align:center;color:var(--ink2);font-family:var(--serif)}
+.gate{max-width:520px;margin:10px auto;text-align:center;padding:30px 26px 34px;position:relative}
+.gate h2{font:900 26px var(--serif);letter-spacing:.06em;margin:4px 0 8px}
+.gate .w{display:block;font:34px/1 var(--wood-type);letter-spacing:.14em;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.gate .btn{min-height:48px;padding:0 26px;font-size:16px}
+.gate ul{text-align:left;color:var(--ink2);font-size:14px;margin:16px auto 22px;max-width:340px;padding-left:20px}
+.note{color:var(--ink3);font-size:13px}
 .th{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.rng{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.rng button{font:700 13px "Noto Sans TC",system-ui,sans-serif;min-height:36px;padding:0 10px;border:0;background:transparent;color:var(--mute);cursor:pointer}
-.rng button.on{background:var(--gold);color:#1a1a1a}
-.tv{margin:10px 0 4px}.tv b{font-size:26px;font-weight:900;color:var(--gold)}.tv span{margin-left:8px;font-weight:700;white-space:nowrap}
+.rng{display:flex;border:1.5px solid var(--ink);border-radius:2px;overflow:hidden}
+.rng button{font:700 13px var(--serif);min-height:34px;padding:0 9px;border:0;border-left:1px solid var(--ink);background:transparent;color:var(--ink2);cursor:pointer}
+.rng button:first-child{border-left:0}
+.rng button.on{background:var(--ink);color:var(--paper)}
+.trend{background:linear-gradient(rgba(91,70,48,.1) 1px,transparent 1px) 0 0/26px 26px,linear-gradient(90deg,rgba(91,70,48,.1) 1px,transparent 1px) 0 0/26px 26px,var(--paper) var(--paper-tex)}
+.tv{margin:12px 0 4px}.tv b{font:34px/1 var(--wood-type);color:var(--red);font-variant-numeric:tabular-nums}.tv span{margin-left:8px;font:700 15px var(--serif);white-space:nowrap}
 .fig{position:relative;height:200px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
-.tip{position:absolute;top:0;pointer-events:none;background:#fff;color:#0e1828;border-radius:8px;padding:4px 8px;font-size:12px;white-space:nowrap;transform:translateX(-50%)}
-.legend{display:inline-flex;align-items:center;gap:4px;margin-right:10px}.legend i{display:inline-block;width:14px;height:3px;background:var(--gold)}.legend i.c{background:none;border-top:2px dashed #9fb0c8}
-@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.item{grid-template-columns:24px 48px minmax(0,1fr)}.item img{width:48px;height:67px}.val{grid-column:3;text-align:left}.edit{grid-column:1/4}.bulk .cnt{width:100%;order:-1}.edit input.t{width:100%}.ltabs select{margin-left:0;width:100%}}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--paper);border-radius:2px;padding:4px 8px;font:700 12px var(--serif);white-space:nowrap;transform:translateX(-50%)}
+.legend{display:inline-flex;align-items:center;gap:4px;margin-right:10px}.legend i{display:inline-block;width:14px;height:3px;background:var(--red)}.legend i.c{background:none;border-top:2px dashed var(--ink2)}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.left{position:static}}
+@media(max-width:600px){.item{grid-template-columns:24px 50px minmax(0,1fr);padding:12px 2px}.item img{width:50px;height:70px}.val{grid-column:3;text-align:left}.edit{grid-column:1/4}.bulk .cnt{width:100%;order:-1}.edit input.t{width:100%}.ltabs select{margin:6px 0;width:100%}}
 </style>
 </head>
 <body>
-<header class="top"><div class="top-in">
-  <h1>我的收藏</h1>
-  <div class="right">
-    <nav class="tabs"><a href="./">各彈排行</a><a href="cards.html">全卡價格</a><a class="on" href="account.html" aria-current="page">我的收藏</a></nav>
-    <div id="member"></div>
-  </div>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./" aria-label="OPCG 卡價懸賞榜 首頁"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#e0ab3f" stroke-width="2.2" stroke-linecap="round" fill="none"><circle cx="16" cy="16" r="8.5"/><path d="M16 2v28M2 16h28M6.1 6.1l19.8 19.8M25.9 6.1L6.1 25.9"/></g><circle cx="16" cy="16" r="3" fill="#e0ab3f"/></svg><span>OPCG 卡價懸賞榜<small>BOUNTY BOARD</small></span></a>
+  <nav class="nav" aria-label="主要頁面">
+    <a href="./" data-p="index">各彈懸賞榜</a>
+    <a href="cards.html" data-p="cards">全卡價格</a>
+    <a href="account.html" data-p="account" class="on" aria-current="page">我的收藏</a>
+  </nav>
+  <div id="member"></div>
 </div></header>
-<main id="main"><p class="note">載入中…</p></main>
-<p class="note" style="text-align:center;padding-bottom:30px"><a href="privacy.html">隱私權政策</a></p>
+<section class="hero"><div class="wrap">
+  <span class="eyebrow">TREASURE</span><h1>我的收藏</h1><p class="lead">記下已到手的寶藏與下一個目標，依每天最新的在架價格估算收藏市值。</p>
+</div></section>
+<main id="main" class="wrap"><div class="grid"><div class="skel" style="height:420px"></div><div class="skel" style="height:420px"></div></div></main>
+<footer class="foot"><div class="wrap">
+  <div>價格來源：<a href="https://snkrdunk.com/en/" rel="noopener">SNKRDUNK</a>（英文站），為當下在架最低售價（US$，不含運費與手續費），不是成交價；當下沒有在架的卡不列入。稀有卡每天台灣時間清晨更新，普通卡（C／UC／R）每週日更新。範圍為 OP 補充包與 EB 額外補充包的日版卡片，含封入該彈的 SP／週年紀念卡，不含 EN／CN 版與 Premium Booster。</div>
+  <nav aria-label="其他連結"><a href="privacy.html">隱私權政策</a><a href="https://github.com/RookieEnginee/opcg-psa10-tracker" rel="noopener">GitHub</a></nav>
+</div></footer>
+
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
@@ -163,7 +174,7 @@ const listHtml=()=>{
       <button type="button" data-tab="owned" class="${tab==='owned'?'on':''}">已擁有（${n1}）</button>
       <button type="button" data-tab="wishlist" class="${tab==='wishlist'?'on':''}">待買清單（${n2}）</button>
       <select id="sort" aria-label="排序"><option value="value"${sort==='value'?' selected':''}>依價值 高→低</option><option value="new"${sort==='new'?' selected':''}>依加入時間</option><option value="set"${sort==='set'?' selected':''}>依彈數／卡號</option></select>
-    </div>`+(shown=rows.map(x=>x.id),'')+(rows.length?bulkHtml(rows)+rows.map(x=>itemHtml(tab,x)).join(''):`<p class="empty">${tab==='owned'?'還沒有已擁有的卡。':'待買清單是空的。'}到「<a href="cards.html">全卡價格</a>」或「<a href="./">各彈排行</a>」按卡片上的按鈕加入。</p>`);
+    </div>`+(shown=rows.map(x=>x.id),'')+(rows.length?bulkHtml(rows)+rows.map(x=>itemHtml(tab,x)).join(''):`<p class="empty">${tab==='owned'?'還沒有已擁有的卡。':'待買清單是空的。'}到「<a href="cards.html">全卡價格</a>」或「<a href="./">各彈懸賞榜</a>」按卡片上的按鈕加入。</p>`);
 };
 
 const profileHtml=()=>{
@@ -181,9 +192,9 @@ const profileHtml=()=>{
 
 const render=()=>{
   if(!Member.enabled){$('main').innerHTML='<div class="gate"><h2>會員功能尚未開通</h2><p class="note">網站管理者還在設定中。</p></div>';return}
-  if(!Member.user){$('main').innerHTML='<div class="gate"><h2>登入後開始記錄收藏</h2><p class="note">用 Google 帳號登入，就能把卡片加入「已擁有」或「待買清單」，並看到收藏的估計市值。每個人的收藏只有自己看得到。</p><p><button class="btn" type="button" id="gl">Google 登入</button></p></div>';return}
+  if(!Member.user){$('main').innerHTML='<div class="gate panel"><span class="w">CREW ONLY</span><h2>登入後開始記錄收藏</h2><p class="note">用 Google 帳號一鍵登入，不需另外註冊。</p><ul><li>把卡片加入「已擁有」或「待買清單」</li><li>依每天最新價格估算收藏市值與損益</li><li>市值走勢圖每天自動記錄</li><li>收藏只有你自己看得到</li></ul><button class="btn" type="button" id="gl">用 Google 登入</button></div>';return}
   if($('pf')&&$('lists')){$('lists').innerHTML=stats()+listHtml();afterList();drawTrend();return}   // 保留正在編輯的個人資料表單
-  $('main').innerHTML=`<div class="grid"><div class="left">${profileHtml()}<section class="panel trend"><div class="th"><h2>收藏市值走勢</h2><div class="rng" id="rng">${[30,90,365,0].map(d=>`<button type="button" data-d="${d}"${d===range?' class="on"':''}>${d?d+' 天':'全部'}</button>`).join('')}</div></div><p class="tv" id="tv"></p><div class="fig" id="fig"><svg id="svg" role="img" aria-label="收藏市值走勢圖"></svg><div class="tip" id="tip" hidden></div></div><p class="note" id="tnote"></p></section></div><section class="panel" id="lists">${stats()+listHtml()}</section></div>`;
+  $('main').innerHTML=`<div class="grid"><div class="left">${profileHtml()}<section class="panel trend"><div class="th"><h2>市值走勢</h2><div class="rng" id="rng">${[30,90,365,0].map(d=>`<button type="button" data-d="${d}"${d===range?' class="on"':''}>${d?d+' 天':'全部'}</button>`).join('')}</div></div><p class="tv" id="tv"></p><div class="fig" id="fig"><svg id="svg" role="img" aria-label="收藏市值走勢圖"></svg><div class="tip" id="tip" hidden></div></div><p class="note" id="tnote"></p></section></div><section class="panel" id="lists">${stats()+listHtml()}</section></div>`;
   ro.observe($('fig'));loadHist();afterList();
 };
 const afterList=()=>{const a=$('selAll');if(a)a.indeterminate=!!a.dataset.ind};
@@ -246,18 +257,18 @@ function drawTrend(){
   $('tv').innerHTML=`<b>${esc(usd(last.value))}</b>`+(pts.length>1?`<span class="${d>0?'up':d<0?'down':''}">${d>0?'▲':d<0?'▼':'±'} ${esc(usd(Math.abs(d)))}（${range?range+' 天':'全部期間'}）</span>`:'');
   const hasCost=pts.some(p=>p.cost>0);
   $('tnote').innerHTML=(hasCost?'<span class="legend"><i></i>估計市值</span><span class="legend"><i class="c"></i>買入成本</span><br>':'')+(pts.length<2?'每天台灣時間清晨更新價格後會自動記錄一筆，累積兩天以上就會畫出走勢。':'每天清晨依當天價格自動記錄；最右邊一點是目前即時估值。');
-  if(pts.length<2){svg.innerHTML=`<line x1="0" x2="${W}" y1="${H/2}" y2="${H/2}" stroke="#27395a" stroke-dasharray="4 4"/><circle cx="${W-8}" cy="${H/2}" r="5" fill="#ffc94d"/>`;return}
+  if(pts.length<2){svg.innerHTML=`<line x1="0" x2="${W}" y1="${H/2}" y2="${H/2}" stroke="#8a7354" stroke-dasharray="4 4"/><circle cx="${W-8}" cy="${H/2}" r="5" fill="#b02a1c"/>`;return}
   const vals=pts.flatMap(p=>hasCost?[p.value,p.cost]:[p.value]);
   let mn=Math.min(...vals),mx=Math.max(...vals);if(mx===mn){mx+=1;mn=Math.max(0,mn-1)}
   const pl=8,pr=8,pt=12,pb=W<420?10:22;
   const x=i=>pl+i*(W-pl-pr)/(pts.length-1),y=v=>pt+(mx-v)*(H-pt-pb)/(mx-mn);
   const path=k=>pts.map((p,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${y(p[k]).toFixed(1)}`).join('');
-  svg.innerHTML=`<path d="${path('value')} L${x(pts.length-1)},${H-pb} L${x(0)},${H-pb}Z" fill="rgba(255,201,77,.12)"/>`+
-    (hasCost?`<path d="${path('cost')}" fill="none" stroke="#9fb0c8" stroke-width="1.5" stroke-dasharray="5 4"/>`:'')+
-    `<path d="${path('value')}" fill="none" stroke="#ffc94d" stroke-width="2.5" stroke-linejoin="round"/>`+
-    `<circle cx="${x(pts.length-1)}" cy="${y(last.value)}" r="4.5" fill="#ffc94d"/>`+
-    (W<420?'':`<text x="${pl}" y="${H-6}" fill="#9fb0c8" font-size="11">${esc(first.date)}</text><text x="${W-pr}" y="${H-6}" fill="#9fb0c8" font-size="11" text-anchor="end">${last.live?'現在':esc(last.date)}</text>`)+
-    `<line id="hl" y1="${pt}" y2="${H-pb}" stroke="#eef2f7" stroke-opacity=".35" visibility="hidden"/>`;
+  svg.innerHTML=`<path d="${path('value')} L${x(pts.length-1)},${H-pb} L${x(0)},${H-pb}Z" fill="rgba(176,42,28,.10)"/>`+
+    (hasCost?`<path d="${path('cost')}" fill="none" stroke="#5b4630" stroke-width="1.5" stroke-dasharray="5 4"/>`:'')+
+    `<path d="${path('value')}" fill="none" stroke="#b02a1c" stroke-width="2.4" stroke-linejoin="round"/>`+
+    `<circle cx="${x(pts.length-1)}" cy="${y(last.value)}" r="4.5" fill="#b02a1c"/>`+
+    (W<420?'':`<text x="${pl}" y="${H-6}" fill="#5b4630" font-size="11">${esc(first.date)}</text><text x="${W-pr}" y="${H-6}" fill="#5b4630" font-size="11" text-anchor="end">${last.live?'現在':esc(last.date)}</text>`)+
+    `<line id="hl" y1="${pt}" y2="${H-pb}" stroke="#2b1d0f" stroke-opacity=".4" visibility="hidden"/>`;
   svg.onpointermove=e=>{const r=svg.getBoundingClientRect(),i=Math.max(0,Math.min(pts.length-1,Math.round((e.clientX-r.left-pl)/((W-pl-pr)/(pts.length-1))))),p=pts[i];
     const hl=svg.querySelector('#hl');hl.setAttribute('x1',x(i));hl.setAttribute('x2',x(i));hl.setAttribute('visibility','visible');
     const tip=$('tip');tip.hidden=false;tip.style.left=Math.max(60,Math.min(W-60,x(i)))+'px';

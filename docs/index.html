@@ -6,83 +6,121 @@
 <meta name="referrer" content="no-referrer">
 <title>OPCG PSA10 各彈排行</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@700;900&family=Rye&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%2306141e%27/%3E%3Cg stroke=%27%23e0ab3f%27 stroke-width=%272.4%27 stroke-linecap=%27round%27 fill=%27none%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%278%27/%3E%3Cpath d=%27M16 3v26M3 16h26M7 7l18 18M25 7L7 25%27/%3E%3C/g%3E%3C/svg%3E">
 <style>
-:root{--bg:#0e1828;--card:#17253b;--line:#27395a;--ink:#eef2f7;--mute:#9fb0c8;--red:#c8102e;--gold:#ffc94d;--up:#ff6b6b;--down:#4cd4a0}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}
-.hero{background:var(--red);padding:clamp(24px,4vw,48px) max(5vw,16px)}
-.hero-in{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
-h1{margin:0 0 8px;font-size:clamp(26px,4vw,42px);line-height:1.1;font-weight:900;text-wrap:balance}
-.total{font-size:clamp(40px,7vw,72px);font-weight:900;line-height:1;white-space:nowrap}
-.delta{font-weight:700;margin-left:8px;font-size:18px;white-space:nowrap}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs a{padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.22);text-decoration:none;font-weight:700;font-size:14px}.tabs a.on{background:#fff;color:var(--red)}
-.pick{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 14px;font-size:14px}
-.pick .seg{display:flex;border-radius:10px;overflow:hidden;background:rgba(0,0,0,.25)}
-.pick button{font:700 15px "Noto Sans TC",system-ui,sans-serif;min-width:44px;min-height:40px;border:0;background:transparent;color:#fff;cursor:pointer}
-.pick button.on{background:#fff;color:var(--red)}
-.pick input{font:16px "Noto Sans TC",system-ui,sans-serif;width:64px;min-height:40px;border-radius:8px;border:0;padding:0 8px;background:rgba(0,0,0,.25);color:#fff}
-:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.meta{opacity:.9;margin:10px 0 0;font-size:14px}
-.series{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.series a{background:rgba(0,0,0,.22);border-radius:10px;padding:6px 12px;text-decoration:none;font-size:14px}.series b{display:block;font-size:20px;white-space:nowrap}
-.group{margin-top:28px;padding:14px 0 0;border-top:3px solid var(--red);scroll-margin-top:60px}.group>h2{font-size:28px}.group>h2 small{color:var(--gold);font-weight:700}
-.scroll .sep{flex:none;align-self:center;color:var(--mute);font-size:13px;padding:0 2px 0 8px}
-.chart{background:rgba(0,0,0,.18);border-radius:12px;padding:12px}
-.chart h3{margin:0 0 6px;font-size:14px;font-weight:700}
-.fig{position:relative;height:170px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#27395a transparent;padding:10px max(5vw,16px);max-width:1240px;margin:auto}
-.scroll a{flex:none;text-decoration:none;padding:6px 12px;border-radius:999px;background:var(--card);font-size:14px;font-weight:700}
-.scroll a:hover,.scroll a:focus-visible{background:var(--red);outline:none}
-main{max-width:1240px;margin:auto;padding:8px max(5vw,16px) 48px}
-section{padding:22px 0;border-bottom:1px solid var(--line);scroll-margin-top:60px}
-.sh{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 16px}
-h2{margin:0;font-size:24px}h2 small{font-weight:400;color:var(--mute);font-size:15px;margin-left:6px}
-.sub{color:var(--gold);font-weight:700;white-space:nowrap}
-.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,210px));gap:14px;margin-top:12px}
-.card{position:relative;background:var(--card);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px;transition:transform .15s}
-.card>a{text-decoration:none;display:flex;flex-direction:column;gap:6px}
-.card .m-btns{margin-top:auto}.card .m-b{flex:1;padding:0 6px}
-.card .m-badge{position:absolute;top:16px;right:16px;margin:0}.card .m-badge+.m-badge{top:40px}
-.card:hover,.card:focus-within{transform:translateY(-3px);outline:2px solid var(--gold)}
-.card img{width:100%;aspect-ratio:5/7;object-fit:contain;background:#0a1220;border-radius:8px}
-.rk{position:absolute;top:16px;left:16px;background:var(--red);border-radius:6px;padding:0 8px;font-weight:900}
-.price{font-size:22px;font-weight:900;color:var(--gold);white-space:nowrap}
-.nm{font-size:13px;color:#c9d4e4}
-.note{color:var(--mute);font-size:14px;margin:8px 0 0}
-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
-th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{color:var(--mute);font-weight:400}
-.num{text-align:right;white-space:nowrap}
-tfoot td{font-weight:900;color:var(--gold)}
-.up{color:var(--up)}.down{color:var(--down)}
-footer{color:var(--mute);font-size:13px;max-width:1240px;margin:auto;padding:0 max(5vw,16px) 40px}
+/* 各彈懸賞榜 */
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:34px;align-items:center}
+.pick{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 22px;font:700 15px var(--serif);color:var(--paper)}
+.pick .seg{color:var(--paper)}
+.pick input{width:74px;min-height:40px;text-align:center;background:rgba(0,0,0,.25);border:2px solid var(--rope2);color:var(--paper)}
+.tl{font:700 14px var(--serif);letter-spacing:.2em;color:var(--mist)}
+.total-row{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.total{font:clamp(46px,7.6vw,82px)/1 var(--wood-type);color:var(--gold2);white-space:nowrap;font-variant-numeric:tabular-nums;text-shadow:3px 3px 0 var(--red2),0 0 30px rgba(224,171,63,.25)}
+.delta{font:700 18px var(--serif);white-space:nowrap}
+.delta .up{color:#ff9d8a}.delta .down{color:#8fe0b0}
+.meta{margin:10px 0 0;font-size:13px;color:var(--mist)}
+.series{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.series a{min-width:180px;text-decoration:none;padding:8px 14px;border-left:4px solid var(--gold);background:rgba(0,0,0,.25);font:700 13px var(--serif);color:var(--mist)}
+.series a:hover{background:rgba(0,0,0,.4)}
+.series b{display:block;font:24px/1.25 var(--wood-type);color:var(--paper);white-space:nowrap;font-variant-numeric:tabular-nums}
+.series b span{font:700 14px var(--serif);margin-left:6px}
+.series b .up{color:#ff9d8a}.series b .down{color:#8fe0b0}
+/* 海圖 */
+.chart{position:relative;padding:16px 18px 12px;border-radius:3px;transform:rotate(.6deg);
+  background:linear-gradient(rgba(91,70,48,.12) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(91,70,48,.12) 1px,transparent 1px) 0 0/28px 28px,var(--paper) var(--paper-tex);color:var(--ink);
+  box-shadow:inset 0 0 50px rgba(120,80,30,.35),0 12px 30px rgba(0,0,0,.5)}
+.chart::after{content:"";position:absolute;right:14px;top:12px;width:54px;height:54px;opacity:.55;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%235b4630' stroke-width='1.2'%3E%3Ccircle cx='30' cy='30' r='22'/%3E%3Ccircle cx='30' cy='30' r='16' stroke-dasharray='2 3'/%3E%3C/g%3E%3Cpath d='M30 4l4 26-4 26-4-26z' fill='%23b02a1c'/%3E%3Cpath d='M4 30l26-4 26 4-26 4z' fill='%235b4630'/%3E%3Ctext x='30' y='3.5' font-size='6' text-anchor='middle' fill='%235b4630' font-family='serif'%3EN%3C/text%3E%3C/svg%3E") no-repeat center/contain}
+.chart h3{margin:0 0 6px;font:900 16px var(--serif);letter-spacing:.06em}
+.fig{position:relative;height:190px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+/* 跳轉列：船板 */
+.jump{position:sticky;top:calc(var(--head-h) + 6px);z-index:10;background:var(--wood);border-bottom:3px solid var(--wood2);box-shadow:0 4px 10px rgba(0,0,0,.35)}
+.scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--rope2) transparent;padding-block:9px}
+.scroll a{flex:none;text-decoration:none;padding:3px 10px;background:var(--paper) var(--paper-tex);color:var(--ink);font:700 14px var(--serif);border-radius:2px;box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.scroll a:hover,.scroll a:focus-visible{background:var(--gold);outline:none}
+.scroll .sep{flex:none;align-self:center;color:var(--gold);font:14px var(--wood-type);letter-spacing:.12em;padding:0 4px 0 12px}
+.scroll .sep:first-child{padding-left:0}
+/* 系列與各彈 */
+main{padding-bottom:10px}
+.group{margin-top:40px;scroll-margin-top:calc(var(--head-h) + 70px)}
+.group>h2{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:0 0 6px;font:900 clamp(22px,3vw,32px) var(--serif);letter-spacing:.06em;color:var(--paper)}
+.group>h2 small{font:22px var(--wood-type);color:var(--gold)}
+section{padding:24px 0 8px;scroll-margin-top:calc(var(--head-h) + 70px)}
+.sh{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 16px;border-bottom:1px dashed rgba(238,223,189,.25);padding-bottom:8px}
+.sh h2{margin:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font:900 21px var(--serif);letter-spacing:.04em;color:var(--paper)}
+.code{font:17px var(--wood-type);letter-spacing:.06em;color:var(--paper);background:var(--red);border:2px solid var(--red2);padding:1px 10px 0;transform:rotate(-2deg);box-shadow:2px 2px 0 rgba(0,0,0,.35)}
+.sub{font:22px var(--wood-type);color:var(--gold2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.sub em{font:700 13px var(--serif);color:var(--mist);font-style:normal;margin-right:8px;letter-spacing:.1em}
+.sub .up,.sub .down{font:700 15px var(--serif);margin-left:8px}
+.sub .up{color:#ff9d8a}.sub .down{color:#8fe0b0}
+.note{color:var(--mist);font-size:14px;margin:10px 0 0}
+/* 懸賞單 */
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:26px 20px;margin-top:20px;padding:6px 4px 10px}
+.card{position:relative;display:flex;flex-direction:column;padding:14px 12px 10px;border-radius:2px;background:var(--paper) var(--paper-tex);color:var(--ink);
+  box-shadow:inset 0 0 36px rgba(120,80,30,.4),0 10px 18px rgba(0,0,0,.5);transform:rotate(var(--t,0deg));transition:transform .2s}
+.card:hover,.card:focus-within{transform:rotate(0) translateY(-5px) scale(1.02);z-index:2}
+.pin{position:absolute;top:-7px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e0574a,#7c140c);box-shadow:0 3px 4px rgba(0,0,0,.5)}
+.lbl{text-align:center;border-bottom:2px solid var(--ink);margin-bottom:8px;padding-bottom:2px}
+.w{font:28px/1 var(--wood-type);letter-spacing:.12em;color:var(--ink)}
+.rk{position:absolute;top:44px;left:6px;z-index:1;font:700 13px var(--serif);color:var(--red);border:2px solid var(--red);border-radius:50%;width:44px;height:44px;display:grid;place-items:center;transform:rotate(-14deg);background:rgba(238,223,189,.85);letter-spacing:0}
+.r1 .rk,.r2 .rk,.r3 .rk{color:#fff4e0;background:var(--red);border-color:var(--red2)}
+.card>a{display:flex;flex-direction:column;gap:6px;text-decoration:none}
+.card img{width:100%;aspect-ratio:5/7;object-fit:contain;border:2px solid var(--ink);background:#d9c697;filter:sepia(.08)}
+.bounty{display:flex;align-items:baseline;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:2px}
+.bounty small{font:700 11px var(--serif);letter-spacing:.1em;color:var(--ink2)}
+.price{font:24px/1.1 var(--wood-type);color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.nm{font:700 12px/1.4 var(--serif);color:var(--ink2);text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em}
+.card .m-btns{margin-top:8px;gap:4px}
+.card .m-b{flex:1;padding:0 4px;min-height:34px;font-size:12px}
+.card .m-badge{position:absolute;top:50px;right:4px;margin:0;transform:rotate(8deg);z-index:1}.card .m-badge+.m-badge{top:76px}
+/* 總表：航海日誌 */
+#summary{margin-top:40px}
+#summary>div{padding:18px 20px;border-radius:3px;background:var(--paper) var(--paper-tex);color:var(--ink);box-shadow:inset 0 0 50px rgba(120,80,30,.28),0 8px 22px rgba(0,0,0,.45);overflow-x:auto}
+#summary h2{font:900 26px var(--serif);letter-spacing:.08em;margin:0 0 4px;color:var(--paper)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:9px 8px;border-bottom:1px solid rgba(91,70,48,.25);text-align:left;vertical-align:top}
+th{color:var(--ink2);font:700 13px var(--serif);letter-spacing:.06em;border-bottom:2px solid var(--ink)}
+tbody tr:hover{background:rgba(91,70,48,.07)}
+tr.subtotal td{font-weight:700;border-bottom:2px solid var(--ink2)}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tfoot td{font:22px var(--wood-type);color:var(--red);border-bottom:0}
 .err{padding:40px;text-align:center}
-@media(max-width:800px){.hero-in{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.row{grid-template-columns:repeat(2,minmax(0,1fr))}.price{font-size:18px}table{font-size:13px}}
-@media(prefers-reduced-motion:reduce){.card{transition:none}}
+.loading .row{min-height:280px}
+@media(max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr)}.chart{transform:none}}
+@media(max-width:600px){.pick input{width:58px}.pick{gap:8px}.row{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.w{font-size:22px}.price{font-size:19px}.rk{width:38px;height:38px;font-size:12px;top:38px}table{font-size:13px}.series a{min-width:0;flex:1}}
 </style>
 </head>
 <body>
-<header class="hero"><div class="hero-in">
-  <div>
-    <div class="topbar"><div class="tabs"><a class="on" href="./" aria-current="page">各彈排行</a><a href="cards.html">全卡價格</a><a href="account.html">我的收藏</a></div><div id="member"></div></div>
-    <h1>ONE PIECE 卡牌｜各彈 PSA10 前<span id="nT">三</span>貴</h1>
-    <div class="pick" role="group" aria-label="每彈顯示幾名"><span>每彈顯示前</span><span class="seg" id="seg"><button type="button" data-n="3">3</button><button type="button" data-n="5">5</button><button type="button" data-n="10">10</button><button type="button" data-n="20">20</button></span><input type="number" id="nIn" min="1" max="50" inputmode="numeric" aria-label="自訂名次"><span>名</span></div>
-    <div class="series" id="series"></div>
-    <div><span class="total" id="total">—</span><span class="delta" id="delta"></span></div>
-    <p class="meta" id="meta">載入中…</p>
-  </div>
-  <div class="chart"><h3 id="chartT">前 3 貴合計走勢（US$）</h3><div class="fig" id="fig"><svg id="svg" aria-label="每日總金額走勢"></svg></div></div>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./" aria-label="OPCG 卡價懸賞榜 首頁"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#e0ab3f" stroke-width="2.2" stroke-linecap="round" fill="none"><circle cx="16" cy="16" r="8.5"/><path d="M16 2v28M2 16h28M6.1 6.1l19.8 19.8M25.9 6.1L6.1 25.9"/></g><circle cx="16" cy="16" r="3" fill="#e0ab3f"/></svg><span>OPCG 卡價懸賞榜<small>BOUNTY BOARD</small></span></a>
+  <nav class="nav" aria-label="主要頁面">
+    <a href="./" data-p="index" class="on" aria-current="page">各彈懸賞榜</a>
+    <a href="cards.html" data-p="cards">全卡價格</a>
+    <a href="account.html" data-p="account">我的收藏</a>
+  </nav>
+  <div id="member"></div>
 </div></header>
-<nav><div class="scroll" id="nav"></div></nav>
-<main id="main"></main>
-<footer>
-  資料來源：<a href="https://snkrdunk.com/en/" rel="noopener">SNKRDUNK</a>（英文站），每天台灣時間清晨自動更新。價格為各卡目前 PSA 10 在架最低售價（US$，不含運費與手續費），不是成交價；當下沒有 PSA10 在架的卡不列入排名。
-  分兩類：OP 一般補充包（Booster Pack）與 EB 額外補充包（Extra Booster）；以 SNKRDUNK 標示的封入商品歸類，含封入該彈的 SP／週年紀念卡，不含 EN／CN 版與 Premium Booster。
-  <a href="privacy.html">隱私權政策</a>
-</footer>
+<section class="hero"><div class="wrap hero-grid">
+  <div>
+    <span class="eyebrow">WANTED · PSA 10</span>
+    <h1>各彈 PSA10 前<span id="nT">三</span>高懸賞</h1>
+    <div class="pick" role="group" aria-label="每彈顯示幾名"><span>每彈顯示前</span><span class="seg" id="seg"><button type="button" data-n="3">3</button><button type="button" data-n="5">5</button><button type="button" data-n="10">10</button><button type="button" data-n="20">20</button></span><input type="number" id="nIn" min="1" max="50" inputmode="numeric" aria-label="自訂名次"><span>名</span></div>
+    <div class="tl">總懸賞金額</div>
+    <div class="total-row"><span class="total" id="total">—</span><span class="delta" id="delta"></span></div>
+    <p class="meta" id="meta">載入中…</p>
+    <div class="series" id="series"></div>
+  </div>
+  <div class="chart"><h3 id="chartT">前 3 高懸賞合計走勢（US$）</h3><div class="fig" id="fig"><svg id="svg" aria-label="每日總金額走勢"></svg></div></div>
+</div></section>
+<div class="jump"><div class="wrap scroll" id="nav"></div></div>
+<main id="main" class="wrap"><div class="loading"><section><div class="skel" style="height:24px;width:40%"></div><div class="row"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></section><section><div class="skel" style="height:24px;width:40%"></div><div class="row"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></section></div></main>
+<footer class="foot"><div class="wrap">
+  <div>價格來源：<a href="https://snkrdunk.com/en/" rel="noopener">SNKRDUNK</a>（英文站），為當下在架最低售價（US$，不含運費與手續費），不是成交價；當下沒有在架的卡不列入。稀有卡每天台灣時間清晨更新，普通卡（C／UC／R）每週日更新。範圍為 OP 補充包與 EB 額外補充包的日版卡片，含封入該彈的 SP／週年紀念卡，不含 EN／CN 版與 Premium Booster。</div>
+  <nav aria-label="其他連結"><a href="privacy.html">隱私權政策</a><a href="https://github.com/RookieEnginee/opcg-psa10-tracker" rel="noopener">GitHub</a></nav>
+</div></footer>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script src="member.js"></script>
@@ -106,15 +144,15 @@ const histTotal=(h,codes)=>{if(!h)return null;let t=0;for(const c of codes){cons
 const draw=()=>{const s=$('svg'),W=s.clientWidth,H=s.clientHeight;if(!W||!H||!D)return;
   const codes=D.sets.map(x=>x.code);
   const pts=hist.slice(-90).map(h=>({date:h.date,total:histTotal(h,codes)})).filter(p=>p.total!=null);
-  if(pts.length<2){s.innerHTML=`<text x="${W/2}" y="${H/2}" fill="#fff" opacity=".75" text-anchor="middle" font-size="13">累積兩天以上資料後顯示走勢</text>`;return}
+  if(pts.length<2){s.innerHTML=`<text x="${W/2}" y="${H/2}" fill="#5b4630" text-anchor="middle" font-size="13">累積兩天以上資料後顯示走勢</text>`;return}
   const v=pts.map(p=>p.total),mn=Math.min(...v),mx=Math.max(...v),pad=24,r=mx-mn||1;
   const x=i=>pad+i*(W-pad*2)/(pts.length-1),y=t=>H-pad-(t-mn)*(H-pad*2)/r;
   const line=pts.map((p,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${y(p.total).toFixed(1)}`).join('');
   const sm=W<520;
-  s.innerHTML=`<path d="${line} L${x(pts.length-1)},${H-pad} L${x(0)},${H-pad}Z" fill="rgba(255,255,255,.12)"/><path d="${line}" fill="none" stroke="#fff" stroke-width="2.5"/>`+
-   `<circle cx="${x(pts.length-1)}" cy="${y(v[v.length-1])}" r="4" fill="#ffc94d"/>`+
-   `<text x="${pad}" y="14" fill="#fff" font-size="12" opacity=".8">${esc(usd(mx))}</text>`+
-   (sm?'':`<text x="${pad}" y="${H-6}" fill="#fff" font-size="12" opacity=".8">${esc(pts[0].date)}</text><text x="${W-pad}" y="${H-6}" fill="#fff" font-size="12" opacity=".8" text-anchor="end">${esc(pts[pts.length-1].date)}</text>`);
+  s.innerHTML=`<path d="${line} L${x(pts.length-1)},${H-pad} L${x(0)},${H-pad}Z" fill="rgba(91,70,48,.12)"/><path d="${line}" fill="none" stroke="#2b1d0f" stroke-width="2.2"/>`+
+   `<circle cx="${x(pts.length-1)}" cy="${y(v[v.length-1])}" r="4" fill="#b02a1c"/>`+
+   `<text x="${pad}" y="14" fill="#5b4630" font-size="12">${esc(usd(mx))}</text>`+
+   (sm?'':`<text x="${pad}" y="${H-6}" fill="#5b4630" font-size="12">${esc(pts[0].date)}</text><text x="${W-pad}" y="${H-6}" fill="#5b4630" font-size="12" text-anchor="end">${esc(pts[pts.length-1].date)}</text>`);
 };
 const ro=new ResizeObserver(draw);ro.observe($('fig'));
 
@@ -123,7 +161,7 @@ const render=()=>{
   for(const b of $('seg').querySelectorAll('button'))b.classList.toggle('on',+b.dataset.n===N);
   $('nIn').value=N;
   $('nT').textContent=N<=10?ZH[N]:N;
-  $('chartT').textContent=`前 ${N} 貴合計走勢（US$）`;
+  $('chartT').textContent=`前 ${N} 高懸賞合計走勢（US$）`;
   const series=d.series||[{code:'OP',name:'OP 補充包 Booster Pack'}];
   const ser=s=>s.series||'OP';
   const S=d.sets.map(s=>{const cards=(ranked[s.code]||[]).slice(0,n);return{...s,cards,subtotal:cards.reduce((a,c)=>a+c.price,0)}});
@@ -135,17 +173,17 @@ const render=()=>{
   $('delta').innerHTML=pAll!=null?chg(total,pAll)+' <span style="font-weight:400;font-size:14px">較前一天</span>':'';
   const t=new Date(d.updated);
   $('meta').textContent=`共 ${count} 張卡合計・最後更新 ${t.toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false})}（台灣時間）`+(N>maxN?`・全卡資料尚未建立，目前最多只能顯示前 ${maxN} 名`:'');
-  $('series').innerHTML=G.map(g=>`<a href="#g-${esc(g.code)}">${esc(g.name)}<b>${esc(usd(g.total))} ${chg(g.total,pg(g))}</b></a>`).join('');
+  $('series').innerHTML=G.map(g=>`<a href="#g-${esc(g.code)}">${esc(g.name)}<b>${esc('$'+g.total.toLocaleString('en-US'))}${chg(g.total,pg(g))}</b></a>`).join('');
   $('nav').innerHTML=G.map(g=>`<span class="sep">${esc(g.code)}</span>`+g.sets.map(s=>`<a href="#${esc(s.code)}">${esc(label(s.code))}</a>`).join('')).join('')+'<a href="#summary">總表</a>';
   const sec=s=>{
-    const cards=s.cards.map((c,i)=>`<div class="card"><span class="rk">#${i+1}</span>${window.Member?Member.badges(c.id):''}<a href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener"><img src="${esc(safeUrl(c.img))}" alt="${esc(c.name)}" loading="lazy" referrerpolicy="no-referrer"><span class="price">${esc(usd(c.price))}</span><span class="nm">${esc(c.name)}</span></a>${window.Member?Member.buttons(c.id):''}</div>`).join('');
+    const cards=s.cards.map((c,i)=>`<div class="card${i<3?' r'+(i+1):''}" style="--t:${((+c.id||i)%7-3)*.45}deg"><span class="pin"></span><div class="lbl"><span class="w">WANTED</span></div><span class="rk">No.${i+1}</span>${window.Member?Member.badges(c.id):''}<a href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener" title="${esc(c.name)}"><img src="${esc(safeUrl(c.img))}" alt="${esc(c.name)}" loading="lazy" referrerpolicy="no-referrer"><span class="bounty"><small>PSA10</small><span class="price">${esc('$'+c.price.toLocaleString('en-US'))}</span></span><span class="nm">${esc(c.name)}</span></a>${window.Member?Member.buttons(c.id):''}</div>`).join('');
     const note=s.cards.length<n?`<p class="note">本彈目前只有 ${s.cards.length} 張卡有 PSA10 在架。</p>`:'';
-    return `<section id="${esc(s.code)}"><div class="sh"><h2>${esc(label(s.code))}<small>${esc(s.name)}</small></h2><span class="sub">小計 ${esc(usd(s.subtotal))} ${chg(s.subtotal,histSet(prev,s.code))}</span></div>${note}<div class="row">${cards}</div></section>`};
+    return `<section id="${esc(s.code)}"><div class="sh"><h2><span class="code">${esc(label(s.code))}</span>${esc(s.name)}</h2><span class="sub"><em>小計</em>${esc('$'+s.subtotal.toLocaleString('en-US'))}${chg(s.subtotal,histSet(prev,s.code))}</span></div>${note}<div class="row">${cards}</div></section>`};
   const secs=G.map(g=>`<div class="group" id="g-${esc(g.code)}"><h2>${esc(g.name)} <small>${esc(usd(g.total))}・${esc(g.count)} 張</small></h2>${g.sets.map(sec).join('')}</div>`).join('');
   const $p=v=>esc('$'+v.toLocaleString('en-US'));
   const brief=s=>!s.cards.length?'—':s.cards.length<=5?s.cards.map(c=>$p(c.price)).join(' / '):`最高 ${$p(s.cards[0].price)}・第 ${s.cards.length} 名 ${$p(s.cards[s.cards.length-1].price)}`;
-  const rows=G.map(g=>g.sets.map(s=>`<tr><td>${esc(label(s.code))}</td><td>${brief(s)}</td><td class="num">${esc(usd(s.subtotal))}</td><td class="num">${chg(s.subtotal,histSet(prev,s.code))}</td></tr>`).join('')+`<tr><td colspan="2"><b>${esc(g.name)} 小計</b></td><td class="num"><b>${esc(usd(g.total))}</b></td><td class="num">${chg(g.total,pg(g))}</td></tr>`).join('');
-  $('main').innerHTML=secs+`<section id="summary"><h2>總表</h2><div class="scroll" style="padding:0;display:block"><table><thead><tr><th>彈數</th><th>前 ${n} 名 PSA10</th><th class="num">小計</th><th class="num">較前一天</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>合計</td><td>${esc(count)} 張</td><td class="num">${esc(usd(total))}</td><td class="num">${chg(total,pAll)}</td></tr></tfoot></table></div></section>`;
+  const rows=G.map(g=>g.sets.map(s=>`<tr><td>${esc(label(s.code))}</td><td>${brief(s)}</td><td class="num">${esc(usd(s.subtotal))}</td><td class="num">${chg(s.subtotal,histSet(prev,s.code))}</td></tr>`).join('')+`<tr class="subtotal"><td colspan="2">${esc(g.name)} 小計</td><td class="num">${esc(usd(g.total))}</td><td class="num">${chg(g.total,pg(g))}</td></tr>`).join('');
+  $('main').innerHTML=secs+`<section id="summary"><h2>航海日誌・總表</h2><div><table><thead><tr><th>彈數</th><th>前 ${n} 名 PSA10</th><th class="num">小計</th><th class="num">較前一天</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>合計</td><td>${esc(count)} 張</td><td class="num">${esc(usd(total))}</td><td class="num">${chg(total,pAll)}</td></tr></tfoot></table></div></section>`;
   draw();
 };
 const setN=v=>{v=Math.round(+v);if(!(v>=1&&v<=50))return;N=v;try{localStorage.setItem('opcg-topn',N)}catch(e){}if(D)render()};

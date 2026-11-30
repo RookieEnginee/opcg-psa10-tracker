@@ -134,9 +134,9 @@ function renderBar() {
   const el = document.getElementById('member');
   if (!el) return;
   if (!enabled) { el.innerHTML = ''; return }
-  if (!user) { el.innerHTML = '<button type="button" class="m-login" id="m-login">Google 登入</button>'; return }
+  if (!user) { el.innerHTML = '<button type="button" class="m-login" id="m-login">登入</button>'; return }
   const name = profile?.display_name || user.email;
-  const av = profile?.avatar_url && /^https:\/\//.test(profile.avatar_url) ? `<img src="${esc(profile.avatar_url)}" alt="" referrerpolicy="no-referrer">` : '';
+  const av = profile?.avatar_url && /^https:\/\//.test(profile.avatar_url) ? `<img src="${esc(profile.avatar_url)}" alt="" referrerpolicy="no-referrer">` : `<i class="m-ini">${esc((name || '?').trim().charAt(0).toUpperCase())}</i>`;
   el.innerHTML = `<a class="m-me" href="account.html">${av}<span>${esc(name)}</span></a>`;
 }
 document.addEventListener('click', e => { if (e.target.closest('#m-login')) M.signIn() });
@@ -144,16 +144,24 @@ document.addEventListener('click', e => { if (e.target.closest('#m-login')) M.si
 const style = document.createElement('style');
 style.textContent = `
 #member{display:flex;align-items:center}
-.m-login,.m-me{font:700 14px "Noto Sans TC",system-ui,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:#fff;color:#c8102e;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
-.m-me img{width:26px;height:26px;border-radius:50%;object-fit:cover}
-.m-me span{max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m-login,.m-me{font:700 14px "Noto Serif TC",serif;letter-spacing:.06em;min-height:40px;padding:0 16px;border-radius:3px;border:2px solid #8c1d12;background:#b02a1c;color:#fff4e0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap;box-shadow:0 3px 0 #8c1d12}
+.m-login:hover{background:#c13322}
+.m-me{background:transparent;border-color:#8a6534;color:#eedfbd;box-shadow:none;padding:0 12px 0 4px}
+.m-me:hover{border-color:#e0ab3f}
+.m-me img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:1px solid #e0ab3f}
+.m-ini{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#e0ab3f;color:#2b1d0f;font-style:normal;font-weight:900}
+.m-me span{max-width:8em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .m-btns{display:flex;gap:6px;flex-wrap:wrap}
-.m-b{font:700 13px "Noto Sans TC",system-ui,sans-serif;min-height:36px;padding:0 10px;border-radius:8px;border:1px solid #3a5078;background:transparent;color:#c9d4e4;cursor:pointer;white-space:nowrap}
-.m-b:hover{border-color:#ffc94d}.m-b.on{background:#4cd4a0;border-color:#4cd4a0;color:#0e1828}.m-b.w.on{background:#ffc94d;border-color:#ffc94d}
+.m-b{font:700 13px "Noto Serif TC",serif;min-height:36px;padding:0 10px;border-radius:2px;border:1px solid #8a7354;background:transparent;color:#5b4630;cursor:pointer;white-space:nowrap}
+.m-b:hover{border-color:#2b1d0f;color:#2b1d0f}
+.m-b.on{background:#2f7d4f;border-color:#235e3b;color:#f3ead2}
+.m-b.w.on{background:#e0ab3f;border-color:#a77a22;color:#2b1d0f}
 .m-b:disabled{opacity:.6}
-.m-badge{display:inline-block;font:700 12px "Noto Sans TC",system-ui,sans-serif;padding:1px 7px;border-radius:999px;background:#4cd4a0;color:#0e1828;margin-left:4px;white-space:nowrap}.m-badge.w{background:#ffc94d}
-#m-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#fff;color:#0e1828;padding:10px 18px;border-radius:999px;font:700 14px "Noto Sans TC",system-ui,sans-serif;opacity:0;pointer-events:none;transition:.2s;z-index:50;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.m-badge{display:inline-block;font:700 12px "Noto Serif TC",serif;letter-spacing:.08em;padding:0 6px;border:2px solid #2f7d4f;color:#2f7d4f;background:rgba(238,223,189,.9);border-radius:2px;margin-left:6px;white-space:nowrap;transform:rotate(-3deg)}
+.m-badge.w{border-color:#b02a1c;color:#b02a1c}
+#m-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#eedfbd;color:#2b1d0f;border:2px solid #2b1d0f;padding:8px 18px;border-radius:3px;font:700 14px "Noto Serif TC",serif;opacity:0;pointer-events:none;transition:.2s;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 #m-toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:720px){.m-me span{display:none}.m-me{padding:0 4px}.m-login{padding:0 12px}}
 @media(prefers-reduced-motion:reduce){#m-toast{transition:none}}`;
 document.head.appendChild(style);
 
