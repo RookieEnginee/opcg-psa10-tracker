@@ -41,7 +41,7 @@ th.sorted.asc button::after{content:"↑"}
 tbody tr:hover{background:rgba(91,70,48,.08)}
 .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 td.pr span{font:18px var(--wood-type);color:var(--ink)}
-td img{width:46px;height:64px;object-fit:contain;border:1.5px solid var(--ink);background:#d9c697;display:block}
+td .ci{width:46px;border:1.5px solid var(--ink);background:#d9c697}
 .nm a{text-decoration:none;font:700 15px var(--serif)}.nm a:hover{color:var(--red);text-decoration:underline}
 .sub{color:var(--ink3);font-size:12px}
 .hl{color:var(--red)!important}
@@ -183,7 +183,7 @@ const render=()=>{
   const sum=withP.reduce((a,c)=>a+c[st.ptype],0);
   $('summary').innerHTML=`符合 <b>${r.length.toLocaleString()}</b> 張（共 ${cards.length.toLocaleString()} 張）・其中 ${name} 有在架 <b>${withP.length.toLocaleString()}</b> 張，合計 <b>${esc(usd(sum))}</b>`;
   const rows=r.slice(0,shown).map(c=>`<tr>
-    <td class="im"><img src="${esc(safeUrl(c.img))}" alt="" loading="lazy" referrerpolicy="no-referrer"></td>
+    <td class="im"><span class="ci"><img src="${esc(safeUrl(c.img))}" alt="" loading="lazy" referrerpolicy="no-referrer"></span></td>
     <td class="nm"><a href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener">${esc(c.name)}</a><div class="sub">${esc(label(c.set))}${c.no?'・'+esc(c.no):''}<span class="tag ${esc(c.rarity)}">${esc(c.rarity)}</span>${c.variant?'<span class="tag v">異圖</span>':''}${window.Member?Member.badges(c.id):''}</div></td>
     <td class="num pr">${cell(c,'psa10','PSA10')}</td>
     <td class="num pr">${cell(c,'psa9','PSA9')}</td>

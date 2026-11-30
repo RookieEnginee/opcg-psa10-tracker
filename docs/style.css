@@ -76,6 +76,10 @@ input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--red)
 .skel{background:rgba(238,223,189,.08);border:1px dashed rgba(238,223,189,.18);border-radius:4px}
 .stamp{display:inline-block;font:700 13px var(--serif);letter-spacing:.1em;color:var(--red);border:2px solid var(--red);border-radius:3px;padding:0 6px;transform:rotate(-4deg)}
 
+/* 卡圖：SNKRDUNK 圖是 1000×1000 正方形，卡片只佔中間約 57%×80%，放大 1.25 倍裁掉透明邊 */
+.ci{display:block;position:relative;overflow:hidden;aspect-ratio:5/7}
+.ci img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.25);border:0!important;background:none!important}
+
 /* ---- 頁尾 ---- */
 .foot{margin-top:50px;padding:28px 0 44px;color:var(--mist);font-size:13px;line-height:1.8;background:var(--deep);position:relative}
 .foot::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(115deg,var(--rope) 0 5px,var(--rope2) 5px 9px)}

@@ -67,7 +67,7 @@ section{padding:24px 0 8px;scroll-margin-top:calc(var(--head-h) + 70px)}
 .rk{position:absolute;top:44px;left:6px;z-index:1;font:700 13px var(--serif);color:var(--red);border:2px solid var(--red);border-radius:50%;width:44px;height:44px;display:grid;place-items:center;transform:rotate(-14deg);background:rgba(238,223,189,.85);letter-spacing:0}
 .r1 .rk,.r2 .rk,.r3 .rk{color:#fff4e0;background:var(--red);border-color:var(--red2)}
 .card>a{display:flex;flex-direction:column;gap:6px;text-decoration:none}
-.card img{width:100%;aspect-ratio:5/7;object-fit:contain;border:2px solid var(--ink);background:#d9c697;filter:sepia(.08)}
+.card .ci{border:2px solid var(--ink);background:#d9c697}.card .ci img{filter:sepia(.06)}
 .bounty{display:flex;align-items:baseline;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:2px}
 .bounty small{font:700 11px var(--serif);letter-spacing:.1em;color:var(--ink2)}
 .price{font:24px/1.1 var(--wood-type);color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -176,7 +176,7 @@ const render=()=>{
   $('series').innerHTML=G.map(g=>`<a href="#g-${esc(g.code)}">${esc(g.name)}<b>${esc('$'+g.total.toLocaleString('en-US'))}${chg(g.total,pg(g))}</b></a>`).join('');
   $('nav').innerHTML=G.map(g=>`<span class="sep">${esc(g.code)}</span>`+g.sets.map(s=>`<a href="#${esc(s.code)}">${esc(label(s.code))}</a>`).join('')).join('')+'<a href="#summary">總表</a>';
   const sec=s=>{
-    const cards=s.cards.map((c,i)=>`<div class="card${i<3?' r'+(i+1):''}" style="--t:${((+c.id||i)%7-3)*.45}deg"><span class="pin"></span><div class="lbl"><span class="w">WANTED</span></div><span class="rk">No.${i+1}</span>${window.Member?Member.badges(c.id):''}<a href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener" title="${esc(c.name)}"><img src="${esc(safeUrl(c.img))}" alt="${esc(c.name)}" loading="lazy" referrerpolicy="no-referrer"><span class="bounty"><small>PSA10</small><span class="price">${esc('$'+c.price.toLocaleString('en-US'))}</span></span><span class="nm">${esc(c.name)}</span></a>${window.Member?Member.buttons(c.id):''}</div>`).join('');
+    const cards=s.cards.map((c,i)=>`<div class="card${i<3?' r'+(i+1):''}" style="--t:${((+c.id||i)%7-3)*.45}deg"><span class="pin"></span><div class="lbl"><span class="w">WANTED</span></div><span class="rk">No.${i+1}</span>${window.Member?Member.badges(c.id):''}<a href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener" title="${esc(c.name)}"><span class="ci"><img src="${esc(safeUrl(c.img))}" alt="${esc(c.name)}" loading="lazy" referrerpolicy="no-referrer"></span><span class="bounty"><small>PSA10</small><span class="price">${esc('$'+c.price.toLocaleString('en-US'))}</span></span><span class="nm">${esc(c.name)}</span></a>${window.Member?Member.buttons(c.id):''}</div>`).join('');
     const note=s.cards.length<n?`<p class="note">本彈目前只有 ${s.cards.length} 張卡有 PSA10 在架。</p>`:'';
     return `<section id="${esc(s.code)}"><div class="sh"><h2><span class="code">${esc(label(s.code))}</span>${esc(s.name)}</h2><span class="sub"><em>小計</em>${esc('$'+s.subtotal.toLocaleString('en-US'))}${chg(s.subtotal,histSet(prev,s.code))}</span></div>${note}<div class="row">${cards}</div></section>`};
   const secs=G.map(g=>`<div class="group" id="g-${esc(g.code)}"><h2>${esc(g.name)} <small>${esc(usd(g.total))}・${esc(g.count)} 張</small></h2>${g.sets.map(sec).join('')}</div>`).join('');
