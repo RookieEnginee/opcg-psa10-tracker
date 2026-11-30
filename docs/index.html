@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@700;900&family=Rye&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202611301503">
+<link rel="stylesheet" href="style.css?v=202611301506">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%2306141e%27/%3E%3Cg stroke=%27%23e0ab3f%27 stroke-width=%272.4%27 stroke-linecap=%27round%27 fill=%27none%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%278%27/%3E%3Cpath d=%27M16 3v26M3 16h26M7 7l18 18M25 7L7 25%27/%3E%3C/g%3E%3C/svg%3E">
 <style>
 /* 各彈懸賞榜 */
@@ -122,8 +122,9 @@ tfoot td{font:22px var(--wood-type);color:var(--red);border-bottom:0}
 </div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="config.js?v=202611301503"></script>
-<script src="member.js?v=202611301503"></script>
+<script src="config.js?v=202611301506"></script>
+<script src="member.js?v=202611301506"></script>
+<script src="lightbox.js?v=202611301506"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -176,7 +177,7 @@ const render=()=>{
   $('series').innerHTML=G.map(g=>`<a href="#g-${esc(g.code)}">${esc(g.name)}<b>${esc('$'+g.total.toLocaleString('en-US'))}${chg(g.total,pg(g))}</b></a>`).join('');
   $('nav').innerHTML=G.map(g=>`<span class="sep">${esc(g.code)}</span>`+g.sets.map(s=>`<a href="#${esc(s.code)}">${esc(label(s.code))}</a>`).join('')).join('')+'<a href="#summary">總表</a>';
   const sec=s=>{
-    const cards=s.cards.map((c,i)=>`<div class="card${i<3?' r'+(i+1):''}" style="--t:${((+c.id||i)%7-3)*.45}deg"><span class="pin"></span><div class="lbl"><span class="w">WANTED</span></div><span class="rk">No.${i+1}</span>${window.Member?Member.badges(c.id):''}<a href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener" title="${esc(c.name)}"><span class="ci"><img src="${esc(safeUrl(c.img))}" alt="${esc(c.name)}" loading="lazy" referrerpolicy="no-referrer"></span><span class="bounty"><small>PSA10</small><span class="price">${esc('$'+c.price.toLocaleString('en-US'))}</span></span><span class="nm">${esc(c.name)}</span></a>${window.Member?Member.buttons(c.id):''}</div>`).join('');
+    const cards=s.cards.map((c,i)=>`<div class="card${i<3?' r'+(i+1):''}" style="--t:${((+c.id||i)%7-3)*.45}deg"><span class="pin"></span><div class="lbl"><span class="w">WANTED</span></div><span class="rk">No.${i+1}</span>${window.Member?Member.badges(c.id):''}<a href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener" title="${esc(c.name)}"><span class="ci" tabindex="0" role="button" aria-label="放大 ${esc(c.name)}" data-name="${esc(c.name)}" data-url="${esc(safeUrl(c.url))}" data-p10="${esc(c.price)}"${c.p9!==undefined?` data-p9="${esc(c.p9??'')}" data-raw="${esc(c.raw??'')}" data-rawg="${esc(c.rawGrade||'')}"`:''}><img src="${esc(safeUrl(c.img))}" alt="${esc(c.name)}" loading="lazy" referrerpolicy="no-referrer"></span><span class="bounty"><small>PSA10</small><span class="price">${esc('$'+c.price.toLocaleString('en-US'))}</span></span><span class="nm">${esc(c.name)}</span></a>${window.Member?Member.buttons(c.id):''}</div>`).join('');
     const note=s.cards.length<n?`<p class="note">本彈目前只有 ${s.cards.length} 張卡有 PSA10 在架。</p>`:'';
     return `<section id="${esc(s.code)}"><div class="sh"><h2><span class="code">${esc(label(s.code))}</span>${esc(s.name)}</h2><span class="sub"><em>小計</em>${esc('$'+s.subtotal.toLocaleString('en-US'))}${chg(s.subtotal,histSet(prev,s.code))}</span></div>${note}<div class="row">${cards}</div></section>`};
   const secs=G.map(g=>`<div class="group" id="g-${esc(g.code)}"><h2>${esc(g.name)} <small>${esc(usd(g.total))}・${esc(g.count)} 張</small></h2>${g.sets.map(sec).join('')}</div>`).join('');
@@ -195,7 +196,7 @@ Promise.all([j('data.json'),j('history.json').catch(()=>[]),j('cards.json').catc
   D=d;hist=h;
   if(cj&&cj.cards){
     maxN=50;
-    for(const c of cj.cards)if(c.psa10)(ranked[c.set]=ranked[c.set]||[]).push({id:c.id,name:c.name,img:c.img,url:c.url,price:c.psa10});
+    for(const c of cj.cards)if(c.psa10)(ranked[c.set]=ranked[c.set]||[]).push({id:c.id,name:c.name,img:c.img,url:c.url,price:c.psa10,p9:c.psa9,raw:c.raw,rawGrade:c.rawGrade});
     for(const k in ranked)ranked[k].sort((a,b)=>b.price-a.price);
     if(cj.updated)D={...d,updated:cj.updated};
   }else{

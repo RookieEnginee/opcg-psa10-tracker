@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@700;900&family=Rye&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202611301503">
+<link rel="stylesheet" href="style.css?v=202611301506">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%2306141e%27/%3E%3Cg stroke=%27%23e0ab3f%27 stroke-width=%272.4%27 stroke-linecap=%27round%27 fill=%27none%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%278%27/%3E%3Cpath d=%27M16 3v26M3 16h26M7 7l18 18M25 7L7 25%27/%3E%3C/g%3E%3C/svg%3E">
 <style>
 /* 我的收藏：寶藏帳本 */
@@ -98,8 +98,9 @@ textarea{min-height:84px;resize:vertical}
 
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="config.js?v=202611301503"></script>
-<script src="member.js?v=202611301503"></script>
+<script src="config.js?v=202611301506"></script>
+<script src="member.js?v=202611301506"></script>
+<script src="lightbox.js?v=202611301506"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -145,7 +146,7 @@ const itemHtml=(st,{id,r,c})=>{
   const move=st==='wishlist'?`<button type="button" class="rm" data-move="${esc(id)}">買到了 → 已擁有</button>`:'';
   return `<div class="item${sel.has(id)?' on':''}" data-id="${esc(id)}" data-st="${st}">
     <input type="checkbox" class="sel" data-sel="${esc(id)}" aria-label="選取 ${esc(name)}"${sel.has(id)?' checked':''}>
-    <span class="ci"><img src="${esc(safeUrl(c?.img||r.card_img))}" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+    <span class="ci" tabindex="0" role="button" aria-label="放大 ${esc(name)}" data-name="${esc(name)}" data-url="${esc(safeUrl(c?.url||'https://snkrdunk.com/en/trading-cards/'+id))}"${c?` data-p10="${esc(c.psa10??'')}"${'psa9' in c?` data-p9="${esc(c.psa9??'')}" data-raw="${esc(c.raw??'')}" data-rawg="${esc(c.rawGrade||'')}"`:''}`:''}><img src="${esc(safeUrl(c?.img||r.card_img))}" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
     <div class="nm"><a href="${esc(safeUrl(c?.url||'https://snkrdunk.com/en/trading-cards/'+id))}" target="_blank" rel="noopener">${esc(name)}</a>
       <div class="sub">${c?esc(label(c.set))+'・':''}${other}</div></div>
     <div class="val">${valTxt}</div>
