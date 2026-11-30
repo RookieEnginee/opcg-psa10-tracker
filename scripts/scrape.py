@@ -186,7 +186,7 @@ def main():
     result, fetched = [], 0
     for s in cfg:
         prods = products_of(s)
-        cands = [p for p in prods if CANDIDATE_RE.search(p["name"])]
+        cands = [p for p in prods if CANDIDATE_RE.search(re.sub(r"\([^()]*\)\s*$", "", p["name"]))]  # 只看卡名，避免 Conspiracy／Speed 誤中 SP
         log(f"{s['code']}: {len(prods)} 張，查 {len(cands)} 張")
         priced = []
         for p in cands:
