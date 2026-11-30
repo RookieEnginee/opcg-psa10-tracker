@@ -292,7 +292,10 @@ def main():
     hist = [h for h in hist if h["date"] != today]
     hist.append({"date": today, "total": total,
                  "bySeries": {x["code"]: x["total"] for x in series},
-                 "bySet": {s["code"]: s["subtotal"] for s in result}})
+                 "bySet": {s["code"]: s["subtotal"] for s in result},
+                 # 各彈 PSA10 前 50 名價格，網站改成「前 N 貴」時用來算較前一天漲跌
+                 "topPrices": {s["code"]: sorted((c["psa10"] for c in cards if c["set"] == s["code"] and c["psa10"]),
+                                                 reverse=True)[:50] for s in cfg}})
     HISTORY_FILE.write_text(json.dumps(hist, ensure_ascii=False, indent=1), encoding="utf-8")
     log(f"完成：查了 {fetched} 張，前三貴總金額 US ${total:,}，全卡 {len(cards)} 張")
 

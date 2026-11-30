@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>OPCG PSA10 前三貴</title>
+<title>OPCG PSA10 各彈排行</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
@@ -18,6 +18,12 @@ h1{margin:0 0 8px;font-size:clamp(26px,4vw,42px);line-height:1.1;font-weight:900
 .total{font-size:clamp(40px,7vw,72px);font-weight:900;line-height:1;white-space:nowrap}
 .delta{font-weight:700;margin-left:8px;font-size:18px;white-space:nowrap}
 .tabs{display:flex;gap:6px;margin-bottom:14px}.tabs a{padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.22);text-decoration:none;font-weight:700;font-size:14px}.tabs a.on{background:#fff;color:var(--red)}
+.pick{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 14px;font-size:14px}
+.pick .seg{display:flex;border-radius:10px;overflow:hidden;background:rgba(0,0,0,.25)}
+.pick button{font:700 15px "Noto Sans TC",system-ui,sans-serif;min-width:44px;min-height:40px;border:0;background:transparent;color:#fff;cursor:pointer}
+.pick button.on{background:#fff;color:var(--red)}
+.pick input{font:16px "Noto Sans TC",system-ui,sans-serif;width:64px;min-height:40px;border-radius:8px;border:0;padding:0 8px;background:rgba(0,0,0,.25);color:#fff}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .meta{opacity:.9;margin:10px 0 0;font-size:14px}
 .series{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.series a{background:rgba(0,0,0,.22);border-radius:10px;padding:6px 12px;text-decoration:none;font-size:14px}.series b{display:block;font-size:20px;white-space:nowrap}
 .group{margin-top:28px;padding:14px 0 0;border-top:3px solid var(--red);scroll-margin-top:60px}.group>h2{font-size:28px}.group>h2 small{color:var(--gold);font-weight:700}
@@ -34,7 +40,7 @@ section{padding:22px 0;border-bottom:1px solid var(--line);scroll-margin-top:60p
 .sh{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 16px}
 h2{margin:0;font-size:24px}h2 small{font-weight:400;color:var(--mute);font-size:15px;margin-left:6px}
 .sub{color:var(--gold);font-weight:700;white-space:nowrap}
-.row{display:grid;grid-template-columns:repeat(3,minmax(0,250px));gap:14px;margin-top:12px}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,210px));gap:14px;margin-top:12px}
 .card{position:relative;background:var(--card);border-radius:12px;padding:10px;text-decoration:none;display:flex;flex-direction:column;gap:6px;transition:transform .15s}
 .card:hover,.card:focus-visible{transform:translateY(-3px);outline:2px solid var(--gold)}
 .card img{width:100%;aspect-ratio:5/7;object-fit:contain;background:#0a1220;border-radius:8px}
@@ -58,13 +64,14 @@ footer{color:var(--mute);font-size:13px;max-width:1240px;margin:auto;padding:0 m
 <body>
 <header class="hero"><div class="hero-in">
   <div>
-    <nav class="tabs"><a class="on" href="./" aria-current="page">各彈前三貴</a><a href="cards.html">全卡價格</a></nav>
-    <h1>ONE PIECE 卡牌｜各彈 PSA10 前三貴</h1>
+    <div class="tabs"><a class="on" href="./" aria-current="page">各彈排行</a><a href="cards.html">全卡價格</a></div>
+    <h1>ONE PIECE 卡牌｜各彈 PSA10 前<span id="nT">三</span>貴</h1>
+    <div class="pick" role="group" aria-label="每彈顯示幾名"><span>每彈顯示前</span><span class="seg" id="seg"><button type="button" data-n="3">3</button><button type="button" data-n="5">5</button><button type="button" data-n="10">10</button><button type="button" data-n="20">20</button></span><input type="number" id="nIn" min="1" max="50" inputmode="numeric" aria-label="自訂名次"><span>名</span></div>
     <div class="series" id="series"></div>
     <div><span class="total" id="total">—</span><span class="delta" id="delta"></span></div>
     <p class="meta" id="meta">載入中…</p>
   </div>
-  <div class="chart"><h3>前三貴合計走勢（US$）</h3><div class="fig" id="fig"><svg id="svg" aria-label="每日總金額走勢"></svg></div></div>
+  <div class="chart"><h3 id="chartT">前 3 貴合計走勢（US$）</h3><div class="fig" id="fig"><svg id="svg" aria-label="每日總金額走勢"></svg></div></div>
 </div></header>
 <nav><div class="scroll" id="nav"></div></nav>
 <main id="main"></main>
@@ -80,9 +87,19 @@ const usd=n=>'US $'+Number(n).toLocaleString('en-US');
 const safeUrl=u=>/^https:\/\/(cdn\.)?snkrdunk\.com\//.test(u)?u:'#';
 const label=c=>c.replace(/^(OP|EB)(\d+)$/,'$1-$2');
 const chg=(now,prev)=>{if(prev==null)return '';const d=now-prev;if(!d)return '<span>±0</span>';return `<span class="${d>0?'up':'down'}">${d>0?'▲':'▼'} ${Math.abs(d).toLocaleString('en-US')}</span>`};
-let hist=[];
-const draw=()=>{const s=$('svg'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
-  const pts=hist.slice(-90);if(pts.length<2){s.innerHTML=`<text x="${W/2}" y="${H/2}" fill="#fff" opacity=".75" text-anchor="middle" font-size="13">累積兩天以上資料後顯示走勢</text>`;return}
+const sumN=(a,n)=>a.slice(0,n).reduce((x,y)=>x+y,0);
+const ZH=['','一','二','三','四','五','六','七','八','九','十'];
+let N=3;try{N=Math.min(50,Math.max(1,+localStorage.getItem('opcg-topn')||3))}catch(e){}
+let D=null,hist=[],ranked={},maxN=3;
+
+// 某一天、某彈的前 N 名合計；那天沒有前 N 名的資料就回傳 null
+const histSet=(h,code)=>{if(!h)return null;if(h.topPrices)return h.topPrices[code]?sumN(h.topPrices[code],N):0;return N===3&&h.bySet?h.bySet[code]??null:null};
+const histTotal=(h,codes)=>{if(!h)return null;let t=0;for(const c of codes){const v=histSet(h,c);if(v==null)return null;t+=v}return t};
+
+const draw=()=>{const s=$('svg'),W=s.clientWidth,H=s.clientHeight;if(!W||!H||!D)return;
+  const codes=D.sets.map(x=>x.code);
+  const pts=hist.slice(-90).map(h=>({date:h.date,total:histTotal(h,codes)})).filter(p=>p.total!=null);
+  if(pts.length<2){s.innerHTML=`<text x="${W/2}" y="${H/2}" fill="#fff" opacity=".75" text-anchor="middle" font-size="13">累積兩天以上資料後顯示走勢</text>`;return}
   const v=pts.map(p=>p.total),mn=Math.min(...v),mx=Math.max(...v),pad=24,r=mx-mn||1;
   const x=i=>pad+i*(W-pad*2)/(pts.length-1),y=t=>H-pad-(t-mn)*(H-pad*2)/r;
   const line=pts.map((p,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${y(p.total).toFixed(1)}`).join('');
@@ -93,24 +110,53 @@ const draw=()=>{const s=$('svg'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)retu
    (sm?'':`<text x="${pad}" y="${H-6}" fill="#fff" font-size="12" opacity=".8">${esc(pts[0].date)}</text><text x="${W-pad}" y="${H-6}" fill="#fff" font-size="12" opacity=".8" text-anchor="end">${esc(pts[pts.length-1].date)}</text>`);
 };
 const ro=new ResizeObserver(draw);ro.observe($('fig'));
-Promise.all([fetch('data.json',{cache:'no-store'}).then(r=>r.json()),fetch('history.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>[])]).then(([d,h])=>{
-  hist=h;const prev=h.length>1?h[h.length-2]:null;
-  $('total').textContent=usd(d.total);
-  $('delta').innerHTML=prev?chg(d.total,prev.total)+' <span style="font-weight:400;font-size:14px">較前一天</span>':'';
-  const t=new Date(d.updated);
-  $('meta').textContent=`共 ${d.count} 張卡合計・最後更新 ${t.toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false})}（台灣時間）`;
-  const series=d.series||[{code:'OP',name:'OP 補充包 Booster Pack',total:d.total,count:d.count}];
+
+const render=()=>{
+  const d=D,n=Math.min(N,maxN),prev=hist.length>1?hist[hist.length-2]:null;
+  for(const b of $('seg').querySelectorAll('button'))b.classList.toggle('on',+b.dataset.n===N);
+  $('nIn').value=N;
+  $('nT').textContent=N<=10?ZH[N]:N;
+  $('chartT').textContent=`前 ${N} 貴合計走勢（US$）`;
+  const series=d.series||[{code:'OP',name:'OP 補充包 Booster Pack'}];
   const ser=s=>s.series||'OP';
-  $('series').innerHTML=series.map(g=>`<a href="#g-${esc(g.code)}">${esc(g.name)}<b>${esc(usd(g.total))} ${chg(g.total,prev?.bySeries?.[g.code])}</b></a>`).join('');
-  $('nav').innerHTML=series.map(g=>`<span class="sep">${esc(g.code)}</span>`+d.sets.filter(s=>ser(s)===g.code).map(s=>`<a href="#${esc(s.code)}">${esc(label(s.code))}</a>`).join('')).join('')+'<a href="#summary">總表</a>';
-  const sec=s=>{const p=prev?.bySet?.[s.code];
+  const S=d.sets.map(s=>{const cards=(ranked[s.code]||[]).slice(0,n);return{...s,cards,subtotal:cards.reduce((a,c)=>a+c.price,0)}});
+  const G=series.map(g=>{const ss=S.filter(s=>ser(s)===g.code);return{...g,sets:ss,total:ss.reduce((a,s)=>a+s.subtotal,0),count:ss.reduce((a,s)=>a+s.cards.length,0)}});
+  const total=G.reduce((a,g)=>a+g.total,0),count=G.reduce((a,g)=>a+g.count,0);
+  const pg=g=>histTotal(prev,g.sets.map(s=>s.code));
+  const pAll=histTotal(prev,S.map(s=>s.code));
+  $('total').textContent=usd(total);
+  $('delta').innerHTML=pAll!=null?chg(total,pAll)+' <span style="font-weight:400;font-size:14px">較前一天</span>':'';
+  const t=new Date(d.updated);
+  $('meta').textContent=`共 ${count} 張卡合計・最後更新 ${t.toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false})}（台灣時間）`+(N>maxN?`・全卡資料尚未建立，目前最多只能顯示前 ${maxN} 名`:'');
+  $('series').innerHTML=G.map(g=>`<a href="#g-${esc(g.code)}">${esc(g.name)}<b>${esc(usd(g.total))} ${chg(g.total,pg(g))}</b></a>`).join('');
+  $('nav').innerHTML=G.map(g=>`<span class="sep">${esc(g.code)}</span>`+g.sets.map(s=>`<a href="#${esc(s.code)}">${esc(label(s.code))}</a>`).join('')).join('')+'<a href="#summary">總表</a>';
+  const sec=s=>{
     const cards=s.cards.map((c,i)=>`<a class="card" href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener"><span class="rk">#${i+1}</span><img src="${esc(safeUrl(c.img))}" alt="${esc(c.name)}" loading="lazy" referrerpolicy="no-referrer"><span class="price">${esc(usd(c.price))}</span><span class="nm">${esc(c.name)}</span></a>`).join('');
-    const note=s.cards.length<3?`<p class="note">本彈目前只有 ${s.cards.length} 張卡有 PSA10 在架。</p>`:'';
-    return `<section id="${esc(s.code)}"><div class="sh"><h2>${esc(label(s.code))}<small>${esc(s.name)}</small></h2><span class="sub">小計 ${esc(usd(s.subtotal))} ${chg(s.subtotal,p)}</span></div>${note}<div class="row">${cards}</div></section>`};
-  const secs=series.map(g=>`<div class="group" id="g-${esc(g.code)}"><h2>${esc(g.name)} <small>${esc(usd(g.total))}・${esc(g.count)} 張</small></h2>${d.sets.filter(s=>ser(s)===g.code).map(sec).join('')}</div>`).join('');
-  const rows=series.map(g=>d.sets.filter(s=>ser(s)===g.code).map(s=>`<tr><td>${esc(label(s.code))}</td><td>${s.cards.map(c=>esc('$'+c.price.toLocaleString('en-US'))).join(' / ')||'—'}</td><td class="num">${esc(usd(s.subtotal))}</td><td class="num">${chg(s.subtotal,prev?.bySet?.[s.code])}</td></tr>`).join('')+`<tr><td colspan="2"><b>${esc(g.name)} 小計</b></td><td class="num"><b>${esc(usd(g.total))}</b></td><td class="num">${chg(g.total,prev?.bySeries?.[g.code])}</td></tr>`).join('');
-  $('main').innerHTML=secs+`<section id="summary"><h2>總表</h2><div class="scroll" style="padding:0;display:block"><table><thead><tr><th>彈數</th><th>前三名 PSA10</th><th class="num">小計</th><th class="num">較前一天</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>合計</td><td>${esc(d.count)} 張</td><td class="num">${esc(usd(d.total))}</td><td class="num">${chg(d.total,prev?.total)}</td></tr></tfoot></table></div></section>`;
+    const note=s.cards.length<n?`<p class="note">本彈目前只有 ${s.cards.length} 張卡有 PSA10 在架。</p>`:'';
+    return `<section id="${esc(s.code)}"><div class="sh"><h2>${esc(label(s.code))}<small>${esc(s.name)}</small></h2><span class="sub">小計 ${esc(usd(s.subtotal))} ${chg(s.subtotal,histSet(prev,s.code))}</span></div>${note}<div class="row">${cards}</div></section>`};
+  const secs=G.map(g=>`<div class="group" id="g-${esc(g.code)}"><h2>${esc(g.name)} <small>${esc(usd(g.total))}・${esc(g.count)} 張</small></h2>${g.sets.map(sec).join('')}</div>`).join('');
+  const $p=v=>esc('$'+v.toLocaleString('en-US'));
+  const brief=s=>!s.cards.length?'—':s.cards.length<=5?s.cards.map(c=>$p(c.price)).join(' / '):`最高 ${$p(s.cards[0].price)}・第 ${s.cards.length} 名 ${$p(s.cards[s.cards.length-1].price)}`;
+  const rows=G.map(g=>g.sets.map(s=>`<tr><td>${esc(label(s.code))}</td><td>${brief(s)}</td><td class="num">${esc(usd(s.subtotal))}</td><td class="num">${chg(s.subtotal,histSet(prev,s.code))}</td></tr>`).join('')+`<tr><td colspan="2"><b>${esc(g.name)} 小計</b></td><td class="num"><b>${esc(usd(g.total))}</b></td><td class="num">${chg(g.total,pg(g))}</td></tr>`).join('');
+  $('main').innerHTML=secs+`<section id="summary"><h2>總表</h2><div class="scroll" style="padding:0;display:block"><table><thead><tr><th>彈數</th><th>前 ${n} 名 PSA10</th><th class="num">小計</th><th class="num">較前一天</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>合計</td><td>${esc(count)} 張</td><td class="num">${esc(usd(total))}</td><td class="num">${chg(total,pAll)}</td></tr></tfoot></table></div></section>`;
   draw();
+};
+const setN=v=>{v=Math.round(+v);if(!(v>=1&&v<=50))return;N=v;try{localStorage.setItem('opcg-topn',N)}catch(e){}if(D)render()};
+$('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setN(b.dataset.n)});
+$('nIn').addEventListener('change',e=>setN(e.target.value));
+
+const j=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});
+Promise.all([j('data.json'),j('history.json').catch(()=>[]),j('cards.json').catch(()=>null)]).then(([d,h,cj])=>{
+  D=d;hist=h;
+  if(cj&&cj.cards){
+    maxN=50;
+    for(const c of cj.cards)if(c.psa10)(ranked[c.set]=ranked[c.set]||[]).push({id:c.id,name:c.name,img:c.img,url:c.url,price:c.psa10});
+    for(const k in ranked)ranked[k].sort((a,b)=>b.price-a.price);
+    if(cj.updated)D={...d,updated:cj.updated};
+  }else{
+    for(const s of d.sets)ranked[s.code]=s.cards;
+  }
+  render();
 }).catch(()=>{$('main').innerHTML='<p class="err">資料載入失敗，請稍後再試。</p>'});
 }
 </script>
