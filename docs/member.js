@@ -61,6 +61,7 @@ const M = window.Member = {
       toast(status === 'owned' ? '已加入「已擁有」' : '已加入待買清單');
     }
     items.set(id, e); emit();
+    if (window.gtag) gtag('event', e[status] ? 'collection_add' : 'collection_remove', { list: status });
   },
   // 批次操作（一次一個請求，最後只重畫一次）
   async removeMany(ids, status, quiet) {

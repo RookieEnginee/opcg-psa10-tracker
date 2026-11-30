@@ -312,10 +312,11 @@ ex.addEventListener('click', async e => {
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fname();
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
     msg.textContent = '已下載。';
+    if (window.gtag) gtag('event', 'export_image', { method: 'download', list: mode, cards: items.length });
   }
   if (e.target.id === 'exCp') {
     if (!blob) return msg.textContent = '圖片還在製作中，請稍候。';
-    try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]); msg.textContent = '已複製，可以直接貼到社團貼文。' }
+    try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]); msg.textContent = '已複製，可以直接貼到社團貼文。'; if (window.gtag) gtag('event', 'export_image', { method: 'copy', list: mode, cards: items.length }) }
     catch (err) { msg.textContent = '這個瀏覽器不支援複製圖片，請改用下載。' }
   }
   if (e.target.id === 'exSh') {
