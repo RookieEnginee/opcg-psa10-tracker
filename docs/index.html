@@ -18,6 +18,9 @@ h1{margin:0 0 8px;font-size:clamp(26px,4vw,42px);line-height:1.1;font-weight:900
 .total{font-size:clamp(40px,7vw,72px);font-weight:900;line-height:1;white-space:nowrap}
 .delta{font-weight:700;margin-left:8px;font-size:18px;white-space:nowrap}
 .meta{opacity:.9;margin:10px 0 0;font-size:14px}
+.series{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.series a{background:rgba(0,0,0,.22);border-radius:10px;padding:6px 12px;text-decoration:none;font-size:14px}.series b{display:block;font-size:20px;white-space:nowrap}
+.group{margin-top:28px;padding:14px 0 0;border-top:3px solid var(--red);scroll-margin-top:60px}.group>h2{font-size:28px}.group>h2 small{color:var(--gold);font-weight:700}
+.scroll .sep{flex:none;align-self:center;color:var(--mute);font-size:13px;padding:0 2px 0 8px}
 .chart{background:rgba(0,0,0,.18);border-radius:12px;padding:12px}
 .chart h3{margin:0 0 6px;font-size:14px;font-weight:700}
 .fig{position:relative;height:170px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
@@ -30,7 +33,7 @@ section{padding:22px 0;border-bottom:1px solid var(--line);scroll-margin-top:60p
 .sh{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 16px}
 h2{margin:0;font-size:24px}h2 small{font-weight:400;color:var(--mute);font-size:15px;margin-left:6px}
 .sub{color:var(--gold);font-weight:700;white-space:nowrap}
-.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:12px}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,250px));gap:14px;margin-top:12px}
 .card{position:relative;background:var(--card);border-radius:12px;padding:10px;text-decoration:none;display:flex;flex-direction:column;gap:6px;transition:transform .15s}
 .card:hover,.card:focus-visible{transform:translateY(-3px);outline:2px solid var(--gold)}
 .card img{width:100%;aspect-ratio:5/7;object-fit:contain;background:#0a1220;border-radius:8px}
@@ -55,6 +58,7 @@ footer{color:var(--mute);font-size:13px;max-width:1240px;margin:auto;padding:0 m
 <header class="hero"><div class="hero-in">
   <div>
     <h1>ONE PIECE 卡牌｜各彈 PSA10 前三貴</h1>
+    <div class="series" id="series"></div>
     <div><span class="total" id="total">—</span><span class="delta" id="delta"></span></div>
     <p class="meta" id="meta">載入中…</p>
   </div>
@@ -64,7 +68,7 @@ footer{color:var(--mute);font-size:13px;max-width:1240px;margin:auto;padding:0 m
 <main id="main"></main>
 <footer>
   資料來源：<a href="https://snkrdunk.com/en/" rel="noopener">SNKRDUNK</a>（英文站），每天台灣時間清晨自動更新。價格為各卡目前 PSA 10 在架最低售價（US$，不含運費與手續費），不是成交價；當下沒有 PSA10 在架的卡不列入排名。
-  範圍為各彈「補充包」日版卡片，含封入該彈的 SP／週年紀念卡；不含 EN／CN 版與 Premium／Extra Booster 再錄。
+  分兩類：OP 一般補充包（Booster Pack）與 EB 額外補充包（Extra Booster）；以 SNKRDUNK 標示的封入商品歸類，含封入該彈的 SP／週年紀念卡，不含 EN／CN 版與 Premium Booster。
 </footer>
 <script>
 {
@@ -72,7 +76,7 @@ const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const usd=n=>'US $'+Number(n).toLocaleString('en-US');
 const safeUrl=u=>/^https:\/\/(cdn\.)?snkrdunk\.com\//.test(u)?u:'#';
-const label=c=>c.replace(/^OP(\d+)$/,'OP-$1');
+const label=c=>c.replace(/^(OP|EB)(\d+)$/,'$1-$2');
 const chg=(now,prev)=>{if(prev==null)return '';const d=now-prev;if(!d)return '<span>±0</span>';return `<span class="${d>0?'up':'down'}">${d>0?'▲':'▼'} ${Math.abs(d).toLocaleString('en-US')}</span>`};
 let hist=[];
 const draw=()=>{const s=$('svg'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
@@ -93,12 +97,16 @@ Promise.all([fetch('data.json',{cache:'no-store'}).then(r=>r.json()),fetch('hist
   $('delta').innerHTML=prev?chg(d.total,prev.total)+' <span style="font-weight:400;font-size:14px">較前一天</span>':'';
   const t=new Date(d.updated);
   $('meta').textContent=`共 ${d.count} 張卡合計・最後更新 ${t.toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false})}（台灣時間）`;
-  $('nav').innerHTML=d.sets.map(s=>`<a href="#${esc(s.code)}">${esc(label(s.code))}</a>`).join('')+'<a href="#summary">總表</a>';
-  const secs=d.sets.map(s=>{const p=prev?.bySet?.[s.code];
+  const series=d.series||[{code:'OP',name:'OP 補充包 Booster Pack',total:d.total,count:d.count}];
+  const ser=s=>s.series||'OP';
+  $('series').innerHTML=series.map(g=>`<a href="#g-${esc(g.code)}">${esc(g.name)}<b>${esc(usd(g.total))} ${chg(g.total,prev?.bySeries?.[g.code])}</b></a>`).join('');
+  $('nav').innerHTML=series.map(g=>`<span class="sep">${esc(g.code)}</span>`+d.sets.filter(s=>ser(s)===g.code).map(s=>`<a href="#${esc(s.code)}">${esc(label(s.code))}</a>`).join('')).join('')+'<a href="#summary">總表</a>';
+  const sec=s=>{const p=prev?.bySet?.[s.code];
     const cards=s.cards.map((c,i)=>`<a class="card" href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener"><span class="rk">#${i+1}</span><img src="${esc(safeUrl(c.img))}" alt="${esc(c.name)}" loading="lazy" referrerpolicy="no-referrer"><span class="price">${esc(usd(c.price))}</span><span class="nm">${esc(c.name)}</span></a>`).join('');
     const note=s.cards.length<3?`<p class="note">本彈目前只有 ${s.cards.length} 張卡有 PSA10 在架。</p>`:'';
-    return `<section id="${esc(s.code)}"><div class="sh"><h2>${esc(label(s.code))}<small>${esc(s.name)}</small></h2><span class="sub">小計 ${esc(usd(s.subtotal))} ${chg(s.subtotal,p)}</span></div>${note}<div class="row">${cards}</div></section>`}).join('');
-  const rows=d.sets.map(s=>`<tr><td>${esc(label(s.code))}</td><td>${s.cards.map(c=>esc('$'+c.price.toLocaleString('en-US'))).join(' / ')||'—'}</td><td class="num">${esc(usd(s.subtotal))}</td><td class="num">${chg(s.subtotal,prev?.bySet?.[s.code])}</td></tr>`).join('');
+    return `<section id="${esc(s.code)}"><div class="sh"><h2>${esc(label(s.code))}<small>${esc(s.name)}</small></h2><span class="sub">小計 ${esc(usd(s.subtotal))} ${chg(s.subtotal,p)}</span></div>${note}<div class="row">${cards}</div></section>`};
+  const secs=series.map(g=>`<div class="group" id="g-${esc(g.code)}"><h2>${esc(g.name)} <small>${esc(usd(g.total))}・${esc(g.count)} 張</small></h2>${d.sets.filter(s=>ser(s)===g.code).map(sec).join('')}</div>`).join('');
+  const rows=series.map(g=>d.sets.filter(s=>ser(s)===g.code).map(s=>`<tr><td>${esc(label(s.code))}</td><td>${s.cards.map(c=>esc('$'+c.price.toLocaleString('en-US'))).join(' / ')||'—'}</td><td class="num">${esc(usd(s.subtotal))}</td><td class="num">${chg(s.subtotal,prev?.bySet?.[s.code])}</td></tr>`).join('')+`<tr><td colspan="2"><b>${esc(g.name)} 小計</b></td><td class="num"><b>${esc(usd(g.total))}</b></td><td class="num">${chg(g.total,prev?.bySeries?.[g.code])}</td></tr>`).join('');
   $('main').innerHTML=secs+`<section id="summary"><h2>總表</h2><div class="scroll" style="padding:0;display:block"><table><thead><tr><th>彈數</th><th>前三名 PSA10</th><th class="num">小計</th><th class="num">較前一天</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>合計</td><td>${esc(d.count)} 張</td><td class="num">${esc(usd(d.total))}</td><td class="num">${chg(d.total,prev?.total)}</td></tr></tfoot></table></div></section>`;
   draw();
 }).catch(()=>{$('main').innerHTML='<p class="err">資料載入失敗，請稍後再試。</p>'});

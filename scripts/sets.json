@@ -1,23 +1,275 @@
 {
-  "_comment": "每彈的補充包名稱。aliases = SNKRDUNK 商品名稱括號內可能出現的寫法（不分大小寫、比對時會去掉引號）；keywords = 用來搜尋的關鍵字。沒列在這裡的新彈（OP-19 以後）會自動偵測。",
-  "sets": [
-    {"code": "OP01", "name": "ROMANCE DAWN", "aliases": ["romance dawn"], "keywords": ["ROMANCE DAWN"]},
-    {"code": "OP02", "name": "頂上決戰 Paramount War", "aliases": ["final battle", "paramount war"], "keywords": ["Final Battle", "Paramount War"]},
-    {"code": "OP03", "name": "強大的敵人 Pillars of Strength", "aliases": ["formidable enemy", "pillars of strength"], "keywords": ["Formidable Enemy", "Pillars of Strength"]},
-    {"code": "OP04", "name": "謀略的王國 Kingdoms of Intrigue", "aliases": ["kingdom of conspiracy", "kingdoms of intrigue", "kingdom of intrigue"], "keywords": ["Kingdom Of Conspiracy", "Kingdoms of Intrigue"]},
-    {"code": "OP05", "name": "新時代的主角 Awakening of the New Era", "aliases": ["awakening of the new era"], "keywords": ["Awakening of the New Era"]},
-    {"code": "OP06", "name": "雙璧的霸者 Wings of the Captain", "aliases": ["wings of captain", "wings of the captain"], "keywords": ["Wings of Captain"]},
-    {"code": "OP07", "name": "500年後的未來 500 Years in the Future", "aliases": ["500 yeas in the future", "500 years in the future", "future after 500 years"], "keywords": ["500 Yeas in the Future", "Future After 500 years", "500 Years in the Future"]},
-    {"code": "OP08", "name": "兩位傳說 Two Legends", "aliases": ["two legends"], "keywords": ["Two Legends"]},
-    {"code": "OP09", "name": "新的皇帝 Emperors in the New World", "aliases": ["emperors in the new world"], "keywords": ["Emperors In The New World"]},
-    {"code": "OP10", "name": "王族的血統 Royal Blood", "aliases": ["royal blood"], "keywords": ["Royal Blood"]},
-    {"code": "OP11", "name": "神速之拳 A Fist of Divine Speed", "aliases": ["fist of divine speed"], "keywords": ["Fist of Divine Speed"]},
-    {"code": "OP12", "name": "師徒的羈絆 Legacy of the Master", "aliases": ["legacy of the master"], "keywords": ["LEGACY OF THE MASTER"]},
-    {"code": "OP13", "name": "被繼承的意志 Carrying On His Will", "aliases": ["carrying on his will"], "keywords": ["CARRYING ON HIS WILL"]},
-    {"code": "OP14", "name": "蒼海的七傑 The Azure Sea's Seven", "aliases": ["azure sea"], "keywords": ["AZURE SEA"]},
-    {"code": "OP15", "name": "Adventure on Kami's Island", "aliases": ["kami's island"], "keywords": ["KAMI Island"]},
-    {"code": "OP16", "name": "The Time of Battle", "aliases": ["time of battle"], "keywords": ["TIME OF BATTLE"]},
-    {"code": "OP17", "name": "The World's Strongest Warriors", "aliases": ["strongest warriors"], "keywords": ["STRONGEST WARRIORS"]},
-    {"code": "OP18", "name": "Dominance of God", "aliases": ["dominance of god"], "keywords": ["DOMINANCE OF GOD"]}
-  ]
+ "_comment": "每彈的補充包名稱。series=OP（一般補充包 Booster Pack）或 EB（額外補充包 Extra Booster）。aliases = SNKRDUNK 商品名稱最後括號內的寫法（不分大小寫、去掉引號後比對），exclude = 出現就排除的字；keywords = 搜尋關鍵字。沒列在這裡的新彈（OP-19、EB-06 以後）會自動偵測。",
+ "sets": [
+  {
+   "code": "OP01",
+   "name": "ROMANCE DAWN",
+   "aliases": [
+    "romance dawn"
+   ],
+   "keywords": [
+    "ROMANCE DAWN"
+   ],
+   "series": "OP"
+  },
+  {
+   "code": "OP02",
+   "name": "頂上決戰 Paramount War",
+   "aliases": [
+    "final battle",
+    "paramount war"
+   ],
+   "keywords": [
+    "Final Battle",
+    "Paramount War"
+   ],
+   "series": "OP"
+  },
+  {
+   "code": "OP03",
+   "name": "強大的敵人 Pillars of Strength",
+   "aliases": [
+    "formidable enemy",
+    "pillars of strength"
+   ],
+   "keywords": [
+    "Formidable Enemy",
+    "Pillars of Strength"
+   ],
+   "series": "OP"
+  },
+  {
+   "code": "OP04",
+   "name": "謀略的王國 Kingdoms of Intrigue",
+   "aliases": [
+    "kingdom of conspiracy",
+    "kingdoms of intrigue",
+    "kingdom of intrigue"
+   ],
+   "keywords": [
+    "Kingdom Of Conspiracy",
+    "Kingdoms of Intrigue"
+   ],
+   "series": "OP"
+  },
+  {
+   "code": "OP05",
+   "name": "新時代的主角 Awakening of the New Era",
+   "aliases": [
+    "awakening of the new era"
+   ],
+   "keywords": [
+    "Awakening of the New Era"
+   ],
+   "series": "OP"
+  },
+  {
+   "code": "OP06",
+   "name": "雙璧的霸者 Wings of the Captain",
+   "aliases": [
+    "wings of captain",
+    "wings of the captain"
+   ],
+   "keywords": [
+    "Wings of Captain"
+   ],
+   "series": "OP"
+  },
+  {
+   "code": "OP07",
+   "name": "500年後的未來 500 Years in the Future",
+   "aliases": [
+    "500 yeas in the future",
+    "500 years in the future",
+    "future after 500 years"
+   ],
+   "keywords": [
+    "500 Yeas in the Future",
+    "Future After 500 years",
+    "500 Years in the Future"
+   ],
+   "series": "OP"
+  },
+  {
+   "code": "OP08",
+   "name": "兩位傳說 Two Legends",
+   "aliases": [
+    "two legends"
+   ],
+   "keywords": [
+    "Two Legends"
+   ],
+   "series": "OP"
+  },
+  {
+   "code": "OP09",
+   "name": "新的皇帝 Emperors in the New World",
+   "aliases": [
+    "emperors in the new world"
+   ],
+   "keywords": [
+    "Emperors In The New World"
+   ],
+   "series": "OP"
+  },
+  {
+   "code": "OP10",
+   "name": "王族的血統 Royal Blood",
+   "aliases": [
+    "royal blood"
+   ],
+   "keywords": [
+    "Royal Blood"
+   ],
+   "series": "OP"
+  },
+  {
+   "code": "OP11",
+   "name": "神速之拳 A Fist of Divine Speed",
+   "aliases": [
+    "fist of divine speed"
+   ],
+   "keywords": [
+    "Fist of Divine Speed"
+   ],
+   "series": "OP"
+  },
+  {
+   "code": "OP12",
+   "name": "師徒的羈絆 Legacy of the Master",
+   "aliases": [
+    "legacy of the master"
+   ],
+   "keywords": [
+    "LEGACY OF THE MASTER"
+   ],
+   "series": "OP"
+  },
+  {
+   "code": "OP13",
+   "name": "被繼承的意志 Carrying On His Will",
+   "aliases": [
+    "carrying on his will"
+   ],
+   "keywords": [
+    "CARRYING ON HIS WILL"
+   ],
+   "series": "OP"
+  },
+  {
+   "code": "OP14",
+   "name": "蒼海的七傑 The Azure Sea's Seven",
+   "aliases": [
+    "azure sea"
+   ],
+   "keywords": [
+    "AZURE SEA"
+   ],
+   "series": "OP"
+  },
+  {
+   "code": "OP15",
+   "name": "Adventure on Kami's Island",
+   "aliases": [
+    "kami's island"
+   ],
+   "keywords": [
+    "KAMI Island"
+   ],
+   "series": "OP"
+  },
+  {
+   "code": "OP16",
+   "name": "The Time of Battle",
+   "aliases": [
+    "time of battle"
+   ],
+   "keywords": [
+    "TIME OF BATTLE"
+   ],
+   "series": "OP"
+  },
+  {
+   "code": "OP17",
+   "name": "The World's Strongest Warriors",
+   "aliases": [
+    "strongest warriors"
+   ],
+   "keywords": [
+    "STRONGEST WARRIORS"
+   ],
+   "series": "OP"
+  },
+  {
+   "code": "OP18",
+   "name": "Dominance of God",
+   "aliases": [
+    "dominance of god"
+   ],
+   "keywords": [
+    "DOMINANCE OF GOD"
+   ],
+   "series": "OP"
+  },
+  {
+   "code": "EB01",
+   "series": "EB",
+   "name": "Memorial Collection",
+   "aliases": [
+    "memorial collection"
+   ],
+   "keywords": [
+    "Memorial Collection"
+   ]
+  },
+  {
+   "code": "EB02",
+   "series": "EB",
+   "name": "Anime 25th Collection",
+   "aliases": [
+    "anime 25th collection"
+   ],
+   "keywords": [
+    "Anime 25th Collection"
+   ]
+  },
+  {
+   "code": "EB03",
+   "series": "EB",
+   "name": "ONE PIECE Heroines Edition",
+   "aliases": [
+    "heroines edition"
+   ],
+   "exclude": [
+    "vol.2",
+    "vol 2"
+   ],
+   "keywords": [
+    "Heroines edition"
+   ]
+  },
+  {
+   "code": "EB04",
+   "series": "EB",
+   "name": "EGGHEAD CRISIS",
+   "aliases": [
+    "egghead crisis"
+   ],
+   "keywords": [
+    "EGGHEAD CRISIS"
+   ]
+  },
+  {
+   "code": "EB05",
+   "series": "EB",
+   "name": "Heroines Edition Vol.2",
+   "aliases": [
+    "heroines edition vol.2",
+    "heroines edition vol 2"
+   ],
+   "keywords": [
+    "Heroines Edition Vol.2"
+   ]
+  }
+ ]
 }

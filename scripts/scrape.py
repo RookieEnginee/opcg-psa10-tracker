@@ -71,7 +71,10 @@ def source_of(name):
     return m.group(1) if m else norm(name)
 
 
-def is_booster(src):
+def pack_ok(src, series):
+    """OP = 一般補充包（Booster Pack）；EB = 額外補充包（Extra Booster）。"""
+    if series == "EB":
+        return "extra booster" in src
     return "booster pack" in src and "premium booster" not in src and "extra booster" not in src
 
 
@@ -93,28 +96,36 @@ def search(keyword):
     return out
 
 
-def discover_new_sets(known):
-    """偵測 sets.json 之後的新彈（例如 OP-19）。"""
-    nums = [int(s["code"][2:]) for s in known]
+def discover_new_sets(known, series):
+    """偵測 sets.json 之後的新彈（例如 OP-19、EB-06）。"""
+    nums = [int(s["code"][2:]) for s in known if s["series"] == series]
     found = []
     n = max(nums) + 1
     while True:
-        code = f"OP{n:02d}"
-        counts = {}
+        code = f"{series}{n:02d}"
+        counts, sample = {}, {}
         for p in search(code)[:300]:
             if f"{code}-" not in p["name"] or FOREIGN_RE.search(p["name"]):
                 continue
             src = source_of(p["name"])
-            if is_booster(src):
+            if pack_ok(src, series):
                 counts[src] = counts.get(src, 0) + 1
+                sample[src] = p["productCode"]
+        # 只留 ONE PIECE 的（EB 編號也會撞到鋼彈等其他卡牌）
+        for src in sorted(counts, key=lambda k: -counts[k]):
+            info = get(f"{BASE}/en/v2/products/{sample[src]}", as_json=True) or {}
+            if any(b.get("id") == "onepiece" for b in info.get("brands", [])):
+                break
+            counts.pop(src)
         if not counts:
             break
         src, c = max(counts.items(), key=lambda kv: kv[1])
         if c < 10:
             break
-        alias = src.replace("booster pack", "").strip()
+        alias = re.sub(r"^(extra booster pack|extra booster|booster pack)\s*", "", src).strip()
         log(f"偵測到新彈 {code}: {alias}（{c} 張）")
-        found.append({"code": code, "name": alias.title(), "aliases": [alias], "keywords": [alias]})
+        found.append({"code": code, "series": series, "name": alias.title(),
+                      "aliases": [alias], "keywords": [alias]})
         n += 1
     return found
 
@@ -125,9 +136,11 @@ def products_of(s):
         for p in search(kw):
             name = p["name"]
             src = source_of(name)
-            if not is_booster(src) or "[" not in name or FOREIGN_RE.search(name):
+            if not pack_ok(src, s["series"]) or "[" not in name or FOREIGN_RE.search(name):
                 continue
             if not any(a in src for a in s["aliases"]):
+                continue
+            if any(x in src for x in s.get("exclude", [])):
                 continue
             prods[p["productCode"]] = {
                 "id": p["productCode"].replace("SW---", ""),
@@ -157,9 +170,14 @@ def short_name(name):
     return re.sub(r"\s*\([^()]*Booster[^()]*\)\s*$", "", name).strip()
 
 
+SERIES_NAMES = {"OP": "OP 補充包 Booster Pack", "EB": "EB 額外補充包 Extra Booster"}
+
+
 def main():
     cfg = json.loads(SETS_FILE.read_text(encoding="utf-8"))["sets"]
-    cfg += discover_new_sets(cfg)
+    for series in ("OP", "EB"):
+        cfg += discover_new_sets(cfg, series)
+    cfg.sort(key=lambda s: (s["series"] != "OP", s["code"]))
 
     old = {}
     if DATA_FILE.exists():
@@ -185,7 +203,7 @@ def main():
             continue
         top = priced[:TOP_N]
         result.append({
-            "code": s["code"], "name": s["name"], "cards": top,
+            "code": s["code"], "series": s["series"], "name": s["name"], "cards": top,
             "subtotal": sum(c["price"] for c in top), "inStock": len(priced),
             "checked": len(cands),
         })
@@ -197,11 +215,16 @@ def main():
 
     now = dt.datetime.now(TZ)
     total = sum(s["subtotal"] for s in result)
+    series = [{"code": k, "name": v,
+               "total": sum(s["subtotal"] for s in result if s.get("series", "OP") == k),
+               "count": sum(len(s["cards"]) for s in result if s.get("series", "OP") == k)}
+              for k, v in SERIES_NAMES.items()]
     data = {
         "updated": now.isoformat(timespec="minutes"),
         "currency": "USD",
         "total": total,
         "count": sum(len(s["cards"]) for s in result),
+        "series": series,
         "sets": result,
     }
     DATA_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -209,7 +232,9 @@ def main():
     hist = json.loads(HISTORY_FILE.read_text(encoding="utf-8")) if HISTORY_FILE.exists() else []
     today = now.date().isoformat()
     hist = [h for h in hist if h["date"] != today]
-    hist.append({"date": today, "total": total, "bySet": {s["code"]: s["subtotal"] for s in result}})
+    hist.append({"date": today, "total": total,
+                 "bySeries": {x["code"]: x["total"] for x in series},
+                 "bySet": {s["code"]: s["subtotal"] for s in result}})
     HISTORY_FILE.write_text(json.dumps(hist, ensure_ascii=False, indent=1), encoding="utf-8")
     log(f"完成：總金額 US ${total:,}")
 
