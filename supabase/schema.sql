@@ -109,3 +109,6 @@ revoke all on public.value_history from anon, authenticated;
 grant select on public.value_history to authenticated;
 grant all on public.value_history to service_role;
 grant select on public.collection to service_role;
+
+-- 2026-11-30：想賣價／想收價（輸出圖片用）
+alter table public.collection add column if not exists ask_price numeric(12, 2) check (ask_price is null or ask_price >= 0);
