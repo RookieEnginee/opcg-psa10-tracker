@@ -163,6 +163,7 @@ Promise.all([j('data.json'),j('history.json').catch(()=>[]),j('cards.json').catc
   }else{
     for(const s of d.sets)ranked[s.code]=s.cards;
   }
+  for(const k in ranked)Member.register(ranked[k]);
   render();
   Member.on(render);Member.ready.then(render);
 }).catch(()=>{$('main').innerHTML='<p class="err">資料載入失敗，請稍後再試。</p>'});

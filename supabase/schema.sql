@@ -86,3 +86,7 @@ create trigger collection_touch before update on public.collection for each row 
 revoke all on public.profiles, public.collection from anon;
 grant select, insert, update on public.profiles to authenticated;
 grant select, insert, update, delete on public.collection to authenticated;
+
+-- 2026-11-30：加入時一併存卡名與圖片，卡片不在網站資料裡時仍能顯示
+alter table public.collection add column if not exists card_name text check (char_length(card_name) <= 200);
+alter table public.collection add column if not exists card_img  text check (char_length(card_img) <= 500 and card_img ~ '^https://cdn\.snkrdunk\.com/');

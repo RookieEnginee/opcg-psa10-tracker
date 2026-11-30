@@ -185,6 +185,7 @@ $('more').addEventListener('click',()=>{shown+=PAGE;render()});
 
 fetch('cards.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
   cards=d.cards||[];sets=d.sets||[];sync();render();
+  Member.register(cards);
   Member.ready.then(()=>{$('mineF').hidden=!Member.enabled;render()});
   Member.on(()=>{$('mineF').hidden=!Member.enabled;render()});
   const t=new Date(d.updated);

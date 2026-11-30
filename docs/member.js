@@ -4,6 +4,7 @@ const cfg = window.OPCG_SUPABASE || {};
 const enabled = !!(cfg.url && cfg.anonKey && window.supabase);
 const listeners = new Set();
 const items = new Map();          // card_id -> { owned: row|null, wishlist: row|null }
+const catalog = new Map();        // card_id -> { name, img }（各頁面登記，加入收藏時一併存進資料庫）
 let sb = null, user = null, profile = null;
 
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -35,6 +36,8 @@ const M = window.Member = {
   items,
   on(f) { listeners.add(f); return () => listeners.delete(f) },
   has(id, status) { return !!items.get(String(id))?.[status] },
+  register(list) { for (const c of list || []) if (c && c.id) catalog.set(String(c.id), { name: c.name, img: c.img }) },
+  catalog,
   async signIn() {
     if (!enabled) return toast('會員功能尚未設定完成');
     await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
@@ -50,7 +53,9 @@ const M = window.Member = {
       e[status] = null;
       toast(status === 'owned' ? '已從「已擁有」移除' : '已從待買清單移除');
     } else {
-      const { data, error } = await sb.from('collection').insert({ card_id: id, status }).select().single();
+      const meta = catalog.get(id) || {};
+      const img = /^https:\/\/cdn\.snkrdunk\.com\//.test(meta.img || '') ? meta.img.slice(0, 500) : null;
+      const { data, error } = await sb.from('collection').insert({ card_id: id, status, card_name: meta.name ? String(meta.name).slice(0, 200) : null, card_img: img }).select().single();
       if (error) return toast('操作失敗：' + error.message);
       e[status] = data;
       toast(status === 'owned' ? '已加入「已擁有」' : '已加入待買清單');

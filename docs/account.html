@@ -100,9 +100,9 @@ const stats=()=>{
 };
 
 const itemHtml=(st,{id,r,c})=>{
-  const name=c?c.name:`商品 ${id}`;
+  const name=c?.name||r.card_name||`商品 ${id}`;
   const p=priceOf(c,r.grade);
-  const other=c?['PSA10','PSA9','raw'].map(g=>`${GN[g]} ${usd(priceOf(c,g))}${g==='raw'&&c.rawGrade?`(${esc(c.rawGrade)})`:''}`).join('・'):'這張卡已不在網站資料裡';
+  const other=c?['PSA10','PSA9','raw'].filter(g=>g in c).map(g=>`${GN[g]} ${usd(priceOf(c,g))}${g==='raw'&&c.rawGrade?`(${esc(c.rawGrade)})`:''}`).join('・'):'目前沒有這張卡的價格資料';
   const valTxt=st==='owned'?`<b>${usd(p==null?null:p*r.qty)}</b><span class="sub">${GN[r.grade]} ${usd(p)} × ${r.qty}</span>`:`<b>${usd(p)}</b><span class="sub">${GN[r.grade]} 在架最低</span>`;
   const gsel=`<label>${st==='owned'?'等級':'想買的等級'}<select data-f="grade">${Object.keys(GN).map(g=>`<option value="${g}"${g===r.grade?' selected':''}>${GN[g]}</option>`).join('')}</select></label>`;
   const qty=`<label>數量<input class="n" type="number" min="1" max="999" inputmode="numeric" data-f="qty" value="${esc(r.qty)}"></label>`;
@@ -110,7 +110,7 @@ const itemHtml=(st,{id,r,c})=>{
   const note=`<label>備註<input class="t" type="text" maxlength="200" data-f="note" value="${esc(r.note||'')}" placeholder="選填"></label>`;
   const move=st==='wishlist'?`<button type="button" class="rm" data-move="${esc(id)}">買到了 → 已擁有</button>`:'';
   return `<div class="item" data-id="${esc(id)}" data-st="${st}">
-    <img src="${esc(safeUrl(c?.img))}" alt="" loading="lazy" referrerpolicy="no-referrer">
+    <img src="${esc(safeUrl(c?.img||r.card_img))}" alt="" loading="lazy" referrerpolicy="no-referrer">
     <div class="nm"><a href="${esc(safeUrl(c?.url||'https://snkrdunk.com/en/trading-cards/'+id))}" target="_blank" rel="noopener">${esc(name)}</a>
       <div class="sub">${c?esc(label(c.set))+'・':''}${other}</div></div>
     <div class="val">${valTxt}</div>
@@ -178,10 +178,19 @@ $('main').addEventListener('submit',e=>{
 });
 
 Member.on(render);
-fetch('cards.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{
-  if(d&&d.cards)for(const c of d.cards)cards.set(String(c.id),c);
+// 優先用全卡資料；還沒建立時退回各彈排行資料（只有 PSA10 價格）
+const getJ=u=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+Promise.all([getJ('cards.json'),getJ('data.json')]).then(([cj,dj])=>{
+  if(dj&&dj.sets)for(const s of dj.sets)for(const c of s.cards)cards.set(String(c.id),{id:String(c.id),set:s.code,name:c.name,img:c.img,url:c.url,psa10:c.price});
+  if(cj&&cj.cards)for(const c of cj.cards)cards.set(String(c.id),c);
+  Member.register([...cards.values()]);
   return Member.ready;
-}).then(render);
+}).then(()=>{
+  render();
+  // 舊資料補上卡名與圖片
+  for(const [id,e] of Member.items)for(const st of ['owned','wishlist']){const r=e[st],c=cards.get(id);
+    if(r&&c&&(!r.card_name||!r.card_img)&&/^https:\/\/cdn\.snkrdunk\.com\//.test(c.img||''))Member.update(id,st,{card_name:String(c.name).slice(0,200),card_img:c.img});}
+});
 }
 </script>
 </body>
