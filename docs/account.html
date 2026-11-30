@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@700;900&family=Rye&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202611301606">
+<link rel="stylesheet" href="style.css?v=202611301611">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%2306141e%27/%3E%3Cg stroke=%27%23e0ab3f%27 stroke-width=%272.4%27 stroke-linecap=%27round%27 fill=%27none%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%278%27/%3E%3Cpath d=%27M16 3v26M3 16h26M7 7l18 18M25 7L7 25%27/%3E%3C/g%3E%3C/svg%3E">
 <style>
 /* 我的收藏：寶藏帳本 */
@@ -100,10 +100,10 @@ textarea{min-height:84px;resize:vertical}
 
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="config.js?v=202611301606"></script>
-<script src="member.js?v=202611301606"></script>
-<script src="lightbox.js?v=202611301606"></script>
-<script src="export.js?v=202611301606"></script>
+<script src="config.js?v=202611301611"></script>
+<script src="member.js?v=202611301611"></script>
+<script src="lightbox.js?v=202611301611"></script>
+<script src="export.js?v=202611301611"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -216,7 +216,7 @@ $('main').addEventListener('click',e=>{
   if(e.target.id==='exBtn'){
     if(!sel.size)return;
     const pick=shown.filter(id=>sel.has(id)).map(id=>{const r=Member.items.get(id)[tab],c=cards.get(id);
-      return {id,name:c?.name||r.card_name||id,no:c?.no||'',img:c?.img||r.card_img,grade:r.grade,qty:r.qty,ask:r.ask_price==null?null:+r.ask_price,ref:priceOf(c,r.grade),note:r.note||''}});
+      return {id,name:c?.name||r.card_name||id,no:c?.no||'',img:c?.img||r.card_img,grade:r.grade,qty:r.qty,ask:r.ask_price==null?null:+r.ask_price,ref:priceOf(c,r.grade),p10:c?.psa10??null,p9:c?.psa9??null,raw:c?.raw??null,note:r.note||''}});
     return Exporter.open(tab,pick)}
   if(e.target.id==='bulkMove'){const ids=[...sel];return busy(()=>Member.moveToOwned(ids))}
   if(e.target.id==='bulkRm'){const b=e.target;if(!b.classList.contains('armed')){b.classList.add('armed');b.textContent=`確定移除 ${sel.size} 張？`;setTimeout(()=>{if(b.isConnected){b.classList.remove('armed');b.textContent='移除所選'}},3000);return}
