@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@700;900&family=Rye&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202611301553">
+<link rel="stylesheet" href="style.css?v=202611301559">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%2306141e%27/%3E%3Cg stroke=%27%23e0ab3f%27 stroke-width=%272.4%27 stroke-linecap=%27round%27 fill=%27none%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%278%27/%3E%3Cpath d=%27M16 3v26M3 16h26M7 7l18 18M25 7L7 25%27/%3E%3C/g%3E%3C/svg%3E">
 <style>
 /* 我的收藏：寶藏帳本 */
@@ -32,8 +32,8 @@ textarea{min-height:84px;resize:vertical}
 .ltabs{display:flex;gap:0;margin-bottom:12px;flex-wrap:wrap;align-items:end;border-bottom:2px solid var(--ink)}
 .ltabs button{font:700 15px var(--serif);letter-spacing:.06em;min-height:44px;padding:0 18px;border:1.5px solid var(--ink3);border-bottom:0;border-radius:3px 3px 0 0;background:rgba(91,70,48,.08);color:var(--ink2);cursor:pointer;margin-right:4px}
 .ltabs button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.ltabs select{width:auto;margin:0 0 6px 8px;min-height:40px}
-.exbtn{margin:0 0 6px auto;font:700 14px var(--serif);letter-spacing:.04em;min-height:40px;padding:0 16px;border-radius:3px;border:2px solid var(--red2);background:var(--red);color:#fff4e0;cursor:pointer;box-shadow:0 2px 0 var(--red2)}
+.ltabs select{width:auto;margin:0 0 6px auto;min-height:40px}
+.exbtn{margin:0;font:700 14px var(--serif);letter-spacing:.04em;min-height:40px;padding:0 16px;border-radius:3px;border:2px solid var(--red2);background:var(--red);color:#fff4e0;cursor:pointer;box-shadow:0 2px 0 var(--red2)}
 .exbtn:hover{background:#c13322}.exbtn:disabled{opacity:.4;cursor:default}
 .bulk{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;margin-bottom:6px;border-radius:2px;background:var(--paper2);border:1.5px solid var(--ink3);position:sticky;top:calc(var(--head-h) + 12px);z-index:3;box-shadow:0 4px 10px rgba(0,0,0,.15)}
 .bulk .chk{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font:700 14px var(--serif)}.bulk .chk input{width:22px;height:22px}
@@ -76,7 +76,7 @@ textarea{min-height:84px;resize:vertical}
 .tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--paper);border-radius:2px;padding:4px 8px;font:700 12px var(--serif);white-space:nowrap;transform:translateX(-50%)}
 .legend{display:inline-flex;align-items:center;gap:4px;margin-right:10px}.legend i{display:inline-block;width:14px;height:3px;background:var(--red)}.legend i.c{background:none;border-top:2px dashed var(--ink2)}
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.left{position:static}}
-@media(max-width:600px){.exbtn{margin-left:0}.item{grid-template-columns:24px 50px minmax(0,1fr);padding:12px 2px}.item .ci{width:50px}.val{grid-column:3;text-align:left}.edit{grid-column:1/4}.bulk .cnt{width:100%;order:-1}.edit input.t{width:100%}.ltabs select{margin:6px 0;width:100%}}
+@media(max-width:600px){.item{grid-template-columns:24px 50px minmax(0,1fr);padding:12px 2px}.item .ci{width:50px}.val{grid-column:3;text-align:left}.edit{grid-column:1/4}.bulk .cnt{width:100%;order:-1}.edit input.t{width:100%}.ltabs select{margin:6px 0;width:100%}}
 </style>
 </head>
 <body>
@@ -100,10 +100,10 @@ textarea{min-height:84px;resize:vertical}
 
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="config.js?v=202611301553"></script>
-<script src="member.js?v=202611301553"></script>
-<script src="lightbox.js?v=202611301553"></script>
-<script src="export.js?v=202611301553"></script>
+<script src="config.js?v=202611301559"></script>
+<script src="member.js?v=202611301559"></script>
+<script src="lightbox.js?v=202611301559"></script>
+<script src="export.js?v=202611301559"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -162,8 +162,9 @@ let sel=new Set(),lastIdx=-1,shown=[];
 const bulkHtml=rows=>{
   const n=sel.size,all=n>0&&n===rows.length,dis=n?'':' disabled';
   return `<div class="bulk"><label class="chk"><input type="checkbox" id="selAll"${all?' checked':''} data-ind="${n>0&&!all?1:''}">全選</label>
-    <span class="cnt">${n?`已選 <b>${n}</b> 張`:'勾選卡片可以一次處理'}</span>
+    <span class="cnt">${n?`已選 <b>${n}</b> 張`:'勾選卡片可以一次處理或輸出圖片'}</span>
     <select id="bulkGrade" aria-label="把所選的等級改為"${dis}><option value="">等級改為…</option>${Object.keys(GN).map(g=>`<option value="${g}">${GN[g]}</option>`).join('')}</select>
+    <button type="button" id="exBtn" class="exbtn"${dis}>輸出圖片</button>
     ${tab==='wishlist'?`<button type="button" id="bulkMove"${dis}>移到已擁有</button>`:''}
     <button type="button" class="danger" id="bulkRm"${dis}>移除所選</button></div>`;
 };
@@ -178,7 +179,6 @@ const listHtml=()=>{
   return `<div class="ltabs">
       <button type="button" data-tab="owned" class="${tab==='owned'?'on':''}">已擁有（${n1}）</button>
       <button type="button" data-tab="wishlist" class="${tab==='wishlist'?'on':''}">待買清單（${n2}）</button>
-      <button type="button" id="exBtn" class="exbtn"${rows.length?'':' disabled'}>輸出圖片${sel.size?`（${sel.size} 張）`:''}</button>
       <select id="sort" aria-label="排序"><option value="value"${sort==='value'?' selected':''}>依價值 高→低</option><option value="new"${sort==='new'?' selected':''}>依加入時間</option><option value="set"${sort==='set'?' selected':''}>依彈數／卡號</option></select>
     </div>`+(shown=rows.map(x=>x.id),'')+(rows.length?bulkHtml(rows)+rows.map(x=>itemHtml(tab,x)).join(''):`<p class="empty">${tab==='owned'?'還沒有已擁有的卡。':'待買清單是空的。'}到「<a href="cards.html">全卡價格</a>」或「<a href="./">各彈懸賞榜</a>」按卡片上的按鈕加入。</p>`);
 };
@@ -215,8 +215,9 @@ $('main').addEventListener('click',e=>{
     lastIdx=i;return render()}
   if(e.target.id==='selAll'){if(e.target.checked)shown.forEach(x=>sel.add(x));else sel.clear();return render()}
   if(e.target.id==='exBtn'){
-    const pick=shown.filter(id=>!sel.size||sel.has(id)).map(id=>{const r=Member.items.get(id)[tab],c=cards.get(id);
-      return {name:c?.name||r.card_name||id,no:c?.no||'',img:c?.img||r.card_img,grade:r.grade,qty:r.qty,ask:r.ask_price==null?null:+r.ask_price,ref:priceOf(c,r.grade)}});
+    if(!sel.size)return;
+    const pick=shown.filter(id=>sel.has(id)).map(id=>{const r=Member.items.get(id)[tab],c=cards.get(id);
+      return {name:c?.name||r.card_name||id,no:c?.no||'',img:c?.img||r.card_img,grade:r.grade,qty:r.qty,ask:r.ask_price==null?null:+r.ask_price,ref:priceOf(c,r.grade),note:r.note||''}});
     return Exporter.open(tab,pick)}
   if(e.target.id==='bulkMove'){const ids=[...sel];return busy(()=>Member.moveToOwned(ids))}
   if(e.target.id==='bulkRm'){const b=e.target;if(!b.classList.contains('armed')){b.classList.add('armed');b.textContent=`確定移除 ${sel.size} 張？`;setTimeout(()=>{if(b.isConnected){b.classList.remove('armed');b.textContent='移除所選'}},3000);return}

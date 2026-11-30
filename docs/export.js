@@ -41,14 +41,14 @@ function form() {
   const title = mode === 'owned' ? opt.titleOwned : opt.titleWish;
   ex.innerHTML = `<div class="exb"><button type="button" class="x" aria-label="關閉">×</button>
   <div class="set">
-    <div><h2>輸出圖片</h2><div class="msg">${mode === 'owned' ? '已擁有' : '待買清單'}・${items.length} 張${items.length >= MAX ? `（最多 ${MAX} 張）` : ''}<br>價格請在清單每張卡的「${mode === 'owned' ? '想賣價' : '想收價'}」欄位填寫</div></div>
+    <div><h2>輸出圖片</h2><div class="msg">${mode === 'owned' ? '已擁有' : '待買清單'}・已選 ${items.length} 張${items.length >= MAX ? `（最多 ${MAX} 張）` : ''}<br>價格與備註請在清單每張卡的「${mode === 'owned' ? '想賣價' : '想收價'}」「備註」欄位填寫</div></div>
     <label>標題<input id="exTitle" maxlength="20" value="${esc(title)}"></label>
     <div class="row2">
       <label>幣別<select id="exCur">${['NT$', 'US$', '¥', 'HK$'].map(c => `<option${c === opt.cur ? ' selected' : ''}>${c}</option>`).join('')}</select></label>
       <label>每列張數<select id="exCols">${[3, 4, 5].map(n => `<option${n === +opt.cols ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
     </div>
     <label>名稱／聯絡方式<input id="exWho" maxlength="40" value="${esc(opt.who)}" placeholder="例如 Jerry・私訊詢問"></label>
-    <label>附註<textarea id="exNote" maxlength="200" placeholder="例如 新竹面交、可議價、運費另計">${esc(opt.note)}</textarea></label>
+    <label>整體附註<textarea id="exNote" maxlength="200" placeholder="例如 新竹面交、可議價、運費另計">${esc(opt.note)}</textarea></label>
     <label class="ck"><input type="checkbox" id="exRef"${opt.ref ? ' checked' : ''}>附上 SNKRDUNK 目前在架價參考</label>
     <div class="acts">
       <button type="button" class="btn" id="exDl">下載圖片</button>
@@ -109,14 +109,17 @@ async function draw() {
   const W = 1080, pad = 56, gap = 22, cols = +opt.cols;
   const cw = (W - pad * 2 - gap * (cols - 1)) / cols, ih = cw * 1.4;
   const title = (mode === 'owned' ? opt.titleOwned : opt.titleWish) || (mode === 'owned' ? '出售' : '徵收');
-  const allText = title + opt.who + opt.note + items.map(i => i.name + i.no).join('') + '未鑑定私訊市價張參考共' + opt.cur;
+  const allText = title + opt.who + opt.note + items.map(i => i.name + i.no + (i.note || '')).join('') + '未鑑定私訊市價張參考共' + opt.cur;
   await fontsReady(allText);
   const imgs = await Promise.all(items.map(i => loadImg(i.img)));
 
   const meas = document.createElement('canvas').getContext('2d');
   meas.font = '700 19px "Noto Serif TC",serif';
   const nameLines = items.map(i => wrap(meas, i.name, cw - 4, 2));
-  const cellH = ih + 12 + 2 * 26 + 30 + 44 + (opt.ref ? 26 : 0);
+  meas.font = '400 16px "Noto Sans TC",sans-serif';
+  const cardNotes = items.map(i => i.note ? wrap(meas, i.note, cw - 4, 2) : []);
+  const noteRows = Math.max(0, ...cardNotes.map(n => n.length));   // 每列都留同樣高度，排版才整齊
+  const cellH = ih + 12 + 2 * 26 + 30 + 44 + (opt.ref ? 26 : 0) + (noteRows ? 8 + noteRows * 22 : 0);
   const rows = Math.ceil(items.length / cols);
   meas.font = '400 20px "Noto Sans TC",sans-serif';
   const noteLines = opt.note ? wrap(meas, opt.note, W - pad * 2, 4) : [];
@@ -165,6 +168,10 @@ async function draw() {
     if (opt.ref) {
       ty += 28; ctx.fillStyle = '#8a7354'; ctx.font = '400 15px "Noto Sans TC",sans-serif';
       ctx.fillText(it.ref != null ? `市價參考 ${GN[it.grade] || ''} US$${Number(it.ref).toLocaleString('en-US')}` : '市價參考：目前無在架', x, ty, cw);
+    }
+    if (cardNotes[k].length) {   // 每張卡的備註
+      ty += 8; ctx.fillStyle = '#2b1d0f'; ctx.font = '400 16px "Noto Sans TC",sans-serif';
+      cardNotes[k].forEach((l, i) => ctx.fillText(l, x, ty + 20 + i * 22));
     }
   });
 
