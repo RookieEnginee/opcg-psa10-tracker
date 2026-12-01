@@ -1,19 +1,19 @@
 {
- "updated": "2026-11-30T13:33+08:00",
+ "updated": "2026-12-01T17:03+08:00",
  "currency": "USD",
- "total": 125615,
+ "total": 122987,
  "count": 67,
  "series": [
   {
    "code": "OP",
    "name": "OP 補充包 Booster Pack",
-   "total": 107079,
+   "total": 104913,
    "count": 52
   },
   {
    "code": "EB",
    "name": "EB 額外補充包 Extra Booster",
-   "total": 18536,
+   "total": 18074,
    "count": 15
   }
  ],
@@ -35,17 +35,17 @@
      "name": "Monkey D Luffy L-P [OP01-003]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/5a5d2826-4a99-4a50-a443-19ad8289411d.webp",
      "url": "https://snkrdunk.com/en/trading-cards/93519",
-     "price": 383
+     "price": 376
     },
     {
      "id": "104428",
      "name": "Roronoa Zoro L-P [OP01-001]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/bbc22e76-0b6a-4c34-961d-cc3c572622fb.webp",
      "url": "https://snkrdunk.com/en/trading-cards/104428",
-     "price": 298
+     "price": 297
     }
    ],
-   "subtotal": 1808,
+   "subtotal": 1800,
    "inStock": 32,
    "checked": 154
   },
@@ -59,7 +59,7 @@
      "name": "Portgas.D.Ace SR-SP (Comic Parallel) [OP02-013]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/e5c295fa-2280-414b-a641-23a7683fd439.webp",
      "url": "https://snkrdunk.com/en/trading-cards/102434",
-     "price": 1129
+     "price": 1127
     },
     {
      "id": "102445",
@@ -73,10 +73,10 @@
      "name": "Kuzan SEC [OP02-121]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/e1d04071-df8d-4fae-9584-92ddb734c3c0.webp",
      "url": "https://snkrdunk.com/en/trading-cards/102425",
-     "price": 189
+     "price": 188
     }
    ],
-   "subtotal": 1563,
+   "subtotal": 1560,
    "inStock": 31,
    "checked": 154
   },
@@ -90,7 +90,7 @@
      "name": "Sogeking SEC-SP (Comic Parallel) [OP03-122]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/211843c8-b5d5-461b-a305-c5d38294f25b.webp",
      "url": "https://snkrdunk.com/en/trading-cards/112979",
-     "price": 768
+     "price": 695
     },
     {
      "id": "112968",
@@ -104,10 +104,10 @@
      "name": "Monkey.D.Luffy : Wanted SR-SPC [ST01-012]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/55e7dfed-be25-4aca-973f-2d078432f938.webp",
      "url": "https://snkrdunk.com/en/trading-cards/112982",
-     "price": 201
+     "price": 203
     }
    ],
-   "subtotal": 1189,
+   "subtotal": 1118,
    "inStock": 30,
    "checked": 154
   },
@@ -117,18 +117,18 @@
    "name": "謀略的王國 Kingdoms of Intrigue",
    "cards": [
     {
-     "id": "126134",
-     "name": "Sabo SR-SP (Comic Parallel) [OP04-083]",
-     "img": "https://cdn.snkrdunk.com/upload_bg_removed/84956567-b22a-46ea-ae7e-c31823907b06.webp",
-     "url": "https://snkrdunk.com/en/trading-cards/126134",
-     "price": 684
-    },
-    {
      "id": "126178",
      "name": "Boa Hancock SR-SPC [OP01-078]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/8b575c4f-2a26-45c3-a734-607bea6a92a9.webp",
      "url": "https://snkrdunk.com/en/trading-cards/126178",
      "price": 677
+    },
+    {
+     "id": "126134",
+     "name": "Sabo SR-SP (Comic Parallel) [OP04-083]",
+     "img": "https://cdn.snkrdunk.com/upload_bg_removed/84956567-b22a-46ea-ae7e-c31823907b06.webp",
+     "url": "https://snkrdunk.com/en/trading-cards/126134",
+     "price": 620
     },
     {
      "id": "126111",
@@ -138,7 +138,7 @@
      "price": 345
     }
    ],
-   "subtotal": 1706,
+   "subtotal": 1642,
    "inStock": 29,
    "checked": 149
   },
@@ -152,24 +152,24 @@
      "name": "Monkey.D.Luffy SEC-SP (Comic Parallel) [OP05-119]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/d2577097-08cc-4de9-8b21-06357f843ccc.webp",
      "url": "https://snkrdunk.com/en/trading-cards/135439",
-     "price": 5955
+     "price": 5947
     },
     {
      "id": "135441",
      "name": "Monkey D Luffy SR-P [ST01-012]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/8da420f8-3b06-41a4-98af-fa4fbba7dcbd.webp",
      "url": "https://snkrdunk.com/en/trading-cards/135441",
-     "price": 5923
+     "price": 5853
     },
     {
      "id": "135449",
      "name": "Trafalgar Law SR-SP (Comic Parallel) [OP05-069]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/36d23d1a-003e-4b64-8602-b956940b8eec.webp",
      "url": "https://snkrdunk.com/en/trading-cards/135449",
-     "price": 753
+     "price": 814
     }
    ],
-   "subtotal": 12631,
+   "subtotal": 12614,
    "inStock": 38,
    "checked": 154
   },
@@ -183,14 +183,14 @@
      "name": "Roronoa Zoro SEC-SP (Comic Parallel) [OP06-118]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/1cbd3fc2-80e5-49bd-9d2d-01d60b2bac31.webp",
      "url": "https://snkrdunk.com/en/trading-cards/159664",
-     "price": 2251
+     "price": 2304
     },
     {
      "id": "158312",
      "name": "Shanks SR-P [OP06-007]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/786a71a8-7420-4b5d-8352-5c8079ce67f6.webp",
      "url": "https://snkrdunk.com/en/trading-cards/158312",
-     "price": 283
+     "price": 282
     },
     {
      "id": "159665",
@@ -200,7 +200,7 @@
      "price": 126
     }
    ],
-   "subtotal": 2660,
+   "subtotal": 2712,
    "inStock": 31,
    "checked": 150
   },
@@ -214,14 +214,14 @@
      "name": "Boa Hancock SR-SP (Comic Parallel) [OP07-051]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/f4dfe34a-18d9-4cf9-9f2a-e10bd4c25d0d.webp",
      "url": "https://snkrdunk.com/en/trading-cards/198723",
-     "price": 1436
+     "price": 1478
     },
     {
      "id": "198742",
      "name": "Onami R-SPC [OP06-101]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/ef015ab3-ada7-45d6-afea-5cc39ecdca69.webp",
      "url": "https://snkrdunk.com/en/trading-cards/198742",
-     "price": 264
+     "price": 263
     },
     {
      "id": "198738",
@@ -231,7 +231,7 @@
      "price": 151
     }
    ],
-   "subtotal": 1851,
+   "subtotal": 1892,
    "inStock": 34,
    "checked": 152
   },
@@ -245,14 +245,14 @@
      "name": "Silvers Rayleigh SEC-SP (Comic Parallel) [OP08-118]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/5ef21e83-2d47-4736-ae13-4216778c4bac.webp",
      "url": "https://snkrdunk.com/en/trading-cards/265745",
-     "price": 527
+     "price": 520
     },
     {
      "id": "265748",
      "name": "Portgas.D.Ace SR-SPC [OP02-013]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/03258f86-3034-48e5-87f2-6b1835e3e7f8.webp",
      "url": "https://snkrdunk.com/en/trading-cards/265748",
-     "price": 176
+     "price": 170
     },
     {
      "id": "265749",
@@ -262,7 +262,7 @@
      "price": 137
     }
    ],
-   "subtotal": 840,
+   "subtotal": 827,
    "inStock": 32,
    "checked": 150
   },
@@ -276,24 +276,24 @@
      "name": "Gol D. Roger SEC-GSP [OP09-118]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/f1558d2a-c807-4b74-a986-784df3d26e11.webp",
      "url": "https://snkrdunk.com/en/trading-cards/349472",
-     "price": 5641
+     "price": 5634
     },
     {
      "id": "349475",
      "name": "Monkey.D.Luffy SEC-SP (Comic Parallel) [OP09-119]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/ebf408ba-e362-4bac-a7a6-c147a8b1269e.webp",
      "url": "https://snkrdunk.com/en/trading-cards/349475",
-     "price": 1999
+     "price": 1864
     },
     {
      "id": "349418",
      "name": "Shanks SR-SP (Comic Parallel) [OP09-004]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/d9063b84-63ff-4a8c-9a98-c06b41b2ab44.webp",
      "url": "https://snkrdunk.com/en/trading-cards/349418",
-     "price": 1191
+     "price": 1184
     }
    ],
-   "subtotal": 8831,
+   "subtotal": 8682,
    "inStock": 40,
    "checked": 159
   },
@@ -307,7 +307,7 @@
      "name": "Trafalgar Law SEC-SP (Comic Parallel) [OP10-119]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/badda216-d0fa-4605-8fb5-b08b91766ed7.webp",
      "url": "https://snkrdunk.com/en/trading-cards/442287",
-     "price": 565
+     "price": 564
     },
     {
      "id": "428662",
@@ -321,10 +321,10 @@
      "name": "Edward.Newgate SR-SPC :Full Art [ST15-002]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/b8c1255d-7135-4695-8b9b-7592a7035997.webp",
      "url": "https://snkrdunk.com/en/trading-cards/442289",
-     "price": 145
+     "price": 144
     }
    ],
-   "subtotal": 897,
+   "subtotal": 895,
    "inStock": 29,
    "checked": 150
   },
@@ -338,24 +338,24 @@
      "name": "Monkey.D.Luffy SEC-SPC :3th Anniversary Special Card (Gold Background) [OP05-119]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/a1c789e2-5ff4-46c8-98b2-c1cdc23988f2.webp",
      "url": "https://snkrdunk.com/en/trading-cards/515455",
-     "price": 10718
+     "price": 10580
     },
     {
      "id": "515454",
      "name": "Monkey.D.Luffy SEC-SPC :3th Anniversary Special Card (Silver Background) [OP05-119]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/b3125021-28c8-42bd-8d02-10ddea5138fa.webp",
      "url": "https://snkrdunk.com/en/trading-cards/515454",
-     "price": 5013
+     "price": 4883
     },
     {
      "id": "519929",
      "name": "Monkey.D.Luffy SEC-SP (Comic Parallel) [OP11-118]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/a9a5878b-9fd6-498d-bc14-65a076ceb704.webp",
      "url": "https://snkrdunk.com/en/trading-cards/519929",
-     "price": 1010
+     "price": 952
     }
    ],
-   "subtotal": 16741,
+   "subtotal": 16415,
    "inStock": 35,
    "checked": 155
   },
@@ -369,14 +369,14 @@
      "name": "Marshall.D.Teach SR-SPC :3th Anniversary Special Card (Gold Background) [OP09-093]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/2de61e92-82fc-4e53-935d-2592e6b74218.webp",
      "url": "https://snkrdunk.com/en/trading-cards/588863",
-     "price": 1737
+     "price": 1691
     },
     {
      "id": "588864",
      "name": "Marshall.D.Teach SR-SPC :3th Anniversary Special Card (Silver Background) [OP09-093]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/107eae9d-47b3-4572-945d-70457718cbe9.webp",
      "url": "https://snkrdunk.com/en/trading-cards/588864",
-     "price": 965
+     "price": 964
     },
     {
      "id": "583590",
@@ -386,7 +386,7 @@
      "price": 370
     }
    ],
-   "subtotal": 3072,
+   "subtotal": 3025,
    "inStock": 31,
    "checked": 153
   },
@@ -400,24 +400,24 @@
      "name": "Monkey.D.Luffy SEC-RSP (Red Comic Parallel) [OP13-118]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/eef9e1c9-3da8-4a14-bf03-c698b49cd588.webp",
      "url": "https://snkrdunk.com/en/trading-cards/676003",
-     "price": 16798
+     "price": 16089
     },
     {
      "id": "676005",
      "name": "Portgas.D.Ace SEC-RSP (Red Comic Parallel) [OP13-119]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/6dd68912-aee9-447d-b1e9-5299a6989cfe.webp",
      "url": "https://snkrdunk.com/en/trading-cards/676005",
-     "price": 6199
+     "price": 6192
     },
     {
      "id": "676007",
      "name": "Sabo SEC-RSP (Red Comic Parallel) [OP13-120]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/79e1baaa-cd04-4d56-9115-02a728eb12b1.webp",
      "url": "https://snkrdunk.com/en/trading-cards/676007",
-     "price": 4175
+     "price": 3944
     }
    ],
-   "subtotal": 27172,
+   "subtotal": 26225,
    "inStock": 55,
    "checked": 174
   },
@@ -431,24 +431,24 @@
      "name": "Buggy : Gold Background R-SPC :3th Anniversary Special Card [OP09-051]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/e5ed0041-18f5-475c-98d0-52320759a124.webp",
      "url": "https://snkrdunk.com/en/trading-cards/728128",
-     "price": 1630
-    },
-    {
-     "id": "728159",
-     "name": "Dracule Mihawk SEC-SP (Comic Parallel) [OP14-119]",
-     "img": "https://cdn.snkrdunk.com/upload_bg_removed/b3a58954-4f46-4846-8622-c6a0b73c683f.webp",
-     "url": "https://snkrdunk.com/en/trading-cards/728159",
-     "price": 743
+     "price": 1591
     },
     {
      "id": "588855",
      "name": "Jewelry Bonney SEC-SP (Comic Parallel) [OP12-118]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/177afb11-7ced-403b-b337-7c631e7555fd.webp",
      "url": "https://snkrdunk.com/en/trading-cards/588855",
-     "price": 721
+     "price": 720
+    },
+    {
+     "id": "728159",
+     "name": "Dracule Mihawk SEC-SP (Comic Parallel) [OP14-119]",
+     "img": "https://cdn.snkrdunk.com/upload_bg_removed/b3a58954-4f46-4846-8622-c6a0b73c683f.webp",
+     "url": "https://snkrdunk.com/en/trading-cards/728159",
+     "price": 714
     }
    ],
-   "subtotal": 3094,
+   "subtotal": 3025,
    "inStock": 37,
    "checked": 157
   },
@@ -462,24 +462,24 @@
      "name": "Enel SEC-SP (Comic Parallel) [OP15-118]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/1b5aeb86-e04f-454d-b1f2-e6edf7df852e.webp",
      "url": "https://snkrdunk.com/en/trading-cards/764635",
-     "price": 639
+     "price": 637
     },
     {
      "id": "764614",
      "name": "Boa Hancock SR-SPC [OP12-014]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/a80fed7d-1af8-43b7-8ce5-b7c65222b822.webp",
      "url": "https://snkrdunk.com/en/trading-cards/764614",
-     "price": 300
+     "price": 295
     },
     {
      "id": "764639",
      "name": "Monkey.D.Luffy SR-SPC [ST26-005]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/d6f0c80a-540a-4c54-8565-c4678872baa6.webp",
      "url": "https://snkrdunk.com/en/trading-cards/764639",
-     "price": 219
+     "price": 218
     }
    ],
-   "subtotal": 1158,
+   "subtotal": 1150,
    "inStock": 35,
    "checked": 158
   },
@@ -493,24 +493,24 @@
      "name": "Borsalino R-SP (Comic Parallel) [OP16-073]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/e9fbe83c-a19b-4775-a41c-ad3ce03fa5f2.webp",
      "url": "https://snkrdunk.com/en/trading-cards/822604",
-     "price": 1060
+     "price": 1058
     },
     {
      "id": "822602",
      "name": "Sakazuki SR-SP (Comic Parallel) [OP16-065]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/b03421b2-cf2f-43c1-84a1-d0451e0c2dd5.webp",
      "url": "https://snkrdunk.com/en/trading-cards/822602",
-     "price": 1035
+     "price": 1033
     },
     {
      "id": "822600",
      "name": "Kuzan R-SP (Comic Parallel) [OP16-063]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/3a0df1ac-08a6-4942-87a5-bb8784544dcd.webp",
      "url": "https://snkrdunk.com/en/trading-cards/822600",
-     "price": 1035
+     "price": 1033
     }
    ],
-   "subtotal": 3130,
+   "subtotal": 3124,
    "inStock": 30,
    "checked": 155
   },
@@ -524,24 +524,24 @@
      "name": "Monkey.D.Luffy SEC-SP (Manga Alt Art) :Pirate Crew Super Parallel [EB04-061]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/3b3872aa-ccb7-4ab7-b46e-3f878696dd7d.webp",
      "url": "https://snkrdunk.com/en/trading-cards/871034",
-     "price": 9402
+     "price": 9203
     },
     {
      "id": "871062",
      "name": "Rocks D. Xebec SEC-SP (Manga Alt Art) :Pirate Crew Super Parallel [OP17-118]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/08aa3284-2970-4d98-b1a4-d79006fbf989.webp",
      "url": "https://snkrdunk.com/en/trading-cards/871062",
-     "price": 4200
+     "price": 4195
     },
     {
      "id": "871066",
      "name": "Shanks SR-SP (Manga Alt Art) [OP17-022]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/d765ddf5-5fb3-4bf2-8935-43c66361e5bc.webp",
      "url": "https://snkrdunk.com/en/trading-cards/871066",
-     "price": 1686
+     "price": 1616
     }
    ],
-   "subtotal": 15288,
+   "subtotal": 15014,
    "inStock": 24,
    "checked": 169
   },
@@ -555,10 +555,10 @@
      "name": "Saint Gunko SR-SP (Manga Alt Art) :Knights Of God Super Parallel [OP18-065]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/1d7fef4e-8edc-469c-a8d9-2cf72d62c5d2.webp",
      "url": "https://snkrdunk.com/en/trading-cards/937300",
-     "price": 3448
+     "price": 3193
     }
    ],
-   "subtotal": 3448,
+   "subtotal": 3193,
    "inStock": 1,
    "checked": 155
   },
@@ -572,14 +572,14 @@
      "name": "Tony Tony.Chopper SR-SP (Comic Parallel) :Counter +1000, White Text [EB01-006]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/eeca4416-4558-4c77-8e9d-72a54504c6d6.webp",
      "url": "https://snkrdunk.com/en/trading-cards/184326",
-     "price": 1567
+     "price": 1672
     },
     {
      "id": "171991",
      "name": "Kozuki Hiyori R-P [EB01-013]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/0775fe79-13f1-4270-b4c2-79704bb96f6f.webp",
      "url": "https://snkrdunk.com/en/trading-cards/171991",
-     "price": 100
+     "price": 99
     },
     {
      "id": "183377",
@@ -589,7 +589,7 @@
      "price": 85
     }
    ],
-   "subtotal": 1752,
+   "subtotal": 1856,
    "inStock": 19,
    "checked": 80
   },
@@ -603,25 +603,25 @@
      "name": "Monkey.D.Luffy SEC-SP (Comic Parallel) [EB02-061]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/4c50444f-447d-44e7-beb5-ebbbb5a07692.webp",
      "url": "https://snkrdunk.com/en/trading-cards/503507",
-     "price": 3448
+     "price": 3443
     },
     {
      "id": "503454",
      "name": "Monkey.D.Luffy L-SPC [OP05-060]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/10a69794-c6ae-4629-85df-a246e81de347.webp",
      "url": "https://snkrdunk.com/en/trading-cards/503454",
-     "price": 2501
+     "price": 2560
     },
     {
      "id": "503464",
      "name": "Boa Hancock L-SPC [OP07-038]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/5e6c26b3-15be-441d-a0d5-779e709e63f8.webp",
      "url": "https://snkrdunk.com/en/trading-cards/503464",
-     "price": 1341
+     "price": 1328
     }
    ],
-   "subtotal": 7290,
-   "inStock": 44,
+   "subtotal": 7331,
+   "inStock": 43,
    "checked": 105
   },
   {
@@ -634,24 +634,24 @@
      "name": "Boa Hancock SR-SPC [EB03-026]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/ae076747-629c-4261-9b7a-ef659e7560f8.webp",
      "url": "https://snkrdunk.com/en/trading-cards/710430",
-     "price": 1016
+     "price": 996
     },
     {
      "id": "714426",
      "name": "Uta SEC-SP (Comic Parallel) [EB03-061]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/7402504d-6d8f-4577-aef0-52ccc96d8b5c.webp",
      "url": "https://snkrdunk.com/en/trading-cards/714426",
-     "price": 690
+     "price": 846
     },
     {
      "id": "710437",
      "name": "Nico Robin SR-SPC [EB03-055]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/a6477dfc-4664-4561-bd2f-b1edfa3b0da0.webp",
      "url": "https://snkrdunk.com/en/trading-cards/710437",
-     "price": 546
+     "price": 576
     }
    ],
-   "subtotal": 2252,
+   "subtotal": 2418,
    "inStock": 36,
    "checked": 93
   },
@@ -665,14 +665,14 @@
      "name": "Roronoa Zoro R-SPC [PRB02-006]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/29694465-dae1-48f0-a4db-f6ab59454c7b.webp",
      "url": "https://snkrdunk.com/en/trading-cards/751310",
-     "price": 640
+     "price": 639
     },
     {
      "id": "751303",
      "name": "Koby SR-SP (Comic Parallel) [EB04-044]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/3c036f76-8d78-4cb2-8a99-57bed3b442e4.webp",
      "url": "https://snkrdunk.com/en/trading-cards/751303",
-     "price": 533
+     "price": 564
     },
     {
      "id": "751309",
@@ -682,7 +682,7 @@
      "price": 207
     }
    ],
-   "subtotal": 1380,
+   "subtotal": 1410,
    "inStock": 27,
    "checked": 85
   },
@@ -696,25 +696,25 @@
      "name": "Nami (Kentaro Yabuki) SR-P :Foil Stamped [EB05-055]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/dc31b9d6-d018-4435-9797-f73b5f4a46df.webp",
      "url": "https://snkrdunk.com/en/trading-cards/911918",
-     "price": 3617
+     "price": 2961
     },
     {
      "id": "911903",
      "name": "Nico Robin L-SP (Manga Alt Art) [EB05-010]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/52d6ea48-9b7b-4554-8e60-e0b0598f96ac.webp",
      "url": "https://snkrdunk.com/en/trading-cards/911903",
-     "price": 1317
+     "price": 1221
     },
     {
      "id": "911931",
      "name": "Boa Hancock SR-SPC [ST17-004]",
      "img": "https://cdn.snkrdunk.com/upload_bg_removed/1da9d156-dada-4acb-a440-ed6fda87456b.webp",
      "url": "https://snkrdunk.com/en/trading-cards/911931",
-     "price": 928
+     "price": 877
     }
    ],
-   "subtotal": 5862,
-   "inStock": 4,
+   "subtotal": 5059,
+   "inStock": 5,
    "checked": 96
   }
  ]
